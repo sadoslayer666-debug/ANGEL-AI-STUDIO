@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANGEL AI STUDIO — Create Once. Sell Everywhere.</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l1.8 5.2L23 14l-5.2 1.8L16 21l-1.8-5.2L9 14l5.2-1.8z' fill='white'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.35); }
+            50% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.65); }
+        }
+        .btn-hero-glow {
+            animation: pulse-glow 2.5s infinite ease-in-out;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .pin-dot {
+            transition: all 0.15s ease;
+        }
+        .pin-dot.filled {
+            background-color: #a78bfa;
+            border-color: #a78bfa;
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.75);
+        }
+        .keypad-btn:active {
+            transform: scale(0.92);
+            background-color: rgba(139, 92, 246, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+    <!-- Reusable Modal Container -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[90] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <h3 id="modal-title" class="text-lg font-bold text-white">แจ้งเตือน</h3>
+            <div id="modal-body" class="text-sm text-zinc-300 leading-relaxed whitespace-pre-line"></div>
+            <div id="modal-actions" class="flex flex-wrap justify-end gap-2 pt-1">
+                <button id="modal-close-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium transition">ตกลง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Restore JSON File Input -->
+    <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
+        <div class="max-w-lg mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5 cursor-pointer" data-action="nav" data-target="dashboard">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm font-extrabold tracking-wide leading-none text-white">ANGEL AI STUDIO</h1>
+                    <p class="text-[10px] text-zinc-400 tracking-wider mt-0.5">CREATE ONCE. SELL EVERYWHERE.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ZERO COST
+                </span>
+                <button type="button" data-action="nav" data-target="settings" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition" aria-label="ตั้งค่า">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="flex-1 w-full max-w-lg mx-auto px-4 py-5 pb-28">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="space-y-5">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-purple-900 to-zinc-900 p-5 border border-brand-500/30 shadow-xl">
+                <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
+                <div class="relative z-10">
+                    <span class="inline-block px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-purple-100 mb-2">
+                        ✨ Blueprint Ready • Free Tier Only
+                    </span>
+                    <h2 class="text-xl font-bold text-white leading-snug">สร้างคอนเทนต์ขายสินค้า<br>ด้วย AI ในคลิกเดียว</h2>
+                    <p class="text-xs text-purple-100/80 mt-1.5 mb-4">คิดสคริปต์ วิเคราะห์กลุ่มเป้าหมาย เสียงพากย์ไทย และเตรียมโพสต์ 4 แพลตฟอร์ม</p>
+                    <button type="button" data-action="nav" data-target="products" class="btn-hero-glow w-full py-3.5 px-4 rounded-2xl bg-white text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 hover:bg-zinc-100 active:scale-[0.98] transition">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-brand-600"></i>
+                        เริ่มสร้างคลิป / เพิ่มสินค้าใหม่
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <p id="stat-products" class="text-xl font-bold text-white">0</p>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">สินค้าที่บันทึก</p>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <p id="stat-contents" class="text-xl font-bold text-brand-400">0</p>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">สคริปต์ AI</p>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <p id="stat-audios" class="text-xl font-bold text-emerald-400">0</p>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">เสียงพากย์ไทย</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-sm font-semibold text-zinc-300 mb-3 flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-brand-400"></i> เมนูหลักทั้งหมด
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" data-action="nav" data-target="products" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="package-plus" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">2. จัดการสินค้า</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">อัปโหลดรูป ราคา จุดเด่น</p>
+                    </button>
+
+                    <button type="button" data-action="nav" data-target="content" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="wand-2" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">3. AI Content Studio</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Gemini 3 รูปแบบโฆษณา</p>
+                    </button>
+
+                    <button type="button" data-action="nav" data-target="video" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="clapperboard" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">4. สร้างวิดีโอ</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Meta AI (9:16 MP4)</p>
+                    </button>
+
+                    <button type="button" data-action="nav" data-target="voice" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">5. เสียงบรรยาย</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">พากย์ภาษาไทยฟรี</p>
+                    </button>
+
+                    <button type="button" data-action="nav" data-target="publish" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="share-2" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">6. เผยแพร่คลิป</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Shopee / Reels / TikTok</p>
+                    </button>
+
+                    <button type="button" data-action="nav" data-target="library" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-2.5">
+                            <i data-lucide="folder-heart" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-white">7. คลัง & สำรองข้อมูล</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">ประวัติ / Backup & Restore</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex items-start gap-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                <div>
+                    <h4 class="text-xs font-semibold text-white">ระบบตรวจสอบ Zero Cost ทำงานอยู่</h4>
+                    <p class="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+                        ใช้เฉพาะ <b>Gemini Free Tier</b> (Flash & Flash-Lite TTS) ในการสร้างคอนเทนต์และเสียงไทย ไม่มีการเปิดใช้ API แบบเสียเงินโดยไม่ได้รับอนุมัติ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PRODUCTS VIEW -->
+        <section id="view-products" class="hidden space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="package-plus" class="w-5 h-5 text-blue-400"></i> เพิ่ม / จัดการสินค้า
+                </h2>
+            </div>
+
+            <form id="product-form" class="glass-card rounded-3xl p-5 space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="product-image-input" class="block text-xs font-medium text-zinc-300">รูปสินค้า (ย่อขนาดอัตโนมัติเพื่อประหยัดพื้นที่)</label>
+                        <button type="button" id="btn-remove-product-image" class="hidden text-[11px] text-rose-400 hover:text-rose-300 font-medium">ลบรูป</button>
+                    </div>
+                    <label for="product-image-input" class="block w-full rounded-2xl border-2 border-dashed border-zinc-700 hover:border-brand-500 bg-zinc-900/60 p-4 text-center cursor-pointer transition">
+                        <div id="product-image-preview-wrap" class="hidden mb-2 flex flex-col items-center gap-1.5">
+                            <img id="product-image-preview" src="" alt="Preview" class="max-h-40 rounded-xl object-contain border border-zinc-700">
+                            <span id="product-image-size-info" class="text-[10px] text-emerald-400"></span>
+                        </div>
+                        <div id="product-image-placeholder" class="py-4 flex flex-col items-center gap-1.5 text-zinc-400">
+                            <i data-lucide="image-plus" class="w-7 h-7 text-brand-400"></i>
+                            <span class="text-xs font-medium">แตะเพื่อเลือกรูปหรือถ่ายภาพสินค้า</span>
+                            <span class="text-[10px] text-zinc-500">JPG, PNG, WebP (บีบอัดเก็บในอุปกรณ์)</span>
+                        </div>
+                        <input id="product-image-input" type="file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <div>
+                    <label for="product-name" class="block text-xs font-medium text-zinc-300 mb-1.5">ชื่อสินค้า *</label>
+                    <input id="product-name" type="text" required maxlength="120" placeholder="เช่น เซรั่มวิตามินซี หน้าใส" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="product-price" class="block text-xs font-medium text-zinc-300 mb-1.5">ราคา (บาท) *</label>
+                        <input id="product-price" type="number" required min="0" step="any" placeholder="299" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label for="product-promo" class="block text-xs font-medium text-zinc-300 mb-1.5">โปรโมชั่น (ไม่บังคับ)</label>
+                        <input id="product-promo" type="text" maxlength="80" placeholder="1 แถม 1 / ส่งฟรี" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="product-features" class="block text-xs font-medium text-zinc-300 mb-1.5">จุดเด่นสินค้า *</label>
+                    <textarea id="product-features" rows="3" required maxlength="1000" placeholder="ซึมไว ไม่เหนียวเหนอะหนะ เห็นผลใน 7 วัน เหมาะกับผิวแพ้ง่าย..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                    <i data-lucide="save" class="w-4 h-4"></i> บันทึกสินค้า & ไปคิดคอนเทนต์
+                </button>
+            </form>
+
+            <div class="space-y-3">
+                <h3 class="text-sm font-semibold text-zinc-300">รายการสินค้าที่บันทึกไว้</h3>
+                <div id="product-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- 3. AI CONTENT STUDIO VIEW (GEMINI) -->
+        <section id="view-content" class="hidden space-y-5">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="wand-2" class="w-5 h-5 text-purple-400"></i> AI Content Studio (Gemini)
+            </h2>
+
+            <div class="glass-card rounded-2xl p-4 space-y-3">
+                <label for="content-product-select" class="block text-xs font-medium text-zinc-300">เลือกสินค้าที่จะสร้างคอนเทนต์</label>
+                <select id="content-product-select" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                    <option value="">-- กรุณาเลือกสินค้า --</option>
+                </select>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="target" class="w-4 h-4 text-fuchsia-400"></i> Target Audience
+                    </h3>
+                    <button id="btn-smart-target" type="button" class="px-3 py-1.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-500/40 text-fuchsia-300 text-xs font-semibold flex items-center gap-1 hover:bg-fuchsia-500/30 transition">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Smart Target
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">เพศ</label>
+                    <div class="grid grid-cols-3 gap-2" id="target-gender-group">
+                        <button type="button" data-val="ทุกเพศ" class="target-chip active px-2 py-2 rounded-xl text-xs font-medium border border-brand-500 bg-brand-600/20 text-white">ทุกเพศ</button>
+                        <button type="button" data-val="ผู้หญิง" class="target-chip px-2 py-2 rounded-xl text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300">ผู้หญิง</button>
+                        <button type="button" data-val="ผู้ชาย" class="target-chip px-2 py-2 rounded-xl text-xs font-medium border border-zinc-700 bg-zinc-900 text-zinc-300">ผู้ชาย</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="target-gen" class="block text-[11px] font-medium text-zinc-400 mb-1.5">Generation</label>
+                    <select id="target-gen" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500">
+                        <option value="Gen Alpha">Gen Alpha (ต่ำกว่า 15 ปี)</option>
+                        <option value="Gen Z" selected>Gen Z (15–28 ปี)</option>
+                        <option value="Gen Y / Millennials">Gen Y / Millennials (29–44 ปี)</option>
+                        <option value="Gen X">Gen X (45–60 ปี)</option>
+                        <option value="Baby Boomers">Baby Boomers (60+ ปี)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                        <span>ปรับช่วงอายุเอง</span>
+                        <span id="age-range-label" class="text-brand-400 font-semibold">15 - 28 ปี</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <input id="age-min" type="number" min="5" max="95" value="15" aria-label="อายุต่ำสุด" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white text-center">
+                        <span class="text-zinc-500">-</span>
+                        <input id="age-max" type="number" min="5" max="99" value="28" aria-label="อายุสูงสุด" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white text-center">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">ความยาวคลิปเป้าหมาย (ส่งเข้าสคริปต์ AI)</label>
+                    <div class="grid grid-cols-4 gap-2" id="content-duration-group">
+                        <button type="button" data-sec="15" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">15 วิ</button>
+                        <button type="button" data-sec="30" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">30 วิ</button>
+                        <button type="button" data-sec="45" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">45 วิ</button>
+                        <button type="button" data-sec="60" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">60 วิ</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="target-style" class="block text-[11px] font-medium text-zinc-400 mb-1.5">สไตล์โฆษณา</label>
+                    <select id="target-style" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500">
+                        <option value="วัยรุ่นทันกระแส">วัยรุ่นทันกระแส</option>
+                        <option value="พรีเมียม">พรีเมียม</option>
+                        <option value="อบอุ่น">อบอุ่น</option>
+                        <option value="สนุก / มีม">สนุก / มีม</option>
+                        <option value="เน้นข้อมูล / เหตุผล">เน้นข้อมูล / เหตุผล</option>
+                        <option value="เน้นปิดการขาย">เน้นปิดการขาย</option>
+                        <option value="ครอบครัว">ครอบครัว</option>
+                        <option value="สุขภาพ / ไลฟ์สไตล์">สุขภาพ / ไลฟ์สไตล์</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btn-generate-content" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/25 active:scale-[0.98] transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> ให้ Gemini สร้าง 3 รูปแบบโฆษณา
+                </button>
+            </div>
+
+            <div id="content-loading" class="hidden glass-card rounded-2xl p-6 text-center space-y-3">
+                <div class="w-8 h-8 border-[3px] border-brand-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <p class="text-sm font-medium text-white">Gemini กำลังวิเคราะห์สินค้าและสร้างสคริปต์ 3 รูปแบบ...</p>
+                <p class="text-xs text-zinc-400">Premium • Viral • Review</p>
+            </div>
+
+            <div id="content-results-wrap" class="hidden space-y-4">
+                <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <button type="button" data-action="content-tab" data-tab="premium" id="tab-premium" class="content-tab py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">💎 Premium</button>
+                    <button type="button" data-action="content-tab" data-tab="viral" id="tab-viral" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">🔥 Viral</button>
+                    <button type="button" data-action="content-tab" data-tab="review" id="tab-review" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">⭐ Review</button>
+                </div>
+                <div id="content-result-card" class="glass-card rounded-3xl p-5 space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. VIDEO CREATION VIEW (META AI) -->
+        <section id="view-video" class="hidden space-y-5">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="clapperboard" class="w-5 h-5 text-pink-400"></i> สร้างวิดีโอ (Meta AI)
+            </h2>
+
+            <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                <div>
+                    <h4 class="text-xs font-bold text-amber-300">เงื่อนไข Meta AI (Zero Cost Guardrail)</h4>
+                    <p class="text-[11px] text-amber-100/80 mt-1 leading-relaxed">
+                        ตามข้อกำหนดข้อ 6: ระบบจะใช้ <b>Meta AI</b> เป็นผู้ผลิตวิดีโอหลักเพียงรายเดียว และ<b>จะไม่สลับไปใช้บริการรายอื่นเอง</b> ปัจจุบันยังไม่พบช่องทาง Meta Video Generation API แบบฟรีที่เปิดใช้งานได้โดยตรง
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-2">ความยาวเป้าหมาย (แนวตั้ง 9:16 — ซิงค์กับหน้า AI Content)</label>
+                    <div class="grid grid-cols-4 gap-2" id="video-duration-group">
+                        <button type="button" data-sec="15" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">15 วิ</button>
+                        <button type="button" data-sec="30" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">30 วิ</button>
+                        <button type="button" data-sec="45" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">45 วิ</button>
+                        <button type="button" data-sec="60" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">60 วิ</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="video-prompt-input" class="block text-xs font-medium text-zinc-300 mb-1.5">Video Prompt จาก Gemini</label>
+                    <textarea id="video-prompt-input" rows="4" placeholder="Prompt จะถูกดึงมาจาก AI Content Studio อัตโนมัติ หรือพิมพ์เองได้ที่นี่..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <button type="button" id="btn-copy-video-prompt" class="w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Prompt ไปวางใน Meta AI
+                    </button>
+                    <button type="button" id="btn-check-meta-api" class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="plug-zap" class="w-4 h-4"></i> ตรวจสอบสถานะการเชื่อมต่อ Meta API
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. VOICEOVER VIEW (THAI TTS) -->
+        <section id="view-voice" class="hidden space-y-5">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="mic" class="w-5 h-5 text-amber-400"></i> เสียงบรรยาย (ภาษาไทยเท่านั้น)
+            </h2>
+
+            <div class="glass-card rounded-3xl p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="voice-gender" class="block text-xs font-medium text-zinc-300 mb-1.5">เพศเสียง</label>
+                        <select id="voice-gender" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
+                            <option value="Kore">ผู้หญิง (Kore - คมชัด)</option>
+                            <option value="Aoede">ผู้หญิง (Aoede - สดใส)</option>
+                            <option value="Charon">ผู้ชาย (Charon - นุ่มลึก)</option>
+                            <option value="Puck">ผู้ชาย (Puck - สนุกสนาน)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="voice-tone" class="block text-xs font-medium text-zinc-300 mb-1.5">โทนเสียง</label>
+                        <select id="voice-tone" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
+                            <option value="พูดอย่างมืออาชีพ น่าเชื่อถือ">มืออาชีพ</option>
+                            <option value="พูดอย่างสดใส ร่าเริง ตื่นเต้น">สดใส / ตื่นเต้น</option>
+                            <option value="พูดด้วยน้ำเสียงนุ่มลึก หรูหรา">นุ่มลึก / พรีเมียม</option>
+                            <option value="พูดอย่างสนุกสนาน เป็นกันเองเหมือนเพื่อนรีวิว">สนุกสนาน / รีวิว</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="voice-model-select" class="block text-xs font-medium text-zinc-300 mb-1.5">โมเดลเสียง (Free Tier)</label>
+                    <select id="voice-model-select" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
+                        <option value="gemini-3.8-flash-lite-tts" selected>Gemini 3.8 Flash-Lite TTS (เร็ว • แนะนำ)</option>
+                        <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS (อารมณ์ละเอียด)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="voice-script-input" class="block text-xs font-medium text-zinc-300 mb-1.5">สคริปต์ภาษาไทยสำหรับพากย์</label>
+                    <textarea id="voice-script-input" rows="4" placeholder="วางสคริปต์ภาษาไทยที่นี่ หรือเลือกจาก AI Content Studio..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500"></textarea>
+                </div>
+
+                <button type="button" id="btn-generate-voice" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i> สร้างเสียงบรรยายภาษาไทย (Gemini TTS Free)
+                </button>
+
+                <div id="voice-loading" class="hidden text-center py-3 text-xs text-amber-300 flex items-center justify-center gap-2">
+                    <span class="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin inline-block"></span>
+                    กำลังสังเคราะห์เสียงภาษาไทย... กรุณารอสักครู่
+                </div>
+
+                <div id="voice-player-wrap" class="hidden rounded-2xl bg-zinc-900 border border-zinc-700 p-4 space-y-3">
+                    <audio id="voice-audio-el" controls class="w-full"></audio>
+                    <a id="voice-download-btn" download="angel-ai-voice.wav" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดไฟล์เสียง (.WAV)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PUBLISH VIEW -->
+        <section id="view-publish" class="hidden space-y-5">
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="share-2" class="w-5 h-5 text-emerald-400"></i> เผยแพร่คลิป (4 แพลตฟอร์ม)
+            </h2>
+
+            <div class="glass-card rounded-2xl p-4 space-y-3">
+                <div>
+                    <label for="publish-content-select" class="block text-xs font-medium text-zinc-300 mb-1.5">เลือกคอนเทนต์ที่จะเผยแพร่</label>
+                    <select id="publish-content-select" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500">
+                        <option value="">-- ยังไม่มีคอนเทนต์ --</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-action="publish-format" data-format="premium" class="pub-fmt-btn py-1.5 rounded-xl text-[11px] font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">💎 Premium</button>
+                    <button type="button" data-action="publish-format" data-format="viral" class="pub-fmt-btn py-1.5 rounded-xl text-[11px] font-semibold border border-brand-500 bg-brand-600/20 text-white">🔥 Viral</button>
+                    <button type="button" data-action="publish-format" data-format="review" class="pub-fmt-btn py-1.5 rounded-xl text-[11px] font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">⭐ Review</button>
+                </div>
+            </div>
+
+            <div class="space-y-3" id="publish-platforms"></div>
+        </section>
+
+        <!-- 7. LIBRARY & BACKUP/RESTORE VIEW -->
+        <section id="view-library" class="hidden space-y-5">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="folder-heart" class="w-5 h-5 text-cyan-400"></i> คลัง & สำรองข้อมูล
+                </h2>
+            </div>
+
+            <!-- Storage Indicator -->
+            <div class="glass-card rounded-2xl p-4 space-y-2">
+                <div class="flex justify-between text-xs">
+                    <span class="text-zinc-400">พื้นที่จัดเก็บบนอุปกรณ์ (LocalStorage)</span>
+                    <span id="storage-usage-text" class="text-cyan-400 font-semibold">0 KB / ~5 MB</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                    <div id="storage-bar" class="h-full bg-cyan-500 rounded-full transition-all" style="width: 2%"></div>
+                </div>
+            </div>
+
+            <!-- Folder Storage System (File System Access API + IndexedDB Handle) -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 border border-brand-500/25">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="folder-open" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-bold text-white">โฟลเดอร์จัดเก็บข้อมูลบนอุปกรณ์</h3>
+                            <p id="folder-name-display" class="text-xs text-zinc-300 truncate mt-0.5">ยังไม่ได้เลือกโฟลเดอร์</p>
+                        </div>
+                    </div>
+                    <span id="folder-status-badge" class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold shrink-0">ไม่รองรับ</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="btn-pick-folder" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                        <i data-lucide="folder-plus" class="w-4 h-4"></i> เลือกโฟลเดอร์จัดเก็บข้อมูล
+                    </button>
+                    <button type="button" id="btn-change-folder" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> เปลี่ยนโฟลเดอร์
+                    </button>
+                </div>
+
+                <button type="button" id="btn-test-folder-io" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="file-check-2" class="w-4 h-4"></i> ทดสอบการเขียนไฟล์และอ่านไฟล์
+                </button>
+
+                <p id="folder-fallback-note" class="text-[10px] text-zinc-400 leading-relaxed">
+                    รองรับการจัดเก็บรูปสินค้า วิดีโอ MP4 ไฟล์เสียง และข้อมูลสำรองในโฟลเดอร์ย่อย (หากใช้ Android/iPhone ที่ไม่รองรับ ให้ใช้ปุ่มสำรอง/ดาวน์โหลดไฟล์แทน)
+                </p>
+            </div>
+
+            <!-- Backup & Restore Panel -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 border border-cyan-500/20">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="database-backup" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">สำรองและกู้คืนข้อมูล (Backup / Restore)</h3>
+                        <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+                            ส่งออกสินค้า, สคริปต์ AI, ประวัติ และค่าตั้งการใช้งานเป็นไฟล์ <code>.json</code> เพื่อเก็บไว้หรือย้ายเครื่องได้
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" data-action="export-backup" class="py-2.5 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                        <i data-lucide="download" class="w-4 h-4"></i> สำรองข้อมูล (Export)
+                    </button>
+                    <button type="button" data-action="import-backup" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                        <i data-lucide="upload" class="w-4 h-4"></i> กู้คืนข้อมูล (Restore)
+                    </button>
+                </div>
+
+                <p class="text-[10px] text-zinc-500 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                    ไฟล์สำรองจะ<b class="text-zinc-300">ไม่รวม</b> API Key, Token และรหัส PIN เพื่อความปลอดภัย
+                </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-1">
+                <h3 class="text-sm font-semibold text-zinc-300">ประวัติคอนเทนต์</h3>
+                <div class="flex items-center gap-3">
+                    <button type="button" id="btn-clear-history" class="text-[11px] text-amber-400 hover:text-amber-300 font-medium">ล้างเฉพาะประวัติ</button>
+                    <button type="button" id="btn-clear-all" class="text-[11px] text-rose-400 hover:text-rose-300 font-medium">ล้างข้อมูลทั้งหมด</button>
+                </div>
+            </div>
+
+            <div id="library-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 8. SETTINGS / API MANAGEMENT VIEW -->
+        <section id="view-settings" class="hidden space-y-5">
+            <div id="admin-pin-screen" class="glass-card rounded-3xl p-6 space-y-5 text-center border border-brand-500/30 shadow-2xl">
+                <div class="w-14 h-14 rounded-2xl bg-brand-600/20 border border-brand-500/40 flex items-center justify-center mx-auto text-brand-400">
+                    <i data-lucide="shield-lock" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h2 id="pin-screen-title" class="text-lg font-bold text-white">เข้าสู่ระบบหลังบ้าน</h2>
+                    <p id="pin-screen-subtitle" class="text-xs text-zinc-400 mt-1">กรอกรหัส PIN 4–8 หลักเพื่อจัดการ API</p>
+                </div>
+
+                <div id="pin-dots" class="flex items-center justify-center gap-3 py-2 min-h-[32px]" aria-label="สถานะตัวเลข PIN"></div>
+                <p id="pin-error-msg" class="text-xs text-rose-400 min-h-[18px] font-medium"></p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
+                    <button type="button" data-pin-digit="1" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">1</button>
+                    <button type="button" data-pin-digit="2" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">2</button>
+                    <button type="button" data-pin-digit="3" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">3</button>
+                    <button type="button" data-pin-digit="4" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">4</button>
+                    <button type="button" data-pin-digit="5" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">5</button>
+                    <button type="button" data-pin-digit="6" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">6</button>
+                    <button type="button" data-pin-digit="7" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">7</button>
+                    <button type="button" data-pin-digit="8" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">8</button>
+                    <button type="button" data-pin-digit="9" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">9</button>
+                    <button type="button" id="btn-pin-del" class="keypad-btn h-14 rounded-2xl bg-zinc-900/70 border border-zinc-800 text-zinc-300 flex items-center justify-center hover:text-white transition" aria-label="ลบตัวเลข">
+                        <i data-lucide="delete" class="w-5 h-5"></i>
+                    </button>
+                    <button type="button" data-pin-digit="0" class="keypad-btn h-14 rounded-2xl bg-zinc-900 border border-zinc-800 text-xl font-bold text-white hover:border-brand-500/50 transition">0</button>
+                    <button type="button" id="btn-pin-submit" class="keypad-btn h-14 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white flex items-center justify-center font-bold shadow-lg shadow-brand-600/30 transition" aria-label="ยืนยัน">
+                        <i data-lucide="check" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <button type="button" id="btn-pin-cancel" class="hidden mx-auto px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-300 font-medium transition">
+                    ยกเลิกการเปลี่ยนรหัส PIN
+                </button>
+
+                <p class="text-[10px] text-zinc-500 leading-relaxed">
+                    🔐 รหัส PIN เข้ารหัส SHA-256 และล็อก 30 วินาทีเมื่อผิดครบ 5 ครั้ง (จำสถานะแม้รีเฟรชหน้า)<br>
+                    หมายเหตุ: ใช้ป้องกันการใช้งานบนเครื่องนี้เท่านั้น (Client-side lock) รองรับพิมพ์จากคีย์บอร์ด
+                </p>
+            </div>
+
+            <div id="admin-unlocked-panel" class="hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="server-cog" class="w-5 h-5 text-brand-400"></i> API Management
+                        </h2>
+                        <p class="text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            ปลดล็อกแล้ว • Session ปลอดภัย
+                        </p>
+                    </div>
+                    <button type="button" id="btn-lock-admin" class="px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i> ล็อก (Lock)
+                    </button>
+                </div>
+
+                <div class="rounded-2xl bg-brand-950/50 border border-brand-500/30 p-3.5 flex items-start gap-2.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-400 shrink-0 mt-0.5"></i>
+                    <p class="text-[11px] text-zinc-300 leading-relaxed">
+                        <b>Zero-Exposure Policy:</b> API Key และ Access Token เก็บในหน่วยความจำ Runtime ชั่วคราวเท่านั้น (ไม่ลง LocalStorage และไม่ติดไปกับไฟล์ Backup)
+                    </p>
+                </div>
+
+                <div id="api-services-list" class="space-y-3"></div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-400"></i> การตั้งค่าความปลอดภัยระบบ
+                    </h3>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-white">โมเดล Gemini สำหรับสร้างสคริปต์</p>
+                            <p class="text-[10px] text-zinc-400">ใช้สร้างคอนเทนต์และ AI Smart Target</p>
+                        </div>
+                        <select id="gemini-text-model-select" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-[11px] text-white focus:outline-none focus:border-brand-500">
+                            <option value="gemini-3.6-flash" selected>gemini-3.6-flash</option>
+                            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-white">ล็อกหลังบ้านอัตโนมัติ</p>
+                            <p class="text-[10px] text-zinc-400">เมื่อไม่มีการใช้งาน (รีเซ็ตเวลาอัตโนมัติเมื่อกด/พิมพ์)</p>
+                        </div>
+                        <select id="auto-lock-select" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500">
+                            <option value="1">1 นาที</option>
+                            <option value="3">3 นาที</option>
+                            <option value="5" selected>5 นาที</option>
+                            <option value="15">15 นาที</option>
+                        </select>
+                    </div>
+
+                    <label class="flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <p class="text-xs font-semibold text-white">ล้าง API Key ออกจาก RAM เมื่อล็อก</p>
+                            <p class="text-[10px] text-zinc-400">ปลอดภัยสูงสุด แต่ต้องกรอกคีย์ใหม่เมื่อต้องการเรียก API</p>
+                        </div>
+                        <input id="wipe-keys-on-lock" type="checkbox" class="w-4 h-4 accent-brand-500 rounded">
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-change-pin" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="key-round" class="w-4 h-4 text-brand-400"></i> เปลี่ยนรหัส PIN
+                        </button>
+                        <button type="button" id="btn-wipe-all-secrets" class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i> ล้างคีย์ทั้งหมด
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-zinc-800 grid grid-cols-2 gap-2">
+                        <button type="button" data-action="export-backup" class="py-2 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup ข้อมูล
+                        </button>
+                        <button type="button" data-action="import-backup" class="py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restore ข้อมูล
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white">ประวัติการเชื่อมต่อ & Error Logs</h3>
+                        <button type="button" id="btn-clear-logs" class="text-[11px] text-zinc-400 hover:text-white">ล้าง Log</button>
+                    </div>
+                    <div id="api-logs-container" class="bg-zinc-950 rounded-xl p-3 max-h-48 overflow-y-auto font-mono text-[10px] space-y-1 text-zinc-400 border border-zinc-800"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/80 px-2 pb-[env(safe-area-inset-bottom)]">
+        <div class="max-w-lg mx-auto grid grid-cols-5 h-16 items-center">
+            <button type="button" data-action="nav" data-target="dashboard" data-nav="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-brand-400">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">หน้าหลัก</span>
+            </button>
+            <button type="button" data-action="nav" data-target="products" data-nav="products" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500">
+                <i data-lucide="package" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">สินค้า</span>
+            </button>
+            <button type="button" data-action="nav" data-target="content" data-nav="content" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500">
+                <div class="w-10 h-10 -mt-5 rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-brand-500/30 text-white border-2 border-zinc-950">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[10px] font-medium text-zinc-300">AI สร้าง</span>
+            </button>
+            <button type="button" data-action="nav" data-target="voice" data-nav="voice" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">เสียงไทย</span>
+            </button>
+            <button type="button" data-action="nav" data-target="publish" data-nav="publish" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-500">
+                <i data-lucide="share-2" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">เผยแพร่</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        "use strict";
+
+        // ============================
+        // CONSTANTS & CONFIG
+        // ============================
+        const apiKey = "";
+        const STORAGE_KEY = "angel_ai_studio_data_v1";
+        const PIN_HASH_KEY = "angel_admin_pin_hash_v1";
+        const PIN_LOCK_STATE_KEY = "angel_admin_lock_state_v1";
+        const AUTO_LOCK_KEY = "angel_admin_autolock_min";
+        const WIPE_KEYS_KEY = "angel_admin_wipe_on_lock";
+        const GEMINI_MODEL_KEY = "angel_gemini_text_model";
+        const MAX_PIN_ATTEMPTS = 5;
+        const LOCKOUT_SECONDS = 30;
+        const MAX_LOGS = 50;
+        const BACKUP_APP_ID = "ANGEL_AI_STUDIO";
+        const BACKUP_SCHEMA_VERSION = 2;
+
+        // Folder Storage (IndexedDB for FileSystemDirectoryHandle persistence)
+        const FOLDER_DB_NAME = "angel_fs_handle_db_v1";
+        const FOLDER_STORE_NAME = "handles";
+        const FOLDER_HANDLE_KEY = "storage_dir";
+
+        const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+                <rect width="80" height="80" rx="14" fill="#27272a"/>
+                <rect x="20" y="24" width="40" height="32" rx="6" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+                <circle cx="32" cy="36" r="4" fill="#a78bfa"/>
+                <path d="M24 52l11-11 8 8 6-6 7 9" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`
+        );
+
+        const GEN_AGE_DEFAULTS = {
+            "Gen Alpha": [8, 14],
+            "Gen Z": [15, 28],
+            "Gen Y / Millennials": [29, 44],
+            "Gen X": [45, 60],
+            "Baby Boomers": [61, 75]
+        };
+
+        const runtimeSecrets = {};
+        let currentAudioObjectUrl = "";
+        let lockoutTickTimer = null;
+        let activeView = "dashboard";
+        let storageDirHandle = null;
+
+        let state = {
+            products: [],
+            contents: [],
+            audiosCount: 0,
+            logs: [],
+            selectedGender: "ทุกเพศ",
+            selectedDuration: 15,
+            currentGenerated: null,
+            activeTab: "premium",
+            publishContentId: "",
+            publishFormat: "viral"
+        };
+
+        // ============================
+        // SAFE HELPERS
+        // ============================
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, ch => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[ch]));
+        }
+
+        function safeImageUrl(url) {
+            if (typeof url !== "string" || !url.trim()) return FALLBACK_PRODUCT_IMG;
+            const trimmed = url.trim();
+            if (trimmed.startsWith("data:image/")) return trimmed;
+            if (trimmed.startsWith("https://")) return trimmed;
+            return FALLBACK_PRODUCT_IMG;
+        }
+
+        function getGeminiApiKey() {
+            return (runtimeSecrets.gemini || apiKey || "").trim();
+        }
+
+        function getGeminiTextModel() {
+            const saved = localStorage.getItem(GEMINI_MODEL_KEY);
+            const allowed = ["gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"];
+            return allowed.includes(saved) ? saved : "gemini-3.6-flash";
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons();
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        state.products = Array.isArray(parsed.products) ? parsed.products : [];
+                        state.contents = Array.isArray(parsed.contents) ? parsed.contents : [];
+                        state.audiosCount = Number.isFinite(parsed.audiosCount) ? Math.max(0, parsed.audiosCount) : 0;
+                        state.logs = Array.isArray(parsed.logs) ? parsed.logs.slice(0, MAX_LOGS) : [];
+                        if (parsed.selectedGender) state.selectedGender = parsed.selectedGender;
+                        if (parsed.selectedDuration) state.selectedDuration = Number(parsed.selectedDuration) || 15;
+                    }
+                }
+            } catch (e) {
+                addLog("ERROR", "โหลดข้อมูลจากอุปกรณ์ไม่สำเร็จ: " + e.message, true);
+            }
+            applyDurationUI(state.selectedDuration);
+            applyGenderUI(state.selectedGender);
+            updateDashboardStats();
+            updateStorageIndicator();
+        }
+
+        function serializeStateForStorage() {
+            return JSON.stringify({
+                products: state.products,
+                contents: state.contents,
+                audiosCount: state.audiosCount,
+                logs: state.logs.slice(0, MAX_LOGS),
+                selectedGender: state.selectedGender,
+                selectedDuration: state.selectedDuration
+            });
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, serializeStateForStorage());
+                updateDashboardStats();
+                updateStorageIndicator();
+                return true;
+            } catch (e) {
+                showToast("พื้นที่จัดเก็บข้อมูลบนอุปกรณ์เต็ม กรุณาลบข้อมูลเก่าหรือสำรองข้อมูลออก", "error");
+                return false;
+            }
+        }
+
+        function addLog(level, message, skipPersist = false) {
+            const time = new Date().toLocaleTimeString("th-TH");
+            state.logs.unshift({ time, level: String(level), message: String(message) });
+            if (state.logs.length > MAX_LOGS) state.logs.length = MAX_LOGS;
+            renderLogs();
+            if (!skipPersist) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, serializeStateForStorage());
+                    updateStorageIndicator();
+                } catch (_) {}
+            }
+        }
+
+        function clearLogs() {
+            state.logs = [];
+            saveState();
+            renderLogs();
+            showToast("ล้าง Log เรียบร้อยแล้ว");
+        }
+
+        function renderLogs() {
+            const el = document.getElementById("api-logs-container");
+            if (!el) return;
+            if (state.logs.length === 0) {
+                el.innerHTML = `<div class="text-zinc-500">ยังไม่มีประวัติ Log</div>`;
+                return;
+            }
+            el.innerHTML = state.logs.map(l => {
+                const color = l.level === "ERROR" ? "text-rose-400" : (l.level === "WARN" ? "text-amber-400" : "text-emerald-400");
+                return `<div><span class="text-zinc-500">[${escapeHtml(l.time)}]</span> <span class="${color} font-bold">${escapeHtml(l.level)}:</span> ${escapeHtml(l.message)}</div>`;
+            }).join("");
+        }
+
+        // ============================
+        // FOLDER STORAGE (FILE SYSTEM ACCESS API + INDEXEDDB)
+        // ============================
+        function isFolderPickerSupported() {
+            return typeof window.showDirectoryPicker === "function" && window.isSecureContext;
+        }
+
+        function isMobileDevice() {
+            return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+        }
+
+        function openFolderDb() {
+            return new Promise((resolve, reject) => {
+                if (!("indexedDB" in window)) {
+                    reject(new Error("เบราว์เซอร์ไม่รองรับ IndexedDB"));
+                    return;
+                }
+                const req = indexedDB.open(FOLDER_DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(FOLDER_STORE_NAME)) {
+                        db.createObjectStore(FOLDER_STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error || new Error("เปิด IndexedDB ไม่สำเร็จ"));
+            });
+        }
+
+        async function persistFolderHandle(handle) {
+            const db = await openFolderDb();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(FOLDER_STORE_NAME, "readwrite");
+                tx.objectStore(FOLDER_STORE_NAME).put(handle, FOLDER_HANDLE_KEY);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error || new Error("บันทึก Handle โฟลเดอร์ไม่สำเร็จ"));
+            });
+        }
+
+        async function loadPersistedFolderHandle() {
+            try {
+                const db = await openFolderDb();
+                return await new Promise((resolve, reject) => {
+                    const tx = db.transaction(FOLDER_STORE_NAME, "readonly");
+                    const req = tx.objectStore(FOLDER_STORE_NAME).get(FOLDER_HANDLE_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (_) {
+                return null;
+            }
+        }
+
+        async function queryFolderPermission(handle, mode = "readwrite") {
+            if (!handle || typeof handle.queryPermission !== "function") return "prompt";
+            return await handle.queryPermission({ mode });
+        }
+
+        async function ensureFolderPermission(handle, mode = "readwrite") {
+            if (!handle) return false;
+            let perm = await queryFolderPermission(handle, mode);
+            if (perm === "granted") return true;
+            if (typeof handle.requestPermission === "function") {
+                perm = await handle.requestPermission({ mode });
+                if (perm === "granted") return true;
+            }
+            return false;
+        }
+
+        async function refreshFolderStatusUI() {
+            const badge = document.getElementById("folder-status-badge");
+            const nameEl = document.getElementById("folder-name-display");
+            const noteEl = document.getElementById("folder-fallback-note");
+            if (!badge || !nameEl || !noteEl) return;
+
+            if (!isFolderPickerSupported()) {
+                badge.textContent = "ไม่รองรับ";
+                badge.className = "px-2.5 py-1 rounded-full bg-zinc-700/60 text-zinc-300 text-[10px] font-bold shrink-0";
+                nameEl.textContent = storageDirHandle?.name || "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์โดยตรง";
+                noteEl.textContent = isMobileDevice()
+                    ? "Android/iPhone ที่ไม่รองรับ File System Access API: ให้กด 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์ .json หรือบันทึกไฟล์เสียง/รูปภาพผ่านเบราว์เซอร์โดยตรง"
+                    : "เบราว์เซอร์นี้ไม่รองรับ File System Access API (แนะนำ Chrome/Edge บน HTTPS หรือ localhost) สามารถใช้ Export/Download แทนได้";
+                return;
+            }
+
+            if (!storageDirHandle) {
+                badge.textContent = "ยังไม่เลือก";
+                badge.className = "px-2.5 py-1 rounded-full bg-zinc-700/60 text-zinc-300 text-[10px] font-bold shrink-0";
+                nameEl.textContent = "ยังไม่ได้เลือกโฟลเดอร์";
+                noteEl.textContent = "รองรับการจัดเก็บรูปสินค้า วิดีโอ MP4 ไฟล์เสียง และข้อมูลสำรองในโฟลเดอร์ย่อย (ไม่ลบข้อมูลเดิมเมื่อเปลี่ยนโฟลเดอร์)";
+                return;
+            }
+
+            nameEl.textContent = storageDirHandle.name || "โฟลเดอร์ที่เลือก";
+            try {
+                const perm = await queryFolderPermission(storageDirHandle, "readwrite");
+                if (perm === "granted") {
+                    badge.textContent = "พร้อมใช้งาน";
+                    badge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0";
+                } else {
+                    badge.textContent = "ไม่มีสิทธิ์เข้าถึง";
+                    badge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold shrink-0";
+                }
+            } catch (_) {
+                badge.textContent = "ไม่มีสิทธิ์เข้าถึง";
+                badge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold shrink-0";
+            }
+        }
+
+        async function pickStorageFolder(isChange = false) {
+            if (!isFolderPickerSupported()) {
+                showModal(
+                    "อุปกรณ์/เบราว์เซอร์ไม่รองรับการเลือกโฟลเดอร์โดยตรง",
+                    isMobileDevice()
+                        ? "บน Android หรือ iPhone ที่ไม่รองรับ File System Access API ให้ใช้ปุ่ม 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์ .json หรือบันทึกไฟล์เสียง/รูปภาพผ่านเมนูดาวน์โหลดของเบราว์เซอร์แทนครับ"
+                        : "เบราว์เซอร์นี้ไม่รองรับ File System Access API กรุณาใช้ Chrome/Edge บน HTTPS หรือ localhost หรือใช้ปุ่มสำรองข้อมูล (Export) แทนครับ"
+                );
+                await refreshFolderStatusUI();
+                return;
+            }
+
+            try {
+                const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+                const granted = await ensureFolderPermission(handle, "readwrite");
+                storageDirHandle = handle;
+                await persistFolderHandle(handle);
+                await refreshFolderStatusUI();
+
+                if (granted) {
+                    addLog("INFO", `${isChange ? "เปลี่ยน" : "เลือก"}โฟลเดอร์จัดเก็บข้อมูล: "${handle.name}" (คงข้อมูลเดิมไว้ทั้งหมด)`);
+                    showToast(`${isChange ? "เปลี่ยน" : "เลือก"}โฟลเดอร์ "${handle.name}" แล้ว`, "success");
+                } else {
+                    addLog("WARN", `เลือกโฟลเดอร์ "${handle.name}" แต่ยังไม่ได้รับสิทธิ์เขียนไฟล์`);
+                    showToast("เลือกโฟลเดอร์แล้ว แต่ยังไม่มีสิทธิ์เข้าถึง", "error");
+                }
+            } catch (err) {
+                if (err?.name === "AbortError") return;
+                addLog("ERROR", "เลือกโฟลเดอร์ไม่สำเร็จ: " + (err?.message || err));
+                showToast("ไม่สามารถเลือกโฟลเดอร์ได้: " + (err?.message || err), "error");
+                await refreshFolderStatusUI();
+            }
+        }
+
+        async function getSubdirHandle(subfolder) {
+            if (!storageDirHandle) return null;
+            if (!subfolder) return storageDirHandle;
+            return await storageDirHandle.getDirectoryHandle(subfolder, { create: true });
+        }
+
+        async function writeAssetToFolder(subfolder, filename, dataOrBlob) {
+            if (!isFolderPickerSupported() || !storageDirHandle) {
+                return { ok: false, reason: "no_folder" };
+            }
+            const okPerm = await ensureFolderPermission(storageDirHandle, "readwrite");
+            await refreshFolderStatusUI();
+            if (!okPerm) {
+                return { ok: false, reason: "permission_denied" };
+            }
+            const dir = await getSubdirHandle(subfolder);
+            const fileHandle = await dir.getFileHandle(filename, { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(dataOrBlob);
+            await writable.close();
+            return { ok: true, path: `${storageDirHandle.name}/${subfolder ? subfolder + "/" : ""}${filename}` };
+        }
+
+        async function testFolderReadWrite() {
+            if (!isFolderPickerSupported()) {
+                showModal(
+                    "ไม่รองรับการทดสอบโฟลเดอร์โดยตรง",
+                    "เบราว์เซอร์นี้ไม่รองรับ File System Access API จึงยังไม่สามารถเขียนไฟล์ลงโฟลเดอร์โดยตรงได้ แนะนำให้ใช้ปุ่ม 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์แทน"
+                );
+                return;
+            }
+            if (!storageDirHandle) {
+                showToast("กรุณาเลือกโฟลเดอร์จัดเก็บข้อมูลก่อนครับ", "error");
+                return;
+            }
+
+            try {
+                const stamp = new Date().toISOString();
+                const testPayload = `ANGEL AI STUDIO IO TEST\nTimestamp: ${stamp}\nFolder: ${storageDirHandle.name}\n`;
+                const writeRes = await writeAssetToFolder("diagnostics", "angel-ai-studio-test.txt", testPayload);
+                if (!writeRes.ok) {
+                    addLog("WARN", "ทดสอบโฟลเดอร์ล้มเหลว: ไม่มีสิทธิ์เข้าถึง");
+                    showToast("ไม่มีสิทธิ์เขียนไฟล์ในโฟลเดอร์ที่เลือก", "error");
+                    return;
+                }
+
+                const dir = await getSubdirHandle("diagnostics");
+                const fileHandle = await dir.getFileHandle("angel-ai-studio-test.txt");
+                const file = await fileHandle.getFile();
+                const readText = await file.text();
+                if (!readText.includes(stamp)) {
+                    throw new Error("ข้อมูลที่อ่านกลับไม่ตรงกับที่เขียน");
+                }
+
+                addLog("INFO", `ทดสอบเขียน/อ่านไฟล์สำเร็จ (${writeRes.path})`);
+                showModal(
+                    "ทดสอบเขียนและอ่านไฟล์สำเร็จ ✅",
+                    `เขียนและอ่านไฟล์จริงในโฟลเดอร์ "${storageDirHandle.name}/diagnostics/angel-ai-studio-test.txt" สำเร็จแล้ว`
+                );
+            } catch (err) {
+                addLog("ERROR", "Folder IO Test Failed: " + (err?.message || err));
+                await refreshFolderStatusUI();
+                showToast("ทดสอบเขียน/อ่านไฟล์ไม่สำเร็จ: " + (err?.message || err), "error");
+            }
+        }
+
+        // ============================
+        // UI HELPERS
+        // ============================
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const bg = type === "error"
+                ? "bg-rose-600/95"
+                : (type === "success" ? "bg-emerald-600/95" : "bg-zinc-800/95 border border-zinc-700");
+            el.className = `${bg} text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md transition-all duration-300`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById("modal-overlay");
+            overlay.classList.add("hidden");
+            overlay.classList.remove("flex");
+        }
+
+        function showModal(title, message, buttons = null) {
+            document.getElementById("modal-title").textContent = title;
+            const body = document.getElementById("modal-body");
+            if (typeof message === "string") {
+                body.textContent = message;
+            } else {
+                body.innerHTML = "";
+                body.appendChild(message);
+            }
+
+            const actions = document.getElementById("modal-actions");
+            actions.innerHTML = "";
+            const btnList = buttons || [
+                { label: "ตกลง", className: "bg-brand-600 hover:bg-brand-500 text-white", onClick: () => closeModal() }
+            ];
+            btnList.forEach(cfg => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.textContent = cfg.label;
+                b.className = `px-4 py-2 rounded-xl text-xs font-semibold transition ${cfg.className}`;
+                b.addEventListener("click", () => {
+                    closeModal();
+                    if (typeof cfg.onClick === "function") cfg.onClick();
+                });
+                actions.appendChild(b);
+            });
+
+            const overlay = document.getElementById("modal-overlay");
+            overlay.classList.remove("hidden");
+            overlay.classList.add("flex");
+        }
+
+        function showConfirmModal(title, message, confirmLabel = "ยืนยัน", isDanger = false) {
+            return new Promise(resolve => {
+                showModal(title, message, [
+                    { label: "ยกเลิก", className: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200", onClick: () => resolve(false) },
+                    { label: confirmLabel, className: isDanger ? "bg-rose-600 hover:bg-rose-500 text-white" : "bg-brand-600 hover:bg-brand-500 text-white", onClick: () => resolve(true) }
+                ]);
+            });
+        }
+
+        document.getElementById("modal-overlay").addEventListener("click", e => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        async function copyText(text, successMsg = "คัดลอกแล้ว!") {
+            if (!text) return showToast("ไม่มีข้อความให้คัดลอก", "error");
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMsg, "success");
+                    return;
+                }
+            } catch (_) {}
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                if (ok) showToast(successMsg, "success");
+                else showToast("ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง", "error");
+            } catch (_) {
+                showToast("ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง", "error");
+            }
+        }
+
+        // ============================
+        // NAVIGATION
+        // ============================
+        const views = ["dashboard", "products", "content", "video", "voice", "publish", "library", "settings"];
+
+        function navigate(viewName) {
+            if (!views.includes(viewName)) return;
+            const prevView = activeView;
+            activeView = viewName;
+
+            if (prevView === "settings" && viewName !== "settings" && !adminAuth.isUnlocked) {
+                if (adminAuth.mode === "change_old" || adminAuth.mode === "confirm" || (adminAuth.mode === "setup" && localStorage.getItem(PIN_HASH_KEY))) {
+                    adminAuth.mode = "login";
+                    adminAuth.tempPin = "";
+                    adminAuth.buffer = "";
+                }
+            }
+
+            views.forEach(v => {
+                const section = document.getElementById(`view-${v}`);
+                if (section) section.classList.toggle("hidden", v !== viewName);
+            });
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const isActive = btn.dataset.nav === viewName;
+                btn.classList.toggle("text-brand-400", isActive);
+                btn.classList.toggle("text-zinc-500", !isActive);
+            });
+
+            if (viewName === "products") renderProducts();
+            if (viewName === "content") renderProductSelect();
+            if (viewName === "video") applyDurationUI(state.selectedDuration);
+            if (viewName === "publish") renderPublishView();
+            if (viewName === "library") {
+                renderLibrary();
+                updateStorageIndicator();
+                refreshFolderStatusUI();
+            }
+            if (viewName === "settings") {
+                initAdminScreen();
+                renderLogs();
+            } else if (adminAuth.isUnlocked) {
+                scheduleAutoLock();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            refreshIcons();
+        }
+
+        function updateDashboardStats() {
+            document.getElementById("stat-products").textContent = state.products.length;
+            document.getElementById("stat-contents").textContent = state.contents.length;
+            document.getElementById("stat-audios").textContent = state.audiosCount;
+        }
+
+        document.addEventListener("click", e => {
+            const navBtn = e.target.closest("[data-action='nav']");
+            if (navBtn) {
+                navigate(navBtn.dataset.target);
+                return;
+            }
+            if (e.target.closest("[data-action='export-backup']")) {
+                exportBackup();
+                return;
+            }
+            if (e.target.closest("[data-action='import-backup']")) {
+                document.getElementById("backup-file-input").click();
+                return;
+            }
+            const tabBtn = e.target.closest("[data-action='content-tab']");
+            if (tabBtn) {
+                switchContentTab(tabBtn.dataset.tab);
+                return;
+            }
+            const pubFmtBtn = e.target.closest("[data-action='publish-format']");
+            if (pubFmtBtn) {
+                state.publishFormat = pubFmtBtn.dataset.format;
+                renderPublishCards();
+                return;
+            }
+        });
+
+        document.getElementById("btn-pick-folder").addEventListener("click", () => pickStorageFolder(false));
+        document.getElementById("btn-change-folder").addEventListener("click", () => pickStorageFolder(true));
+        document.getElementById("btn-test-folder-io").addEventListener("click", testFolderReadWrite);
+
+        // ============================
+        // 2. PRODUCT MANAGEMENT
+        // ============================
+        let tempImageData = "";
+
+        function compressImageFile(file, maxSize = 640, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                if (!file.type.startsWith("image/")) {
+                    reject(new Error("รองรับเฉพาะไฟล์รูปภาพเท่านั้น"));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("อ่านไฟล์รูปภาพไม่สำเร็จ"));
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("ไม่สามารถเปิดไฟล์รูปภาพนี้ได้"));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxSize || height > maxSize) {
+                            const ratio = Math.min(maxSize / width, maxSize / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.fillStyle = "#18181b";
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function resetProductImagePreview() {
+            tempImageData = "";
+            document.getElementById("product-image-input").value = "";
+            document.getElementById("product-image-preview").src = "";
+            document.getElementById("product-image-size-info").textContent = "";
+            document.getElementById("product-image-preview-wrap").classList.add("hidden");
+            document.getElementById("product-image-placeholder").classList.remove("hidden");
+            document.getElementById("btn-remove-product-image").classList.add("hidden");
+        }
+
+        document.getElementById("btn-remove-product-image").addEventListener("click", resetProductImagePreview);
+
+        document.getElementById("product-image-input").addEventListener("change", async function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file);
+                tempImageData = compressed;
+                const approxKb = Math.round((compressed.length * 0.75) / 1024);
+                document.getElementById("product-image-preview").src = compressed;
+                document.getElementById("product-image-size-info").textContent = `บีบอัดแล้ว ≈ ${approxKb} KB`;
+                document.getElementById("product-image-preview-wrap").classList.remove("hidden");
+                document.getElementById("product-image-placeholder").classList.add("hidden");
+                document.getElementById("btn-remove-product-image").classList.remove("hidden");
+            } catch (err) {
+                showToast(err.message, "error");
+                resetProductImagePreview();
+            }
+        });
+
+        document.getElementById("product-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const name = document.getElementById("product-name").value.trim();
+            const priceVal = Number(document.getElementById("product-price").value);
+            const promo = document.getElementById("product-promo").value.trim();
+            const features = document.getElementById("product-features").value.trim();
+
+            if (!name || !features || !Number.isFinite(priceVal) || priceVal < 0) {
+                showToast("กรุณากรอกข้อมูลสินค้าให้ครบถ้วนและราคาไม่ติดลบ", "error");
+                return;
+            }
+
+            const product = {
+                id: "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+                name,
+                price: String(priceVal),
+                promo,
+                features,
+                image: tempImageData || "",
+                createdAt: new Date().toLocaleDateString("th-TH")
+            };
+
+            state.products.unshift(product);
+            if (!saveState()) {
+                state.products.shift();
+                return;
+            }
+
+            if (product.image && storageDirHandle) {
+                try {
+                    const blob = await (await fetch(product.image)).blob();
+                    const saved = await writeAssetToFolder("images", `${product.id}.jpg`, blob);
+                    if (saved.ok) addLog("INFO", `บันทึกรูปสินค้าลงโฟลเดอร์ ${saved.path}`);
+                } catch (err) {
+                    addLog("WARN", `บันทึกรูปสินค้าลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
+                }
+            }
+
+            addLog("INFO", `บันทึกสินค้า "${product.name}"`);
+            showToast("บันทึกสินค้าเรียบร้อย! กำลังไปหน้า AI Content Studio", "success");
+
+            e.target.reset();
+            resetProductImagePreview();
+            renderProductSelect();
+            document.getElementById("content-product-select").value = product.id;
+            navigate("content");
+        });
+
+        function renderProducts() {
+            const list = document.getElementById("product-list");
+            if (state.products.length === 0) {
+                list.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-zinc-400">ยังไม่มีสินค้าที่บันทึก เพิ่มสินค้าด้านบนได้เลยครับ</div>`;
+                return;
+            }
+            list.innerHTML = state.products.map(p => `
+                <div class="glass-card rounded-2xl p-3 flex items-center gap-3">
+                    <img src="${escapeHtml(safeImageUrl(p.image))}" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-zinc-700" alt="${escapeHtml(p.name)}">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-white truncate">${escapeHtml(p.name)}</p>
+                        <p class="text-xs text-brand-400 font-bold">฿${escapeHtml(p.price)} ${p.promo ? `<span class="text-[10px] text-emerald-400 font-normal">• ${escapeHtml(p.promo)}</span>` : ""}</p>
+                        <p class="text-[10px] text-zinc-400 truncate">${escapeHtml(p.features)}</p>
+                    </div>
+                    <button type="button" data-delete-product="${escapeHtml(p.id)}" class="p-2 text-zinc-500 hover:text-rose-400 transition" aria-label="ลบสินค้า">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            list.querySelectorAll("[data-delete-product]").forEach(btn => {
+                btn.addEventListener("click", () => deleteProduct(btn.dataset.deleteProduct));
+            });
+            refreshIcons();
+        }
+
+        async function deleteProduct(id) {
+            const target = state.products.find(p => p.id === id);
+            if (!target) return;
+            const ok = await showConfirmModal("ยืนยันการลบสินค้า", `ต้องการลบสินค้า "${target.name}" ออกจากอุปกรณ์หรือไม่?`, "ลบสินค้า", true);
+            if (!ok) return;
+            state.products = state.products.filter(p => p.id !== id);
+            saveState();
+            renderProducts();
+            renderProductSelect();
+            showToast("ลบสินค้าแล้ว");
+        }
+
+        function renderProductSelect() {
+            const sel = document.getElementById("content-product-select");
+            const currentVal = sel.value;
+            sel.innerHTML = `<option value="">-- กรุณาเลือกสินค้า --</option>` + state.products.map(p =>
+                `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (฿${escapeHtml(p.price)})</option>`
+            ).join("");
+            if (currentVal && state.products.some(p => p.id === currentVal)) sel.value = currentVal;
+            else if (state.products.length > 0) sel.value = state.products[0].id;
+        }
+
+        // ============================
+        // 3. TARGET AUDIENCE & GEMINI AI
+        // ============================
+        function applyGenderUI(gender) {
+            const allowed = ["ทุกเพศ", "ผู้หญิง", "ผู้ชาย"];
+            const normalized = allowed.includes(gender) ? gender : "ทุกเพศ";
+            state.selectedGender = normalized;
+            document.querySelectorAll("#target-gender-group .target-chip").forEach(b => {
+                const isActive = b.dataset.val === normalized;
+                b.classList.toggle("border-brand-500", isActive);
+                b.classList.toggle("bg-brand-600/20", isActive);
+                b.classList.toggle("text-white", isActive);
+                b.classList.toggle("border-zinc-700", !isActive);
+                b.classList.toggle("bg-zinc-900", !isActive);
+                b.classList.toggle("text-zinc-300", !isActive);
+            });
+        }
+
+        document.querySelectorAll("#target-gender-group .target-chip").forEach(btn => {
+            btn.addEventListener("click", () => applyGenderUI(btn.dataset.val));
+        });
+
+        function applyDurationUI(sec) {
+            const secNum = [15, 30, 45, 60].includes(Number(sec)) ? Number(sec) : 15;
+            state.selectedDuration = secNum;
+            document.querySelectorAll(".dur-btn").forEach(b => {
+                const isActive = Number(b.dataset.sec) === secNum;
+                b.classList.toggle("border-brand-500", isActive);
+                b.classList.toggle("bg-brand-600/20", isActive);
+                b.classList.toggle("text-white", isActive);
+                b.classList.toggle("border-zinc-700", !isActive);
+                b.classList.toggle("bg-zinc-900", !isActive);
+                b.classList.toggle("text-zinc-300", !isActive);
+            });
+        }
+
+        document.querySelectorAll(".dur-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                applyDurationUI(btn.dataset.sec);
+                saveState();
+            });
+        });
+
+        function updateAgeLabel() {
+            const min = parseInt(document.getElementById("age-min").value, 10) || 15;
+            const max = parseInt(document.getElementById("age-max").value, 10) || 28;
+            const label = document.getElementById("age-range-label");
+            if (min > max) {
+                label.textContent = `${min} - ${max} ปี (กรุณาปรับช่วงอายุ)`;
+                label.classList.replace("text-brand-400", "text-rose-400");
+            } else {
+                label.textContent = `${min} - ${max} ปี`;
+                label.classList.replace("text-rose-400", "text-brand-400");
+            }
+        }
+
+        document.getElementById("age-min").addEventListener("input", updateAgeLabel);
+        document.getElementById("age-max").addEventListener("input", updateAgeLabel);
+        document.getElementById("target-gen").addEventListener("change", function () {
+            const range = GEN_AGE_DEFAULTS[this.value];
+            if (range) {
+                document.getElementById("age-min").value = range[0];
+                document.getElementById("age-max").value = range[1];
+                updateAgeLabel();
+            }
+        });
+
+        function selectOptionIfExists(selectId, value) {
+            if (!value) return false;
+            const sel = document.getElementById(selectId);
+            const found = Array.from(sel.options).some(opt => opt.value === value);
+            if (found) sel.value = value;
+            return found;
+        }
+
+        function parseJsonFromGeminiText(rawText) {
+            const trimmed = String(rawText || "").trim();
+            const cleaned = trimmed.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+            return JSON.parse(cleaned);
+        }
+
+        async function extractApiErrorMessage(res) {
+            try {
+                const errJson = await res.json();
+                const msg = errJson?.error?.message;
+                if (msg) return `HTTP ${res.status}: ${msg}`;
+            } catch (_) {}
+            return `HTTP ${res.status}`;
+        }
+
+        async function callGeminiJSON(prompt) {
+            const key = getGeminiApiKey();
+            const model = getGeminiTextModel();
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+            };
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(await extractApiErrorMessage(res));
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error("ไม่พบข้อความตอบกลับจาก Gemini");
+            return parseJsonFromGeminiText(text);
+        }
+
+        document.getElementById("btn-smart-target").addEventListener("click", async () => {
+            const pid = document.getElementById("content-product-select").value;
+            const product = state.products.find(p => p.id === pid);
+            if (!product) return showToast("กรุณาเลือกสินค้าก่อนใช้ AI Smart Target", "error");
+
+            showToast("Gemini กำลังวิเคราะห์กลุ่มเป้าหมายที่แม่นยำ...");
+            try {
+                const prompt = `วิเคราะห์สินค้านี้และแนะนำกลุ่มเป้าหมายภาษาไทย: ชื่อ "${product.name}" ราคา ${product.price} บาท จุดเด่น "${product.features}" โปรโมชั่น "${product.promo}" ตอบเป็น JSON เท่านั้น: {"gender":"ผู้หญิง|ผู้ชาย|ทุกเพศ","generation":"Gen Alpha|Gen Z|Gen Y / Millennials|Gen X|Baby Boomers","ageMin":20,"ageMax":35,"style":"วัยรุ่นทันกระแส|พรีเมียม|อบอุ่น|สนุก / มีม|เน้นข้อมูล / เหตุผล|เน้นปิดการขาย|ครอบครัว|สุขภาพ / ไลฟ์สไตล์","reason":"เหตุผลสั้นๆ"}`;
+                const result = await callGeminiJSON(prompt);
+
+                selectOptionIfExists("target-gen", result.generation);
+                selectOptionIfExists("target-style", result.style);
+                let minAge = parseInt(result.ageMin, 10);
+                let maxAge = parseInt(result.ageMax, 10);
+                if (Number.isFinite(minAge) && Number.isFinite(maxAge)) {
+                    minAge = Math.max(5, Math.min(95, minAge));
+                    maxAge = Math.max(5, Math.min(99, maxAge));
+                    if (minAge > maxAge) [minAge, maxAge] = [maxAge, minAge];
+                    document.getElementById("age-min").value = minAge;
+                    document.getElementById("age-max").value = maxAge;
+                }
+                updateAgeLabel();
+
+                if (result.gender) {
+                    const chip = Array.from(document.querySelectorAll("#target-gender-group .target-chip"))
+                        .find(el => el.dataset.val === result.gender);
+                    if (chip) chip.click();
+                }
+                addLog("INFO", `AI Smart Target สำเร็จสำหรับ "${product.name}"`);
+                showModal("AI Smart Target แนะนำ ✨", result.reason || "ปรับตั้งค่ากลุ่มเป้าหมายให้เหมาะสมกับสินค้าเรียบร้อยแล้ว");
+            } catch (e) {
+                addLog("ERROR", "Smart Target Error: " + e.message);
+                showToast("เรียก Gemini ไม่สำเร็จ: " + e.message, "error");
+            }
+        });
+
+        document.getElementById("btn-generate-content").addEventListener("click", async () => {
+            const pid = document.getElementById("content-product-select").value;
+            const product = state.products.find(p => p.id === pid);
+            if (!product) return showToast("กรุณาเลือกหรือเพิ่มสินค้าก่อนครับ", "error");
+
+            const ageMin = parseInt(document.getElementById("age-min").value, 10);
+            const ageMax = parseInt(document.getElementById("age-max").value, 10);
+            if (!Number.isFinite(ageMin) || !Number.isFinite(ageMax) || ageMin > ageMax) {
+                return showToast("ช่วงอายุไม่ถูกต้อง (อายุต่ำสุดต้องไม่เกินอายุสูงสุด)", "error");
+            }
+
+            const gender = state.selectedGender;
+            const gen = document.getElementById("target-gen").value;
+            const style = document.getElementById("target-style").value;
+            const duration = state.selectedDuration;
+
+            document.getElementById("content-loading").classList.remove("hidden");
+            document.getElementById("content-results-wrap").classList.add("hidden");
+
+            try {
+                const prompt = `คุณคือผู้เชี่ยวชาญการตลาดออนไลน์ สร้างคอนเทนต์โฆษณาภาษาไทย 3 รูปแบบสำหรับสินค้า:
+- ชื่อสินค้า: ${product.name}
+- ราคา: ${product.price} บาท
+- จุดเด่น: ${product.features}
+- โปรโมชั่น: ${product.promo || "ไม่มี"}
+- กลุ่มเป้าหมาย: เพศ${gender}, ${gen} อายุ ${ageMin}-${ageMax} ปี
+- ความยาววิดีโอเป้าหมาย: ${duration} วินาที (สคริปต์ต้องพูดพอดีประมาณ ${duration} วินาที)
+- สไตล์โฆษณา: ${style}
+
+ตอบเป็น JSON โครงสร้างนี้เท่านั้น:
+{
+  "premium": { "title": "หัวข้อโฆษณาหรูหรา", "script": "สคริปต์พูดความยาวประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" },
+  "viral": { "title": "หัวข้อหยุดนิ้ว", "script": "สคริปต์พูดสนุกสะดุดตาประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" },
+  "review": { "title": "หัวข้อรีวิวกันเอง", "script": "สคริปต์พูดเหมือนเพื่อนเล่าสู่กันฟังประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" }
+}`;
+                const data = await callGeminiJSON(prompt);
+                if (!data || (!data.premium && !data.viral && !data.review)) {
+                    throw new Error("รูปแบบ JSON จาก Gemini ไม่ตรงตามโครงสร้างที่กำหนด");
+                }
+
+                state.currentGenerated = {
+                    id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+                    productId: product.id,
+                    productName: product.name,
+                    duration,
+                    createdAt: new Date().toLocaleString("th-TH"),
+                    formats: data
+                };
+                state.contents.unshift(state.currentGenerated);
+                state.publishContentId = state.currentGenerated.id;
+                saveState();
+                addLog("INFO", `Gemini สร้าง 3 คอนเทนต์ (${duration} วิ) ให้ "${product.name}" สำเร็จ`);
+
+                document.getElementById("content-results-wrap").classList.remove("hidden");
+                switchContentTab("premium");
+                showToast("สร้างคอนเทนต์ครบทั้ง 3 รูปแบบแล้ว! ✨", "success");
+            } catch (e) {
+                addLog("ERROR", "Gemini Content Error: " + e.message);
+                showToast("เกิดข้อผิดพลาดในการเรียก Gemini API: " + e.message, "error");
+            } finally {
+                document.getElementById("content-loading").classList.add("hidden");
+            }
+        });
+
+        function switchContentTab(tab) {
+            state.activeTab = tab;
+            ["premium", "viral", "review"].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = "content-tab py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition";
+                } else {
+                    btn.className = "content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition";
+                }
+            });
+
+            if (!state.currentGenerated) return;
+            const item = state.currentGenerated.formats?.[tab];
+            const card = document.getElementById("content-result-card");
+            if (!item) {
+                card.innerHTML = `<p class="text-xs text-zinc-400 text-center py-4">ไม่พบข้อมูลรูปแบบนี้</p>`;
+                return;
+            }
+
+            const title = item.title || "";
+            const script = item.script || "";
+            const videoPrompt = item.videoPrompt || "";
+            const caption = item.caption || "";
+            const hashtags = item.hashtags || "";
+
+            card.innerHTML = `
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400">Headline / Hook</span>
+                    <h4 class="text-base font-bold text-white mt-0.5">${escapeHtml(title)}</h4>
+                </div>
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-[11px] font-semibold text-amber-400">🎙️ สคริปต์เสียงบรรยาย</span>
+                        <button type="button" id="btn-send-voice" class="text-[10px] text-brand-400 hover:underline">ส่งไปพากย์ไทย →</button>
+                    </div>
+                    <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(script)}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-[11px] font-semibold text-pink-400">🎬 Meta AI Video Prompt (9:16)</span>
+                        <button type="button" id="btn-send-video" class="text-[10px] text-brand-400 hover:underline">ส่งไปหน้าวิดีโอ →</button>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-mono leading-relaxed">${escapeHtml(videoPrompt)}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
+                    <span class="text-[11px] font-semibold text-emerald-400">📝 Caption & Hashtags</span>
+                    <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(caption)}</p>
+                    <p class="text-xs text-brand-400 font-medium">${escapeHtml(hashtags)}</p>
+                </div>
+                <button type="button" id="btn-copy-caption-all" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Caption + Hashtag
+                </button>
+            `;
+
+            document.getElementById("btn-send-voice").addEventListener("click", () => {
+                document.getElementById("voice-script-input").value = script;
+                navigate("voice");
+            });
+            document.getElementById("btn-send-video").addEventListener("click", () => {
+                document.getElementById("video-prompt-input").value = videoPrompt;
+                navigate("video");
+            });
+            document.getElementById("btn-copy-caption-all").addEventListener("click", () => {
+                copyText(`${caption}\n${hashtags}`.trim(), "คัดลอก Caption & Hashtag แล้ว");
+            });
+            refreshIcons();
+        }
+
+        // ============================
+        // 4. VIDEO (META AI GUARDRAIL)
+        // ============================
+        document.getElementById("btn-copy-video-prompt").addEventListener("click", () => {
+            copyText(document.getElementById("video-prompt-input").value, "คัดลอก Prompt สำหรับ Meta AI แล้ว");
+        });
+
+        document.getElementById("btn-check-meta-api").addEventListener("click", () => {
+            addLog("WARN", "ตรวจสอบ Meta AI Video API: ยังไม่พบช่องทาง Free API ที่รองรับการสร้าง MP4 โดยตรง");
+            showModal(
+                "แจ้งเตือนตามเงื่อนไข Zero Cost",
+                "Meta AI ยังไม่มีช่องทาง API แบบฟรีสำหรับสร้างไฟล์วิดีโอ MP4 โดยอัตโนมัติ ระบบจึงหยุดการเรียกอัตโนมัติและไม่สลับไปใช้บริการรายอื่น คุณสามารถคัดลอก Prompt ที่ Gemini เตรียมให้ไปสร้างวิดีโอผ่านหน้าเว็บ/แอป Meta AI ได้ฟรีครับ"
+            );
+        });
+
+        // ============================
+        // 5. THAI TTS
+        // ============================
+        function base64ToUint8Array(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes;
+        }
+
+        function isWavBytes(bytes) {
+            return bytes.length >= 12
+                && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46
+                && bytes[8] === 0x57 && bytes[9] === 0x41 && bytes[10] === 0x56 && bytes[11] === 0x45;
+        }
+
+        function pcmToWav(pcm16, sampleRate = 24000) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, "RIFF");
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeStr(8, "WAVE");
+            writeStr(12, "fmt ");
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, "data");
+            view.setUint32(40, pcm16.length * 2, true);
+            for (let i = 0; i < pcm16.length; i++) view.setInt16(44 + i * 2, pcm16[i], true);
+            return new Blob([view], { type: "audio/wav" });
+        }
+
+        document.getElementById("btn-generate-voice").addEventListener("click", async () => {
+            const script = document.getElementById("voice-script-input").value.trim();
+            if (!script) return showToast("กรุณากรอกสคริปต์ภาษาไทยก่อนครับ", "error");
+
+            const voiceName = document.getElementById("voice-gender").value;
+            const tone = document.getElementById("voice-tone").value;
+            const ttsModel = document.getElementById("voice-model-select").value;
+            const key = getGeminiApiKey();
+
+            document.getElementById("voice-loading").classList.remove("hidden");
+            document.getElementById("voice-player-wrap").classList.add("hidden");
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ttsModel)}:generateContent?key=${encodeURIComponent(key)}`;
+                const payload = {
+                    contents: [{ parts: [{ text: `${tone}: ${script}` }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+                    }
+                };
+
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error(await extractApiErrorMessage(res));
+
+                const result = await res.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p?.inlineData?.data);
+                const audioData = part?.inlineData?.data;
+                const mimeType = String(part?.inlineData?.mimeType || "").toLowerCase();
+
+                if (!audioData) throw new Error("ไม่พบข้อมูลเสียงจาก Gemini TTS");
+
+                const rawBytes = base64ToUint8Array(audioData);
+                let wavBlob;
+                if (mimeType.includes("wav") || isWavBytes(rawBytes)) {
+                    wavBlob = new Blob([rawBytes], { type: "audio/wav" });
+                } else {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    const pcm16 = new Int16Array(rawBytes.buffer, rawBytes.byteOffset, Math.floor(rawBytes.byteLength / 2));
+                    wavBlob = pcmToWav(pcm16, sampleRate);
+                }
+
+                if (currentAudioObjectUrl) URL.revokeObjectURL(currentAudioObjectUrl);
+                currentAudioObjectUrl = URL.createObjectURL(wavBlob);
+
+                document.getElementById("voice-audio-el").src = currentAudioObjectUrl;
+                document.getElementById("voice-download-btn").href = currentAudioObjectUrl;
+                document.getElementById("voice-player-wrap").classList.remove("hidden");
+
+                if (storageDirHandle) {
+                    try {
+                        const saved = await writeAssetToFolder("audio", `voice-${Date.now()}.wav`, wavBlob);
+                        if (saved.ok) addLog("INFO", `บันทึกไฟล์เสียงลงโฟลเดอร์ ${saved.path}`);
+                    } catch (err) {
+                        addLog("WARN", `บันทึกไฟล์เสียงลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
+                    }
+                }
+
+                state.audiosCount += 1;
+                saveState();
+                addLog("INFO", `สร้างเสียงพากย์ไทย (${voiceName} • ${ttsModel}) สำเร็จ`);
+                showToast("สร้างเสียงบรรยายภาษาไทยสำเร็จ!", "success");
+            } catch (e) {
+                addLog("ERROR", "TTS Error: " + e.message);
+                showToast("สร้างเสียงไม่สำเร็จ: " + e.message, "error");
+            } finally {
+                document.getElementById("voice-loading").classList.add("hidden");
+            }
+        });
+
+        // ============================
+        // 6. PUBLISH VIEW
+        // ============================
+        document.getElementById("publish-content-select").addEventListener("change", function () {
+            state.publishContentId = this.value;
+            renderPublishCards();
+        });
+
+        function renderPublishView() {
+            const sel = document.getElementById("publish-content-select");
+            if (state.contents.length === 0) {
+                sel.innerHTML = `<option value="">-- ยังไม่มีคอนเทนต์ --</option>`;
+                state.publishContentId = "";
+            } else {
+                sel.innerHTML = state.contents.map(c =>
+                    `<option value="${escapeHtml(c.id)}">${escapeHtml(c.productName)} • ${escapeHtml(c.createdAt)}</option>`
+                ).join("");
+                const valid = state.contents.some(c => c.id === state.publishContentId);
+                if (!valid) state.publishContentId = state.currentGenerated?.id || state.contents[0].id;
+                sel.value = state.publishContentId;
+            }
+            renderPublishCards();
+        }
+
+        function renderPublishCards() {
+            document.querySelectorAll(".pub-fmt-btn").forEach(btn => {
+                const isActive = btn.dataset.format === state.publishFormat;
+                btn.classList.toggle("border-brand-500", isActive);
+                btn.classList.toggle("bg-brand-600/20", isActive);
+                btn.classList.toggle("text-white", isActive);
+                btn.classList.toggle("border-zinc-700", !isActive);
+                btn.classList.toggle("bg-zinc-900", !isActive);
+                btn.classList.toggle("text-zinc-300", !isActive);
+            });
+
+            const container = document.getElementById("publish-platforms");
+            const selectedContent = state.contents.find(c => c.id === state.publishContentId) || state.contents[0];
+            const fmtObj = selectedContent?.formats?.[state.publishFormat]
+                || selectedContent?.formats?.premium
+                || selectedContent?.formats?.viral
+                || selectedContent?.formats?.review;
+            const defaultCap = fmtObj
+                ? `${fmtObj.caption || ""}\n${fmtObj.hashtags || ""}`.trim()
+                : "ยังไม่มีคอนเทนต์ กรุณาสร้างที่หน้า AI Content Studio";
+
+            const platforms = [
+                { name: "Shopee Video", color: "text-orange-400", bg: "bg-orange-500/15", mode: "ดาวน์โหลดไปโพสต์เอง (ไม่บังคับ API เสียเงิน)" },
+                { name: "TikTok", color: "text-cyan-400", bg: "bg-cyan-500/15", mode: "ดาวน์โหลดไปโพสต์เอง / เตรียมแท็กพร้อม" },
+                { name: "Facebook Reels", color: "text-blue-400", bg: "bg-blue-500/15", mode: "ต้องมีสิทธิ์ Page API หรือโพสต์เอง" },
+                { name: "Instagram Reels", color: "text-pink-400", bg: "bg-pink-500/15", mode: "ต้องมีสิทธิ์ IG Graph API หรือโพสต์เอง" }
+            ];
+
+            container.innerHTML = platforms.map((p, idx) => `
+                <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-full ${p.bg} ${p.color} text-xs font-bold shrink-0">${escapeHtml(p.name)}</span>
+                        <span class="text-[10px] text-zinc-400 text-right">${escapeHtml(p.mode)}</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 bg-zinc-900 p-2.5 rounded-xl border border-zinc-800 whitespace-pre-line">${escapeHtml(defaultCap)}</p>
+                    <button type="button" data-copy-platform="${idx}" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition">
+                        คัดลอก Caption สำหรับ ${escapeHtml(p.name)}
+                    </button>
+                </div>
+            `).join("");
+
+            container.querySelectorAll("[data-copy-platform]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const p = platforms[Number(btn.dataset.copyPlatform)];
+                    if (!fmtObj) return showToast("ยังไม่มีคอนเทนต์ให้คัดลอก", "error");
+                    copyText(defaultCap, `คัดลอกแคปชั่นสำหรับ ${p.name} แล้ว`);
+                });
+            });
+        }
+
+        // ============================
+        // 7. LIBRARY, STORAGE & BACKUP / RESTORE
+        // ============================
+        function updateStorageIndicator() {
+            const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
+            const kb = (bytes / 1024).toFixed(1);
+            const pct = Math.min(100, Math.max(2, (bytes / (5 * 1024 * 1024)) * 100));
+            const textEl = document.getElementById("storage-usage-text");
+            const barEl = document.getElementById("storage-bar");
+            if (textEl) textEl.textContent = `${kb} KB / ~5 MB`;
+            if (barEl) {
+                barEl.style.width = `${pct}%`;
+                barEl.classList.toggle("bg-rose-500", pct >= 85);
+                barEl.classList.toggle("bg-cyan-500", pct < 85);
+            }
+        }
+
+        function renderLibrary() {
+            const list = document.getElementById("library-list");
+            if (state.contents.length === 0) {
+                list.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-zinc-400">ยังไม่มีประวัติการสร้างคอนเทนต์</div>`;
+                return;
+            }
+            list.innerHTML = state.contents.map(c => `
+                <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm font-bold text-white truncate">${escapeHtml(c.productName)}</p>
+                        <p class="text-[10px] text-zinc-400">${escapeHtml(c.createdAt)}${c.duration ? ` • ${escapeHtml(c.duration)} วิ` : ""}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-reopen-content="${escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg bg-brand-600/20 hover:bg-brand-600/30 text-brand-400 text-[11px] font-semibold transition">เปิดดู</button>
+                        <button type="button" data-delete-content="${escapeHtml(c.id)}" class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition" aria-label="ลบประวัติ">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            list.querySelectorAll("[data-reopen-content]").forEach(btn => {
+                btn.addEventListener("click", () => reopenContent(btn.dataset.reopenContent));
+            });
+            list.querySelectorAll("[data-delete-content]").forEach(btn => {
+                btn.addEventListener("click", () => deleteContent(btn.dataset.deleteContent));
+            });
+            refreshIcons();
+        }
+
+        function reopenContent(id) {
+            const found = state.contents.find(c => c.id === id);
+            if (!found) return;
+            state.currentGenerated = found;
+            state.publishContentId = found.id;
+            navigate("content");
+            document.getElementById("content-results-wrap").classList.remove("hidden");
+            switchContentTab("premium");
+        }
+
+        async function deleteContent(id) {
+            const found = state.contents.find(c => c.id === id);
+            if (!found) return;
+            const ok = await showConfirmModal("ยืนยันการลบประวัติ", `ต้องการลบสคริปต์ของ "${found.productName}" (${found.createdAt}) หรือไม่?`, "ลบรายการ", true);
+            if (!ok) return;
+            state.contents = state.contents.filter(c => c.id !== id);
+            if (state.currentGenerated?.id === id) {
+                state.currentGenerated = null;
+                document.getElementById("content-results-wrap").classList.add("hidden");
+            }
+            if (state.publishContentId === id) state.publishContentId = "";
+            saveState();
+            renderLibrary();
+            showToast("ลบประวัติรายการนี้แล้ว");
+        }
+
+        document.getElementById("btn-clear-history").addEventListener("click", async () => {
+            if (state.contents.length === 0 && state.audiosCount === 0) return showToast("ไม่มีประวัติให้ล้าง");
+            const ok = await showConfirmModal("ล้างเฉพาะประวัติคอนเทนต์", "รายการสินค้าที่บันทึกไว้จะยังคงอยู่ แต่ประวัติสคริปต์ AI และตัวนับเสียงพากย์จะถูกล้างทั้งหมด", "ล้างประวัติ", true);
+            if (!ok) return;
+            state.contents = [];
+            state.audiosCount = 0;
+            state.currentGenerated = null;
+            state.publishContentId = "";
+            document.getElementById("content-results-wrap").classList.add("hidden");
+            saveState();
+            renderLibrary();
+            showToast("ล้างประวัติคอนเทนต์เรียบร้อยแล้ว");
+        });
+
+        document.getElementById("btn-clear-all").addEventListener("click", async () => {
+            const ok = await showConfirmModal("ล้างข้อมูลทั้งหมดบนอุปกรณ์", "สินค้า, สคริปต์ AI, ตัวนับเสียง และ Log ทั้งหมดจะถูกลบถาวร แนะนำให้กดสำรองข้อมูล (Backup) ก่อนดำเนินการ", "ล้างทั้งหมด", true);
+            if (!ok) return;
+            state.products = [];
+            state.contents = [];
+            state.audiosCount = 0;
+            state.logs = [];
+            state.currentGenerated = null;
+            state.publishContentId = "";
+            document.getElementById("content-results-wrap").classList.add("hidden");
+            saveState();
+            renderProducts();
+            renderProductSelect();
+            renderLibrary();
+            renderLogs();
+            showToast("ล้างข้อมูลบนอุปกรณ์ทั้งหมดแล้ว");
+        });
+
+        async function exportBackup() {
+            const payload = {
+                app: BACKUP_APP_ID,
+                schemaVersion: BACKUP_SCHEMA_VERSION,
+                exportedAt: new Date().toISOString(),
+                includesSecrets: false,
+                data: {
+                    products: state.products,
+                    contents: state.contents,
+                    audiosCount: state.audiosCount,
+                    logs: state.logs.slice(0, MAX_LOGS),
+                    selectedGender: state.selectedGender,
+                    selectedDuration: state.selectedDuration,
+                    autoLockMinutes: adminAuth.autoLockMinutes
+                }
+            };
+            const jsonText = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const filename = `angel-ai-studio-backup-${dateStr}.json`;
+
+            let savedInFolder = false;
+            if (storageDirHandle) {
+                try {
+                    const res = await writeAssetToFolder("backups", filename, blob);
+                    savedInFolder = res.ok;
+                    if (res.ok) addLog("INFO", `บันทึก Backup ลงโฟลเดอร์ ${res.path}`);
+                } catch (err) {
+                    addLog("WARN", `บันทึก Backup ลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
+                }
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            const kb = (blob.size / 1024).toFixed(1);
+            addLog("INFO", `สำรองข้อมูลสำเร็จ (${state.products.length} สินค้า, ${state.contents.length} สคริปต์, ${kb} KB)`);
+            showToast(savedInFolder ? `บันทึกในโฟลเดอร์และดาวน์โหลดแล้ว (${kb} KB)` : `ดาวน์โหลดไฟล์ Backup แล้ว (${kb} KB)`, "success");
+        }
+
+        function sanitizeProduct(item) {
+            if (!item || typeof item !== "object") return null;
+            const name = String(item.name || "").trim();
+            if (!name) return null;
+            return {
+                id: String(item.id || ("p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6))),
+                name: name.slice(0, 120),
+                price: String(Math.max(0, Number(item.price) || 0)),
+                promo: String(item.promo || "").slice(0, 80),
+                features: String(item.features || "").slice(0, 1000),
+                image: typeof item.image === "string" && item.image.startsWith("data:image/") ? item.image : "",
+                createdAt: String(item.createdAt || new Date().toLocaleDateString("th-TH"))
+            };
+        }
+
+        function sanitizeContent(item) {
+            if (!item || typeof item !== "object" || !item.formats || typeof item.formats !== "object") return null;
+            const cleanFmt = f => f && typeof f === "object" ? {
+                title: String(f.title || ""),
+                script: String(f.script || ""),
+                videoPrompt: String(f.videoPrompt || ""),
+                caption: String(f.caption || ""),
+                hashtags: String(f.hashtags || "")
+            } : null;
+            return {
+                id: String(item.id || ("c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6))),
+                productId: String(item.productId || ""),
+                productName: String(item.productName || "สินค้าไม่ระบุชื่อ"),
+                duration: Number(item.duration) || 15,
+                createdAt: String(item.createdAt || new Date().toLocaleString("th-TH")),
+                formats: {
+                    premium: cleanFmt(item.formats.premium),
+                    viral: cleanFmt(item.formats.viral),
+                    review: cleanFmt(item.formats.review)
+                }
+            };
+        }
+
+        function mergeById(existingArr, incomingArr) {
+            const seen = new Set(existingArr.map(x => x.id));
+            const merged = [...existingArr];
+            incomingArr.forEach(item => {
+                if (!seen.has(item.id)) {
+                    seen.add(item.id);
+                    merged.push(item);
+                }
+            });
+            return merged;
+        }
+
+        document.getElementById("backup-file-input").addEventListener("change", async function (e) {
+            const file = e.target.files[0];
+            e.target.value = "";
+            if (!file) return;
+
+            try {
+                const rawText = await file.text();
+                const parsed = JSON.parse(rawText);
+                const payload = parsed?.app === BACKUP_APP_ID ? parsed.data : parsed;
+                if (!payload || typeof payload !== "object" || (!Array.isArray(payload.products) && !Array.isArray(payload.contents))) {
+                    throw new Error("ไฟล์นี้ไม่ใช่ไฟล์สำรองข้อมูลของ ANGEL AI STUDIO ที่ถูกต้อง");
+                }
+
+                const cleanProducts = (Array.isArray(payload.products) ? payload.products : []).map(sanitizeProduct).filter(Boolean);
+                const cleanContents = (Array.isArray(payload.contents) ? payload.contents : []).map(sanitizeContent).filter(Boolean);
+                const cleanLogs = (Array.isArray(payload.logs) ? payload.logs : [])
+                    .filter(l => l && typeof l === "object")
+                    .slice(0, MAX_LOGS)
+                    .map(l => ({ time: String(l.time || ""), level: String(l.level || "INFO"), message: String(l.message || "") }));
+                const cleanAudios = Number.isFinite(payload.audiosCount) ? Math.max(0, Math.floor(payload.audiosCount)) : 0;
+                const exportedLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("th-TH") : "ไม่ระบุวันที่";
+
+                const previewEl = document.createElement("div");
+                previewEl.className = "space-y-2 text-xs text-zinc-300";
+                previewEl.innerHTML = `
+                    <p>วันที่สำรอง: <b class="text-white">${escapeHtml(exportedLabel)}</b></p>
+                    <div class="grid grid-cols-3 gap-2 text-center bg-zinc-950 border border-zinc-800 rounded-xl p-3">
+                        <div><p class="text-base font-bold text-white">${cleanProducts.length}</p><p class="text-[10px] text-zinc-400">สินค้า</p></div>
+                        <div><p class="text-base font-bold text-brand-400">${cleanContents.length}</p><p class="text-[10px] text-zinc-400">สคริปต์ AI</p></div>
+                        <div><p class="text-base font-bold text-emerald-400">${cleanAudios}</p><p class="text-[10px] text-zinc-400">เสียงพากย์</p></div>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">เลือกวิธีนำเข้า: <b>ผสานข้อมูล</b> จะเก็บของเดิมไว้และเพิ่มเฉพาะรายการใหม่ ส่วน <b>เขียนทับทั้งหมด</b> จะแทนที่ข้อมูลปัจจุบันทั้งหมด</p>
+                `;
+
+                const applyRestore = mode => {
+                    const snapshot = JSON.stringify(state);
+                    const prevAutoLock = adminAuth.autoLockMinutes;
+                    const prevAutoLockStored = localStorage.getItem(AUTO_LOCK_KEY);
+                    const rollback = () => {
+                        state = JSON.parse(snapshot);
+                        adminAuth.autoLockMinutes = prevAutoLock;
+                        if (prevAutoLockStored === null) localStorage.removeItem(AUTO_LOCK_KEY);
+                        else localStorage.setItem(AUTO_LOCK_KEY, prevAutoLockStored);
+                        applyDurationUI(state.selectedDuration);
+                        applyGenderUI(state.selectedGender);
+                        updateDashboardStats();
+                        updateStorageIndicator();
+                    };
+                    try {
+                        if (mode === "replace") {
+                            state.products = cleanProducts;
+                            state.contents = cleanContents;
+                            state.audiosCount = cleanAudios;
+                            state.logs = cleanLogs;
+                        } else {
+                            state.products = mergeById(state.products, cleanProducts);
+                            state.contents = mergeById(state.contents, cleanContents);
+                            state.audiosCount = Math.max(state.audiosCount, cleanAudios);
+                            state.logs = [...cleanLogs, ...state.logs].slice(0, MAX_LOGS);
+                        }
+                        if (payload.selectedDuration) applyDurationUI(payload.selectedDuration);
+                        if (payload.selectedGender) applyGenderUI(payload.selectedGender);
+                        if (Number.isFinite(payload.autoLockMinutes) && [1, 3, 5, 15].includes(payload.autoLockMinutes)) {
+                            adminAuth.autoLockMinutes = payload.autoLockMinutes;
+                            localStorage.setItem(AUTO_LOCK_KEY, String(payload.autoLockMinutes));
+                        }
+                        state.currentGenerated = state.contents[0] || null;
+                        state.publishContentId = state.contents[0]?.id || "";
+
+                        if (!saveState()) {
+                            rollback();
+                            showToast("กู้คืนไม่สำเร็จเนื่องจากพื้นที่อุปกรณ์ไม่พอ (ยกเลิกการเปลี่ยนแปลงแล้ว)", "error");
+                            return;
+                        }
+
+                        renderProducts();
+                        renderProductSelect();
+                        renderLibrary();
+                        renderPublishView();
+                        renderLogs();
+                        addLog("INFO", `กู้คืนข้อมูลแบบ ${mode === "replace" ? "Replace" : "Merge"} สำเร็จ (${cleanProducts.length} สินค้า, ${cleanContents.length} สคริปต์)`);
+                        showToast("กู้คืนข้อมูลเรียบร้อยแล้ว!", "success");
+                    } catch (err) {
+                        rollback();
+                        showToast("เกิดข้อผิดพลาดระหว่างกู้คืน: " + err.message, "error");
+                    }
+                };
+
+                showModal("พบไฟล์สำรองข้อมูล", previewEl, [
+                    { label: "ยกเลิก", className: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200" },
+                    { label: "เขียนทับทั้งหมด", className: "bg-rose-600 hover:bg-rose-500 text-white", onClick: () => applyRestore("replace") },
+                    { label: "ผสานข้อมูล (แนะนำ)", className: "bg-cyan-600 hover:bg-cyan-500 text-white", onClick: () => applyRestore("merge") }
+                ]);
+            } catch (err) {
+                addLog("ERROR", "Restore Failed: " + err.message);
+                showToast("อ่านไฟล์สำรองไม่สำเร็จ: " + err.message, "error");
+            }
+        });
+
+        // ============================
+        // 8. ADMIN PIN LOCK & API MANAGEMENT
+        // ============================
+        function loadLockState() {
+            try {
+                const raw = localStorage.getItem(PIN_LOCK_STATE_KEY);
+                if (!raw) return { failedAttempts: 0, lockUntil: 0 };
+                const parsed = JSON.parse(raw);
+                return {
+                    failedAttempts: Math.max(0, parseInt(parsed.failedAttempts || "0", 10)),
+                    lockUntil: Math.max(0, parseInt(parsed.lockUntil || "0", 10))
+                };
+            } catch (_) {
+                return { failedAttempts: 0, lockUntil: 0 };
+            }
+        }
+
+        function saveLockState() {
+            try {
+                localStorage.setItem(PIN_LOCK_STATE_KEY, JSON.stringify({
+                    failedAttempts: adminAuth.failedAttempts,
+                    lockUntil: adminAuth.lockUntil
+                }));
+            } catch (_) {}
+        }
+
+        const initialLock = loadLockState();
+        const adminAuth = {
+            mode: "login",
+            buffer: "",
+            tempPin: "",
+            isUnlocked: false,
+            failedAttempts: initialLock.failedAttempts,
+            lockUntil: initialLock.lockUntil,
+            autoLockTimer: null,
+            autoLockMinutes: parseInt(localStorage.getItem(AUTO_LOCK_KEY) || "5", 10),
+            wipeKeysOnLock: localStorage.getItem(WIPE_KEYS_KEY) === "1"
+        };
+
+        const apiServices = [
+            { id: "gemini", name: "Gemini API", type: "API Key", freeTier: true, status: "disconnected", lastError: "", note: "ใช้งาน Free Tier สำหรับวิเคราะห์สินค้า/สร้างสคริปต์/เสียงไทย (ยังไม่ได้ทดสอบ)" },
+            { id: "meta", name: "Meta AI API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ยังไม่พบช่องทาง Video Generation API แบบฟรีที่เปิดให้ใช้งานโดยตรง", note: "Zero-Cost Guardrail: หยุดรอตรวจสอบ" },
+            { id: "facebook", name: "Facebook API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ต้องใช้ App Review และสิทธิ์ Page API", note: "ยังไม่รองรับการโพสต์อัตโนมัติฟรีในโหมดนี้" },
+            { id: "instagram", name: "Instagram API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ต้องเชื่อมต่อ IG Graph API ผ่านบัญชี Business", note: "ยังไม่รองรับการโพสต์อัตโนมัติฟรีในโหมดนี้" },
+            { id: "shopee", name: "Shopee API", type: "Partner Key", freeTier: false, status: "disconnected", lastError: "Shopee Open Platform จำกัดสิทธิ์เฉพาะร้านค้าที่ผ่านการอนุมัติ", note: "แนะนำดาวน์โหลดไฟล์ไปโพสต์เอง" },
+            { id: "tiktok", name: "TikTok API", type: "Client Secret", freeTier: false, status: "disconnected", lastError: "TikTok Content Posting API ต้องผ่านการตรวจสอบแอป", note: "แนะนำดาวน์โหลดไฟล์ไปโพสต์เอง" },
+            { id: "database", name: "Database", type: "Connection URL", freeTier: true, status: "connected", lastError: "", note: "ใช้ Device Storage (ข้อมูลสินค้า/สคริปต์)" },
+            { id: "storage", name: "Storage", type: "Bucket Key", freeTier: true, status: "connected", lastError: "", note: "ใช้การจัดเก็บบนอุปกรณ์ของผู้ใช้" }
+        ];
+
+        async function hashPin(pin) {
+            const salt = "ANGEL_AI_STUDIO_SALT_2026:";
+            const enc = new TextEncoder().encode(salt + pin);
+            const buf = await crypto.subtle.digest("SHA-256", enc);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function startLockoutCountdown() {
+            if (lockoutTickTimer) clearInterval(lockoutTickTimer);
+            const errEl = document.getElementById("pin-error-msg");
+            const tick = () => {
+                const remainMs = adminAuth.lockUntil - Date.now();
+                if (remainMs <= 0) {
+                    clearInterval(lockoutTickTimer);
+                    lockoutTickTimer = null;
+                    if (adminAuth.lockUntil > 0) {
+                        adminAuth.lockUntil = 0;
+                        saveLockState();
+                        errEl.textContent = "";
+                    }
+                    return;
+                }
+                errEl.textContent = `ระบบถูกล็อกชั่วคราว กรุณารอ ${Math.ceil(remainMs / 1000)} วินาที`;
+            };
+            tick();
+            lockoutTickTimer = setInterval(tick, 1000);
+        }
+
+        function initAdminScreen() {
+            const pinScreen = document.getElementById("admin-pin-screen");
+            const panel = document.getElementById("admin-unlocked-panel");
+            document.getElementById("auto-lock-select").value = String(adminAuth.autoLockMinutes);
+            document.getElementById("wipe-keys-on-lock").checked = adminAuth.wipeKeysOnLock;
+            document.getElementById("gemini-text-model-select").value = getGeminiTextModel();
+
+            if (adminAuth.isUnlocked) {
+                pinScreen.classList.add("hidden");
+                panel.classList.remove("hidden");
+                renderApiServices();
+                scheduleAutoLock();
+                return;
+            }
+
+            pinScreen.classList.remove("hidden");
+            panel.classList.add("hidden");
+            adminAuth.buffer = "";
+            document.getElementById("pin-error-msg").textContent = "";
+
+            const hasPin = !!localStorage.getItem(PIN_HASH_KEY);
+            const cancelBtn = document.getElementById("btn-pin-cancel");
+            if (!hasPin) {
+                adminAuth.mode = "setup";
+                document.getElementById("pin-screen-title").textContent = "ตั้งรหัส PIN ครั้งแรก";
+                document.getElementById("pin-screen-subtitle").textContent = "กำหนดรหัส PIN ตัวเลข 4–8 หลักสำหรับเจ้าของระบบ";
+                cancelBtn.classList.add("hidden");
+            } else if (adminAuth.mode === "change_old") {
+                document.getElementById("pin-screen-title").textContent = "ยืนยันรหัส PIN ปัจจุบัน";
+                document.getElementById("pin-screen-subtitle").textContent = "กรอกรหัสเดิมก่อนตั้งรหัสใหม่";
+                cancelBtn.classList.remove("hidden");
+            } else {
+                adminAuth.mode = "login";
+                document.getElementById("pin-screen-title").textContent = "เข้าสู่ระบบหลังบ้าน";
+                document.getElementById("pin-screen-subtitle").textContent = "กรอกรหัส PIN 4–8 หลักเพื่อจัดการ API";
+                cancelBtn.classList.add("hidden");
+            }
+            renderPinDots();
+            if (Date.now() < adminAuth.lockUntil) startLockoutCountdown();
+        }
+
+        function renderPinDots() {
+            const wrap = document.getElementById("pin-dots");
+            const len = Math.max(4, adminAuth.buffer.length);
+            let html = "";
+            for (let i = 0; i < Math.min(8, len); i++) {
+                const filled = i < adminAuth.buffer.length;
+                html += `<span class="pin-dot w-4 h-4 rounded-full border-2 border-zinc-600 ${filled ? "filled" : ""}"></span>`;
+            }
+            wrap.innerHTML = html;
+        }
+
+        function pinPress(digit) {
+            if (Date.now() < adminAuth.lockUntil) {
+                startLockoutCountdown();
+                return;
+            }
+            if (adminAuth.buffer.length >= 8) return;
+            adminAuth.buffer += digit;
+            document.getElementById("pin-error-msg").textContent = "";
+            renderPinDots();
+        }
+
+        function pinDelete() {
+            adminAuth.buffer = adminAuth.buffer.slice(0, -1);
+            renderPinDots();
+        }
+
+        async function pinSubmit() {
+            const errEl = document.getElementById("pin-error-msg");
+            if (Date.now() < adminAuth.lockUntil) {
+                startLockoutCountdown();
+                return;
+            }
+            if (adminAuth.buffer.length < 4 || adminAuth.buffer.length > 8) {
+                errEl.textContent = "รหัส PIN ต้องเป็นตัวเลข 4–8 หลัก";
+                return;
+            }
+
+            if (adminAuth.mode === "setup") {
+                adminAuth.tempPin = adminAuth.buffer;
+                adminAuth.buffer = "";
+                adminAuth.mode = "confirm";
+                document.getElementById("pin-screen-title").textContent = "ยืนยันรหัส PIN อีกครั้ง";
+                document.getElementById("pin-screen-subtitle").textContent = "กรอกรหัสเดิมซ้ำเพื่อยืนยัน";
+                renderPinDots();
+                return;
+            }
+
+            if (adminAuth.mode === "confirm") {
+                if (adminAuth.buffer !== adminAuth.tempPin) {
+                    adminAuth.buffer = "";
+                    adminAuth.tempPin = "";
+                    adminAuth.mode = "setup";
+                    document.getElementById("pin-screen-title").textContent = "ตั้งรหัส PIN ใหม่";
+                    document.getElementById("pin-screen-subtitle").textContent = "รหัสไม่ตรงกัน กรุณาตั้งใหม่อีกครั้ง";
+                    errEl.textContent = "รหัส PIN ไม่ตรงกัน";
+                    renderPinDots();
+                    return;
+                }
+                const hashed = await hashPin(adminAuth.buffer);
+                localStorage.setItem(PIN_HASH_KEY, hashed);
+                adminAuth.tempPin = "";
+                adminAuth.buffer = "";
+                adminAuth.isUnlocked = true;
+                adminAuth.failedAttempts = 0;
+                adminAuth.lockUntil = 0;
+                saveLockState();
+                addLog("INFO", "ตั้งค่า/เปลี่ยนรหัส PIN หลังบ้านเรียบร้อยแล้ว");
+                showToast("ตั้งรหัส PIN สำเร็จ!", "success");
+                initAdminScreen();
+                return;
+            }
+
+            const enteredHash = await hashPin(adminAuth.buffer);
+            const savedHash = localStorage.getItem(PIN_HASH_KEY);
+            if (enteredHash === savedHash) {
+                adminAuth.failedAttempts = 0;
+                adminAuth.lockUntil = 0;
+                adminAuth.buffer = "";
+                saveLockState();
+                if (adminAuth.mode === "change_old") {
+                    adminAuth.mode = "setup";
+                    document.getElementById("pin-screen-title").textContent = "ตั้งรหัส PIN ใหม่";
+                    document.getElementById("pin-screen-subtitle").textContent = "กำหนดรหัส PIN ใหม่ 4–8 หลัก";
+                    renderPinDots();
+                    return;
+                }
+                adminAuth.isUnlocked = true;
+                addLog("INFO", "เข้าสู่ระบบหลังบ้าน API Management สำเร็จ");
+                initAdminScreen();
+                showToast("ปลดล็อกหลังบ้านแล้ว", "success");
+            } else {
+                adminAuth.failedAttempts += 1;
+                adminAuth.buffer = "";
+                renderPinDots();
+                const remaining = MAX_PIN_ATTEMPTS - adminAuth.failedAttempts;
+                if (remaining <= 0) {
+                    adminAuth.lockUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+                    adminAuth.failedAttempts = 0;
+                    saveLockState();
+                    startLockoutCountdown();
+                    addLog("ERROR", `เข้าสู่ระบบหลังบ้านผิดเกินกำหนด (ล็อก ${LOCKOUT_SECONDS} วินาที)`);
+                } else {
+                    saveLockState();
+                    errEl.textContent = `รหัส PIN ไม่ถูกต้อง (เหลือโอกาส ${remaining} ครั้ง)`;
+                    addLog("WARN", "กรอกรหัส PIN หลังบ้านผิดพลาด");
+                }
+            }
+        }
+
+        document.querySelectorAll("[data-pin-digit]").forEach(btn => {
+            btn.addEventListener("click", () => pinPress(btn.dataset.pinDigit));
+        });
+        document.getElementById("btn-pin-del").addEventListener("click", pinDelete);
+        document.getElementById("btn-pin-submit").addEventListener("click", pinSubmit);
+        document.getElementById("btn-pin-cancel").addEventListener("click", () => {
+            adminAuth.mode = "login";
+            adminAuth.tempPin = "";
+            adminAuth.buffer = "";
+            initAdminScreen();
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                const overlay = document.getElementById("modal-overlay");
+                if (!overlay.classList.contains("hidden")) {
+                    closeModal();
+                    return;
+                }
+            }
+            if (activeView === "settings" && !adminAuth.isUnlocked) {
+                if (/^[0-9]$/.test(e.key)) pinPress(e.key);
+                else if (e.key === "Backspace") { e.preventDefault(); pinDelete(); }
+                else if (e.key === "Enter") { e.preventDefault(); pinSubmit(); }
+            }
+        });
+
+        function lockAdmin(reason = "ล็อกระบบหลังบ้านแล้ว") {
+            adminAuth.isUnlocked = false;
+            adminAuth.mode = "login";
+            adminAuth.tempPin = "";
+            adminAuth.buffer = "";
+            if (adminAuth.autoLockTimer) clearTimeout(adminAuth.autoLockTimer);
+            if (adminAuth.wipeKeysOnLock) {
+                Object.keys(runtimeSecrets).forEach(k => delete runtimeSecrets[k]);
+                const gem = apiServices.find(s => s.id === "gemini");
+                if (gem) gem.status = "disconnected";
+                addLog("INFO", "ล้าง API Key ออกจากหน่วยความจำอัตโนมัติเมื่อล็อก");
+            }
+            addLog("INFO", reason);
+            initAdminScreen();
+            showToast(reason);
+        }
+
+        function scheduleAutoLock() {
+            if (adminAuth.autoLockTimer) clearTimeout(adminAuth.autoLockTimer);
+            if (!adminAuth.isUnlocked) return;
+            adminAuth.autoLockTimer = setTimeout(() => {
+                if (adminAuth.isUnlocked) lockAdmin("ล็อกหลังบ้านอัตโนมัติเนื่องจากไม่มีการใช้งาน");
+            }, adminAuth.autoLockMinutes * 60 * 1000);
+        }
+
+        ["click", "keydown", "input", "touchstart"].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (adminAuth.isUnlocked && activeView === "settings") scheduleAutoLock();
+            }, { passive: true });
+        });
+
+        document.getElementById("btn-lock-admin").addEventListener("click", () => lockAdmin());
+        document.getElementById("btn-change-pin").addEventListener("click", () => {
+            if (!localStorage.getItem(PIN_HASH_KEY)) {
+                adminAuth.isUnlocked = false;
+                adminAuth.mode = "setup";
+            } else {
+                adminAuth.isUnlocked = false;
+                adminAuth.mode = "change_old";
+            }
+            initAdminScreen();
+        });
+        document.getElementById("btn-clear-logs").addEventListener("click", clearLogs);
+
+        document.getElementById("auto-lock-select").addEventListener("change", function () {
+            adminAuth.autoLockMinutes = parseInt(this.value, 10) || 5;
+            localStorage.setItem(AUTO_LOCK_KEY, String(adminAuth.autoLockMinutes));
+            scheduleAutoLock();
+            showToast(`ตั้งเวลาล็อกอัตโนมัติ ${adminAuth.autoLockMinutes} นาที`);
+        });
+
+        document.getElementById("wipe-keys-on-lock").addEventListener("change", function () {
+            adminAuth.wipeKeysOnLock = this.checked;
+            localStorage.setItem(WIPE_KEYS_KEY, this.checked ? "1" : "0");
+            showToast(this.checked ? "จะล้างคีย์ออกจาก RAM ทุกครั้งที่ล็อก" : "คงคีย์ไว้ใน RAM หลังล็อกหน้าตั้งค่า");
+        });
+
+        document.getElementById("gemini-text-model-select").addEventListener("change", function () {
+            localStorage.setItem(GEMINI_MODEL_KEY, this.value);
+            addLog("INFO", `เปลี่ยนโมเดล Gemini เป็น ${this.value}`);
+            showToast(`เลือกโมเดล ${this.value} แล้ว`, "success");
+        });
+
+        document.getElementById("btn-wipe-all-secrets").addEventListener("click", async () => {
+            const ok = await showConfirmModal("ล้างคีย์ทั้งหมดจากหน่วยความจำ", "API Key และ Token ทั้งหมดที่เก็บไว้ใน RAM จะถูกลบทันที", "ล้างคีย์ทั้งหมด", true);
+            if (!ok) return;
+            Object.keys(runtimeSecrets).forEach(k => delete runtimeSecrets[k]);
+            apiServices.forEach(s => {
+                if (s.id !== "database" && s.id !== "storage") s.status = "disconnected";
+            });
+            addLog("INFO", "ล้าง API Key / Token ทั้งหมดออกจาก RAM");
+            renderApiServices();
+            showToast("ล้างคีย์ทั้งหมดแล้ว");
+        });
+
+        function maskSecret(val) {
+            if (!val) return "";
+            if (val.length <= 6) return "••••••";
+            return val.slice(0, 3) + "••••••••" + val.slice(-3);
+        }
+
+        function renderApiServices() {
+            const container = document.getElementById("api-services-list");
+            container.innerHTML = apiServices.map(s => {
+                const badge = s.status === "connected"
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Connected</span>`
+                    : (s.status === "error"
+                        ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-[10px] font-bold">Error</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-zinc-700/60 text-zinc-300 text-[10px] font-bold">Disconnected</span>`);
+                const savedVal = runtimeSecrets[s.id] || "";
+                const hasKey = !!savedVal;
+                return `
+                <div class="glass-card rounded-2xl p-4 space-y-3 border border-zinc-800/80">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-bold text-white">${escapeHtml(s.name)}</h4>
+                            <p class="text-[10px] text-zinc-400">${escapeHtml(s.note)}</p>
+                        </div>
+                        ${badge}
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input id="api-input-${escapeHtml(s.id)}" data-api-input="${escapeHtml(s.id)}" type="password" value="${hasKey ? escapeHtml(maskSecret(savedVal)) : ""}" placeholder="กรอก ${escapeHtml(s.type)}..." ${hasKey ? "disabled" : ""} class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500 disabled:opacity-60">
+                        <button type="button" data-api-action="toggle" data-api-id="${escapeHtml(s.id)}" class="px-2.5 rounded-xl bg-zinc-800 text-zinc-300 hover:text-white" title="แสดง/ซ่อน" aria-label="แสดงหรือซ่อนคีย์">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    ${s.lastError ? `<p class="text-[10px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-2.5 py-1.5">⚠️ ${escapeHtml(s.lastError)}</p>` : ""}
+
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button type="button" data-api-action="save" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-semibold">บันทึก</button>
+                        <button type="button" data-api-action="edit" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold">แก้ไข</button>
+                        <button type="button" data-api-action="delete" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-semibold">ลบ</button>
+                        <button type="button" data-api-action="test" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-[11px] font-semibold">Test</button>
+                    </div>
+                </div>`;
+            }).join("");
+
+            container.querySelectorAll("[data-api-action]").forEach(btn => {
+                const { apiAction, apiId } = btn.dataset;
+                btn.addEventListener("click", () => {
+                    if (apiAction === "toggle") toggleApiKeyVis(apiId);
+                    if (apiAction === "save") saveApiKey(apiId);
+                    if (apiAction === "edit") editApiKey(apiId);
+                    if (apiAction === "delete") deleteApiKey(apiId);
+                    if (apiAction === "test") testServiceConnection(apiId);
+                });
+            });
+
+            container.querySelectorAll("[data-api-input]").forEach(inp => {
+                inp.addEventListener("keydown", e => {
+                    if (e.key === "Enter") { e.preventDefault(); saveApiKey(inp.dataset.apiInput); }
+                });
+            });
+            refreshIcons();
+        }
+
+        function toggleApiKeyVis(id) {
+            const inp = document.getElementById(`api-input-${id}`);
+            if (!inp) return;
+            if (inp.disabled) return showToast("Secret ถูกซ่อนเพื่อความปลอดภัย กด 'แก้ไข' เพื่อกรอกใหม่");
+            inp.type = inp.type === "password" ? "text" : "password";
+        }
+
+        function saveApiKey(id) {
+            const inp = document.getElementById(`api-input-${id}`);
+            if (!inp || inp.disabled) return showToast("กด 'แก้ไข' ก่อนกรอกคีย์ใหม่");
+            const val = inp.value.trim();
+            if (!val) return showToast("กรุณากรอก Key/Token ก่อนบันทึก", "error");
+            runtimeSecrets[id] = val;
+            const svc = apiServices.find(s => s.id === id);
+            if (svc && id === "gemini") {
+                svc.status = "disconnected";
+                svc.lastError = "";
+                svc.note = "บันทึกคีย์ไว้ใน RAM แล้ว — กด Test เพื่อยืนยันการเชื่อมต่อ";
+            }
+            addLog("INFO", `บันทึก Secret ชั่วคราวในหน่วยความจำสำหรับ ${id}`);
+            showToast("บันทึกสำเร็จ (เก็บใน Runtime Memory เท่านั้น)", "success");
+            renderApiServices();
+        }
+
+        function editApiKey(id) {
+            const inp = document.getElementById(`api-input-${id}`);
+            if (!inp) return;
+            inp.disabled = false;
+            inp.value = "";
+            inp.focus();
+            showToast("กรอก Key/Token ใหม่แล้วกดบันทึก");
+        }
+
+        function deleteApiKey(id) {
+            delete runtimeSecrets[id];
+            const svc = apiServices.find(s => s.id === id);
+            if (svc && id !== "database" && id !== "storage") {
+                svc.status = "disconnected";
+                if (id === "gemini") svc.note = "ยังไม่ได้ใส่ API Key (หรือใช้คีย์จาก Runtime Environment)";
+            }
+            addLog("INFO", `ลบ Key/Token ของ ${id}`);
+            showToast("ลบ Key/Token แล้ว");
+            renderApiServices();
+        }
+
+        async function testGeminiConnection() {
+            showToast("กำลังทดสอบการเชื่อมต่อ Gemini API...");
+            try {
+                const res = await callGeminiJSON('ตอบเป็น JSON: {"status":"ok","msg":"เชื่อมต่อ Gemini Free Tier สำเร็จ"}');
+                const msg = res?.msg || "เชื่อมต่อ Gemini Free Tier สำเร็จ";
+                addLog("INFO", msg);
+                showModal("ผลการทดสอบ Gemini API", `เชื่อมต่อสำเร็จ! (${getGeminiTextModel()}) พร้อมใช้งาน Free Tier สำหรับสร้างคอนเทนต์และกลุ่มเป้าหมาย`);
+                return { ok: true, message: msg };
+            } catch (e) {
+                addLog("ERROR", "Gemini Test Failed: " + e.message);
+                showToast("เชื่อมต่อ Gemini ไม่สำเร็จ: " + e.message, "error");
+                return { ok: false, message: e.message };
+            }
+        }
+
+        async function testServiceConnection(id) {
+            const svc = apiServices.find(s => s.id === id);
+            if (!svc) return;
+            if (id === "gemini") {
+                const result = await testGeminiConnection();
+                if (result.ok) {
+                    svc.status = "connected";
+                    svc.lastError = "";
+                    svc.note = `เชื่อมต่อสำเร็จ (${getGeminiTextModel()})`;
+                } else {
+                    svc.status = "error";
+                    svc.lastError = result.message;
+                }
+            } else if (id === "database" || id === "storage") {
+                svc.status = "connected";
+                svc.lastError = "";
+                addLog("INFO", `${svc.name}: ใช้งานพื้นที่อุปกรณ์ได้ปกติ`);
+                showToast(`${svc.name} พร้อมใช้งาน`, "success");
+            } else {
+                svc.status = "error";
+                svc.lastError = "ยังไม่พบช่องทาง API แบบฟรีที่เปิดใช้งานได้จริงในโหมด Zero Cost";
+                addLog("WARN", `Test ${svc.name}: ยังไม่รองรับในโหมด Zero Cost`);
+                showModal(`ผลการทดสอบ ${svc.name}`, svc.lastError + " ระบบจะไม่หลอกว่า Connected ตามข้อกำหนดความปลอดภัย");
+            }
+            renderApiServices();
+        }
+
+        // Initialize App
+        window.addEventListener("load", async () => {
+            loadState();
+            updateAgeLabel();
+            storageDirHandle = await loadPersistedFolderHandle();
+            await refreshFolderStatusUI();
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
