@@ -5,10 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANGEL AI STUDIO — Create Once. Sell Everywhere.</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7l1.8 5.2L23 14l-5.2 1.8L16 21l-1.8-5.2L9 14l5.2-1.8z' fill='white'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Thai -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
     <script>
         tailwind.config = {
@@ -41,29 +44,20 @@
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes pulse-glow {
             0%, 100% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.35); }
             50% { box-shadow: 0 0 28px rgba(139, 92, 246, 0.65); }
         }
-        .btn-hero-glow {
-            animation: pulse-glow 2.5s infinite ease-in-out;
-        }
+        .btn-hero-glow { animation: pulse-glow 2.5s infinite ease-in-out; }
         .glass-card {
             background: rgba(24, 24, 27, 0.72);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .pin-dot {
-            transition: all 0.15s ease;
-        }
+        .pin-dot { transition: all 0.15s ease; }
         .pin-dot.filled {
             background-color: #a78bfa;
             border-color: #a78bfa;
@@ -77,10 +71,10 @@
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
 
-    <!-- Toast Notification Container -->
+    <!-- Toast Container -->
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
 
-    <!-- Reusable Modal Container -->
+    <!-- Reusable Modal -->
     <div id="modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[90] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <h3 id="modal-title" class="text-lg font-bold text-white">แจ้งเตือน</h3>
@@ -91,7 +85,7 @@
         </div>
     </div>
 
-    <!-- Hidden Restore JSON File Input -->
+    <!-- Hidden Backup Restore Input -->
     <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden">
 
     <!-- Top Header -->
@@ -178,8 +172,8 @@
                         <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-2.5">
                             <i data-lucide="clapperboard" class="w-5 h-5"></i>
                         </div>
-                        <p class="text-sm font-semibold text-white">4. สร้างวิดีโอ</p>
-                        <p class="text-[11px] text-zinc-400 mt-0.5">Meta AI (9:16 MP4)</p>
+                        <p class="text-sm font-semibold text-white">4. Video Studio</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Prompt & นำเข้า MP4</p>
                     </button>
 
                     <button type="button" data-action="nav" data-target="voice" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
@@ -265,7 +259,7 @@
 
                 <div>
                     <label for="product-features" class="block text-xs font-medium text-zinc-300 mb-1.5">จุดเด่นสินค้า *</label>
-                    <textarea id="product-features" rows="3" required maxlength="1000" placeholder="ซึมไว ไม่เหนียวเหนอะหนะ เห็นผลใน 7 วัน เหมาะกับผิวแพ้ง่าย..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500 resize-none"></textarea>
+                    <textarea id="product-features" rows="3" required maxlength="1000" placeholder="ซึมไว ไม่เหนียวเหนอะหนะ เหมาะกับผิวแพ้ง่าย..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500 resize-none"></textarea>
                 </div>
 
                 <button type="submit" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
@@ -279,7 +273,7 @@
             </div>
         </section>
 
-        <!-- 3. AI CONTENT STUDIO VIEW (GEMINI) -->
+        <!-- 3. AI CONTENT STUDIO VIEW (GEMINI UPGRADED) -->
         <section id="view-content" class="hidden space-y-5">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
                 <i data-lucide="wand-2" class="w-5 h-5 text-purple-400"></i> AI Content Studio (Gemini)
@@ -370,6 +364,7 @@
             </div>
 
             <div id="content-results-wrap" class="hidden space-y-4">
+                <div id="product-analysis-card" class="glass-card rounded-2xl p-4 space-y-2 border border-brand-500/25 hidden"></div>
                 <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
                     <button type="button" data-action="content-tab" data-tab="premium" id="tab-premium" class="content-tab py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">💎 Premium</button>
                     <button type="button" data-action="content-tab" data-tab="viral" id="tab-viral" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">🔥 Viral</button>
@@ -379,18 +374,18 @@
             </div>
         </section>
 
-        <!-- 4. VIDEO CREATION VIEW (META AI) -->
+        <!-- 4. VIDEO STUDIO VIEW -->
         <section id="view-video" class="hidden space-y-5">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i data-lucide="clapperboard" class="w-5 h-5 text-pink-400"></i> สร้างวิดีโอ (Meta AI)
+                <i data-lucide="clapperboard" class="w-5 h-5 text-pink-400"></i> สร้างวิดีโอ (Video Studio)
             </h2>
 
             <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3">
                 <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
                 <div>
-                    <h4 class="text-xs font-bold text-amber-300">เงื่อนไข Meta AI (Zero Cost Guardrail)</h4>
+                    <h4 class="text-xs font-bold text-amber-300">เงื่อนไข Zero Cost Guardrail</h4>
                     <p class="text-[11px] text-amber-100/80 mt-1 leading-relaxed">
-                        ตามข้อกำหนดข้อ 6: ระบบจะใช้ <b>Meta AI</b> เป็นผู้ผลิตวิดีโอหลักเพียงรายเดียว และ<b>จะไม่สลับไปใช้บริการรายอื่นเอง</b> ปัจจุบันยังไม่พบช่องทาง Meta Video Generation API แบบฟรีที่เปิดใช้งานได้โดยตรง
+                        ระบบไม่เรียก Video API แบบเสียเงินโดยอัตโนมัติ คุณสามารถนำเข้า/ดูตัวอย่างวิดีโอ ดาวน์โหลดไฟล์ผ่านเบราว์เซอร์ หรือคัดลอก Prompt ไปใช้งานได้ตามต้องการ
                     </p>
                 </div>
             </div>
@@ -413,11 +408,19 @@
 
                 <div class="flex flex-col gap-2">
                     <button type="button" id="btn-copy-video-prompt" class="w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
-                        <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Prompt ไปวางใน Meta AI
+                        <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Video Prompt
                     </button>
-                    <button type="button" id="btn-check-meta-api" class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
-                        <i data-lucide="plug-zap" class="w-4 h-4"></i> ตรวจสอบสถานะการเชื่อมต่อ Meta API
-                    </button>
+                    <label for="video-import-input" class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i> นำเข้าไฟล์วิดีโอ (MP4) เพื่อ Preview / ดาวน์โหลด
+                        <input id="video-import-input" type="file" accept="video/mp4,video/*" class="hidden">
+                    </label>
+                </div>
+
+                <div id="video-preview-wrap" class="hidden rounded-2xl bg-zinc-900 border border-zinc-700 p-4 space-y-3">
+                    <video id="video-preview-el" controls class="w-full rounded-xl max-h-80 bg-black"></video>
+                    <a id="video-download-btn" download="angel-ai-video.mp4" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลดไฟล์วิดีโอ (.MP4)
+                    </a>
                 </div>
             </div>
         </section>
@@ -453,8 +456,8 @@
                 <div>
                     <label for="voice-model-select" class="block text-xs font-medium text-zinc-300 mb-1.5">โมเดลเสียง (Free Tier)</label>
                     <select id="voice-model-select" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
-                        <option value="gemini-3.8-flash-lite-tts" selected>Gemini 3.8 Flash-Lite TTS (เร็ว • แนะนำ)</option>
-                        <option value="gemini-3.8-flash-tts">Gemini 3.8 Flash TTS (อารมณ์ละเอียด)</option>
+                        <option value="gemini-2.5-flash-preview-tts" selected>Gemini Flash-Lite TTS (เร็ว • แนะนำ)</option>
+                        <option value="gemini-2.5-flash-tts">Gemini Flash TTS (อารมณ์ละเอียด)</option>
                     </select>
                 </div>
 
@@ -512,50 +515,6 @@
                 </h2>
             </div>
 
-            <!-- Storage Indicator -->
-            <div class="glass-card rounded-2xl p-4 space-y-2">
-                <div class="flex justify-between text-xs">
-                    <span class="text-zinc-400">พื้นที่จัดเก็บบนอุปกรณ์ (LocalStorage)</span>
-                    <span id="storage-usage-text" class="text-cyan-400 font-semibold">0 KB / ~5 MB</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
-                    <div id="storage-bar" class="h-full bg-cyan-500 rounded-full transition-all" style="width: 2%"></div>
-                </div>
-            </div>
-
-            <!-- Folder Storage System (File System Access API + IndexedDB Handle) -->
-            <div class="glass-card rounded-3xl p-5 space-y-3 border border-brand-500/25">
-                <div class="flex items-start justify-between gap-2">
-                    <div class="flex items-start gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="folder-open" class="w-5 h-5"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-white">โฟลเดอร์จัดเก็บข้อมูลบนอุปกรณ์</h3>
-                            <p id="folder-name-display" class="text-xs text-zinc-300 truncate mt-0.5">ยังไม่ได้เลือกโฟลเดอร์</p>
-                        </div>
-                    </div>
-                    <span id="folder-status-badge" class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold shrink-0">ไม่รองรับ</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" id="btn-pick-folder" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                        <i data-lucide="folder-plus" class="w-4 h-4"></i> เลือกโฟลเดอร์จัดเก็บข้อมูล
-                    </button>
-                    <button type="button" id="btn-change-folder" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> เปลี่ยนโฟลเดอร์
-                    </button>
-                </div>
-
-                <button type="button" id="btn-test-folder-io" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                    <i data-lucide="file-check-2" class="w-4 h-4"></i> ทดสอบการเขียนไฟล์และอ่านไฟล์
-                </button>
-
-                <p id="folder-fallback-note" class="text-[10px] text-zinc-400 leading-relaxed">
-                    รองรับการจัดเก็บรูปสินค้า วิดีโอ MP4 ไฟล์เสียง และข้อมูลสำรองในโฟลเดอร์ย่อย (หากใช้ Android/iPhone ที่ไม่รองรับ ให้ใช้ปุ่มสำรอง/ดาวน์โหลดไฟล์แทน)
-                </p>
-            </div>
-
             <!-- Backup & Restore Panel -->
             <div class="glass-card rounded-3xl p-5 space-y-3 border border-cyan-500/20">
                 <div class="flex items-start gap-2.5">
@@ -565,7 +524,7 @@
                     <div>
                         <h3 class="text-sm font-bold text-white">สำรองและกู้คืนข้อมูล (Backup / Restore)</h3>
                         <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
-                            ส่งออกสินค้า, สคริปต์ AI, ประวัติ และค่าตั้งการใช้งานเป็นไฟล์ <code>.json</code> เพื่อเก็บไว้หรือย้ายเครื่องได้
+                            ส่งออกสินค้า, สคริปต์ AI, ประวัติ และค่าตั้งการใช้งานเป็นไฟล์ <code>.json</code> ผ่านเบราว์เซอร์เพื่อเก็บไว้หรือย้ายเครื่องได้
                         </p>
                     </div>
                 </div>
@@ -675,8 +634,8 @@
                             <p class="text-[10px] text-zinc-400">ใช้สร้างคอนเทนต์และ AI Smart Target</p>
                         </div>
                         <select id="gemini-text-model-select" class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-[11px] text-white focus:outline-none focus:border-brand-500">
-                            <option value="gemini-3.6-flash" selected>gemini-3.6-flash</option>
-                            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                            <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview</option>
+                            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
                             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
                         </select>
                     </div>
@@ -733,7 +692,7 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Navigation Bar (5 buttons) -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-800/80 px-2 pb-[env(safe-area-inset-bottom)]">
         <div class="max-w-lg mx-auto grid grid-cols-5 h-16 items-center">
             <button type="button" data-action="nav" data-target="dashboard" data-nav="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-brand-400">
@@ -767,7 +726,7 @@
         // ============================
         // CONSTANTS & CONFIG
         // ============================
-        const apiKey = "";
+        const apiKey = ""; // Leave empty so Canvas injects it automatically
         const STORAGE_KEY = "angel_ai_studio_data_v1";
         const PIN_HASH_KEY = "angel_admin_pin_hash_v1";
         const PIN_LOCK_STATE_KEY = "angel_admin_lock_state_v1";
@@ -779,11 +738,6 @@
         const MAX_LOGS = 50;
         const BACKUP_APP_ID = "ANGEL_AI_STUDIO";
         const BACKUP_SCHEMA_VERSION = 2;
-
-        // Folder Storage (IndexedDB for FileSystemDirectoryHandle persistence)
-        const FOLDER_DB_NAME = "angel_fs_handle_db_v1";
-        const FOLDER_STORE_NAME = "handles";
-        const FOLDER_HANDLE_KEY = "storage_dir";
 
         const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
@@ -804,9 +758,9 @@
 
         const runtimeSecrets = {};
         let currentAudioObjectUrl = "";
+        let currentVideoObjectUrl = "";
         let lockoutTickTimer = null;
         let activeView = "dashboard";
-        let storageDirHandle = null;
 
         let state = {
             products: [],
@@ -826,19 +780,14 @@
         // ============================
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, ch => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
             }[ch]));
         }
 
         function safeImageUrl(url) {
             if (typeof url !== "string" || !url.trim()) return FALLBACK_PRODUCT_IMG;
             const trimmed = url.trim();
-            if (trimmed.startsWith("data:image/")) return trimmed;
-            if (trimmed.startsWith("https://")) return trimmed;
+            if (trimmed.startsWith("data:image/") || trimmed.startsWith("https://")) return trimmed;
             return FALLBACK_PRODUCT_IMG;
         }
 
@@ -848,8 +797,8 @@
 
         function getGeminiTextModel() {
             const saved = localStorage.getItem(GEMINI_MODEL_KEY);
-            const allowed = ["gemini-3.6-flash", "gemini-3-flash-preview", "gemini-3.5-flash-lite"];
-            return allowed.includes(saved) ? saved : "gemini-3.6-flash";
+            const allowed = ["gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+            return allowed.includes(saved) ? saved : "gemini-3-flash-preview";
         }
 
         function refreshIcons() {
@@ -867,7 +816,9 @@
                         state.products = Array.isArray(parsed.products) ? parsed.products : [];
                         state.contents = Array.isArray(parsed.contents) ? parsed.contents : [];
                         state.audiosCount = Number.isFinite(parsed.audiosCount) ? Math.max(0, parsed.audiosCount) : 0;
-                        state.logs = Array.isArray(parsed.logs) ? parsed.logs.slice(0, MAX_LOGS) : [];
+                        state.logs = Array.isArray(parsed.logs)
+                            ? parsed.logs.filter(l => !/meta ai|tiktok api|database|folder/i.test(String(l?.message || ""))).slice(0, MAX_LOGS)
+                            : [];
                         if (parsed.selectedGender) state.selectedGender = parsed.selectedGender;
                         if (parsed.selectedDuration) state.selectedDuration = Number(parsed.selectedDuration) || 15;
                     }
@@ -878,7 +829,6 @@
             applyDurationUI(state.selectedDuration);
             applyGenderUI(state.selectedGender);
             updateDashboardStats();
-            updateStorageIndicator();
         }
 
         function serializeStateForStorage() {
@@ -896,7 +846,6 @@
             try {
                 localStorage.setItem(STORAGE_KEY, serializeStateForStorage());
                 updateDashboardStats();
-                updateStorageIndicator();
                 return true;
             } catch (e) {
                 showToast("พื้นที่จัดเก็บข้อมูลบนอุปกรณ์เต็ม กรุณาลบข้อมูลเก่าหรือสำรองข้อมูลออก", "error");
@@ -910,10 +859,7 @@
             if (state.logs.length > MAX_LOGS) state.logs.length = MAX_LOGS;
             renderLogs();
             if (!skipPersist) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, serializeStateForStorage());
-                    updateStorageIndicator();
-                } catch (_) {}
+                try { localStorage.setItem(STORAGE_KEY, serializeStateForStorage()); } catch (_) {}
             }
         }
 
@@ -935,215 +881,6 @@
                 const color = l.level === "ERROR" ? "text-rose-400" : (l.level === "WARN" ? "text-amber-400" : "text-emerald-400");
                 return `<div><span class="text-zinc-500">[${escapeHtml(l.time)}]</span> <span class="${color} font-bold">${escapeHtml(l.level)}:</span> ${escapeHtml(l.message)}</div>`;
             }).join("");
-        }
-
-        // ============================
-        // FOLDER STORAGE (FILE SYSTEM ACCESS API + INDEXEDDB)
-        // ============================
-        function isFolderPickerSupported() {
-            return typeof window.showDirectoryPicker === "function" && window.isSecureContext;
-        }
-
-        function isMobileDevice() {
-            return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-        }
-
-        function openFolderDb() {
-            return new Promise((resolve, reject) => {
-                if (!("indexedDB" in window)) {
-                    reject(new Error("เบราว์เซอร์ไม่รองรับ IndexedDB"));
-                    return;
-                }
-                const req = indexedDB.open(FOLDER_DB_NAME, 1);
-                req.onupgradeneeded = () => {
-                    const db = req.result;
-                    if (!db.objectStoreNames.contains(FOLDER_STORE_NAME)) {
-                        db.createObjectStore(FOLDER_STORE_NAME);
-                    }
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error || new Error("เปิด IndexedDB ไม่สำเร็จ"));
-            });
-        }
-
-        async function persistFolderHandle(handle) {
-            const db = await openFolderDb();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(FOLDER_STORE_NAME, "readwrite");
-                tx.objectStore(FOLDER_STORE_NAME).put(handle, FOLDER_HANDLE_KEY);
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error || new Error("บันทึก Handle โฟลเดอร์ไม่สำเร็จ"));
-            });
-        }
-
-        async function loadPersistedFolderHandle() {
-            try {
-                const db = await openFolderDb();
-                return await new Promise((resolve, reject) => {
-                    const tx = db.transaction(FOLDER_STORE_NAME, "readonly");
-                    const req = tx.objectStore(FOLDER_STORE_NAME).get(FOLDER_HANDLE_KEY);
-                    req.onsuccess = () => resolve(req.result || null);
-                    req.onerror = () => reject(req.error);
-                });
-            } catch (_) {
-                return null;
-            }
-        }
-
-        async function queryFolderPermission(handle, mode = "readwrite") {
-            if (!handle || typeof handle.queryPermission !== "function") return "prompt";
-            return await handle.queryPermission({ mode });
-        }
-
-        async function ensureFolderPermission(handle, mode = "readwrite") {
-            if (!handle) return false;
-            let perm = await queryFolderPermission(handle, mode);
-            if (perm === "granted") return true;
-            if (typeof handle.requestPermission === "function") {
-                perm = await handle.requestPermission({ mode });
-                if (perm === "granted") return true;
-            }
-            return false;
-        }
-
-        async function refreshFolderStatusUI() {
-            const badge = document.getElementById("folder-status-badge");
-            const nameEl = document.getElementById("folder-name-display");
-            const noteEl = document.getElementById("folder-fallback-note");
-            if (!badge || !nameEl || !noteEl) return;
-
-            if (!isFolderPickerSupported()) {
-                badge.textContent = "ไม่รองรับ";
-                badge.className = "px-2.5 py-1 rounded-full bg-zinc-700/60 text-zinc-300 text-[10px] font-bold shrink-0";
-                nameEl.textContent = storageDirHandle?.name || "เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์โดยตรง";
-                noteEl.textContent = isMobileDevice()
-                    ? "Android/iPhone ที่ไม่รองรับ File System Access API: ให้กด 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์ .json หรือบันทึกไฟล์เสียง/รูปภาพผ่านเบราว์เซอร์โดยตรง"
-                    : "เบราว์เซอร์นี้ไม่รองรับ File System Access API (แนะนำ Chrome/Edge บน HTTPS หรือ localhost) สามารถใช้ Export/Download แทนได้";
-                return;
-            }
-
-            if (!storageDirHandle) {
-                badge.textContent = "ยังไม่เลือก";
-                badge.className = "px-2.5 py-1 rounded-full bg-zinc-700/60 text-zinc-300 text-[10px] font-bold shrink-0";
-                nameEl.textContent = "ยังไม่ได้เลือกโฟลเดอร์";
-                noteEl.textContent = "รองรับการจัดเก็บรูปสินค้า วิดีโอ MP4 ไฟล์เสียง และข้อมูลสำรองในโฟลเดอร์ย่อย (ไม่ลบข้อมูลเดิมเมื่อเปลี่ยนโฟลเดอร์)";
-                return;
-            }
-
-            nameEl.textContent = storageDirHandle.name || "โฟลเดอร์ที่เลือก";
-            try {
-                const perm = await queryFolderPermission(storageDirHandle, "readwrite");
-                if (perm === "granted") {
-                    badge.textContent = "พร้อมใช้งาน";
-                    badge.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold shrink-0";
-                } else {
-                    badge.textContent = "ไม่มีสิทธิ์เข้าถึง";
-                    badge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold shrink-0";
-                }
-            } catch (_) {
-                badge.textContent = "ไม่มีสิทธิ์เข้าถึง";
-                badge.className = "px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold shrink-0";
-            }
-        }
-
-        async function pickStorageFolder(isChange = false) {
-            if (!isFolderPickerSupported()) {
-                showModal(
-                    "อุปกรณ์/เบราว์เซอร์ไม่รองรับการเลือกโฟลเดอร์โดยตรง",
-                    isMobileDevice()
-                        ? "บน Android หรือ iPhone ที่ไม่รองรับ File System Access API ให้ใช้ปุ่ม 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์ .json หรือบันทึกไฟล์เสียง/รูปภาพผ่านเมนูดาวน์โหลดของเบราว์เซอร์แทนครับ"
-                        : "เบราว์เซอร์นี้ไม่รองรับ File System Access API กรุณาใช้ Chrome/Edge บน HTTPS หรือ localhost หรือใช้ปุ่มสำรองข้อมูล (Export) แทนครับ"
-                );
-                await refreshFolderStatusUI();
-                return;
-            }
-
-            try {
-                const handle = await window.showDirectoryPicker({ mode: "readwrite" });
-                const granted = await ensureFolderPermission(handle, "readwrite");
-                storageDirHandle = handle;
-                await persistFolderHandle(handle);
-                await refreshFolderStatusUI();
-
-                if (granted) {
-                    addLog("INFO", `${isChange ? "เปลี่ยน" : "เลือก"}โฟลเดอร์จัดเก็บข้อมูล: "${handle.name}" (คงข้อมูลเดิมไว้ทั้งหมด)`);
-                    showToast(`${isChange ? "เปลี่ยน" : "เลือก"}โฟลเดอร์ "${handle.name}" แล้ว`, "success");
-                } else {
-                    addLog("WARN", `เลือกโฟลเดอร์ "${handle.name}" แต่ยังไม่ได้รับสิทธิ์เขียนไฟล์`);
-                    showToast("เลือกโฟลเดอร์แล้ว แต่ยังไม่มีสิทธิ์เข้าถึง", "error");
-                }
-            } catch (err) {
-                if (err?.name === "AbortError") return;
-                addLog("ERROR", "เลือกโฟลเดอร์ไม่สำเร็จ: " + (err?.message || err));
-                showToast("ไม่สามารถเลือกโฟลเดอร์ได้: " + (err?.message || err), "error");
-                await refreshFolderStatusUI();
-            }
-        }
-
-        async function getSubdirHandle(subfolder) {
-            if (!storageDirHandle) return null;
-            if (!subfolder) return storageDirHandle;
-            return await storageDirHandle.getDirectoryHandle(subfolder, { create: true });
-        }
-
-        async function writeAssetToFolder(subfolder, filename, dataOrBlob) {
-            if (!isFolderPickerSupported() || !storageDirHandle) {
-                return { ok: false, reason: "no_folder" };
-            }
-            const okPerm = await ensureFolderPermission(storageDirHandle, "readwrite");
-            await refreshFolderStatusUI();
-            if (!okPerm) {
-                return { ok: false, reason: "permission_denied" };
-            }
-            const dir = await getSubdirHandle(subfolder);
-            const fileHandle = await dir.getFileHandle(filename, { create: true });
-            const writable = await fileHandle.createWritable();
-            await writable.write(dataOrBlob);
-            await writable.close();
-            return { ok: true, path: `${storageDirHandle.name}/${subfolder ? subfolder + "/" : ""}${filename}` };
-        }
-
-        async function testFolderReadWrite() {
-            if (!isFolderPickerSupported()) {
-                showModal(
-                    "ไม่รองรับการทดสอบโฟลเดอร์โดยตรง",
-                    "เบราว์เซอร์นี้ไม่รองรับ File System Access API จึงยังไม่สามารถเขียนไฟล์ลงโฟลเดอร์โดยตรงได้ แนะนำให้ใช้ปุ่ม 'สำรองข้อมูล (Export)' เพื่อดาวน์โหลดไฟล์แทน"
-                );
-                return;
-            }
-            if (!storageDirHandle) {
-                showToast("กรุณาเลือกโฟลเดอร์จัดเก็บข้อมูลก่อนครับ", "error");
-                return;
-            }
-
-            try {
-                const stamp = new Date().toISOString();
-                const testPayload = `ANGEL AI STUDIO IO TEST\nTimestamp: ${stamp}\nFolder: ${storageDirHandle.name}\n`;
-                const writeRes = await writeAssetToFolder("diagnostics", "angel-ai-studio-test.txt", testPayload);
-                if (!writeRes.ok) {
-                    addLog("WARN", "ทดสอบโฟลเดอร์ล้มเหลว: ไม่มีสิทธิ์เข้าถึง");
-                    showToast("ไม่มีสิทธิ์เขียนไฟล์ในโฟลเดอร์ที่เลือก", "error");
-                    return;
-                }
-
-                const dir = await getSubdirHandle("diagnostics");
-                const fileHandle = await dir.getFileHandle("angel-ai-studio-test.txt");
-                const file = await fileHandle.getFile();
-                const readText = await file.text();
-                if (!readText.includes(stamp)) {
-                    throw new Error("ข้อมูลที่อ่านกลับไม่ตรงกับที่เขียน");
-                }
-
-                addLog("INFO", `ทดสอบเขียน/อ่านไฟล์สำเร็จ (${writeRes.path})`);
-                showModal(
-                    "ทดสอบเขียนและอ่านไฟล์สำเร็จ ✅",
-                    `เขียนและอ่านไฟล์จริงในโฟลเดอร์ "${storageDirHandle.name}/diagnostics/angel-ai-studio-test.txt" สำเร็จแล้ว`
-                );
-            } catch (err) {
-                addLog("ERROR", "Folder IO Test Failed: " + (err?.message || err));
-                await refreshFolderStatusUI();
-                showToast("ทดสอบเขียน/อ่านไฟล์ไม่สำเร็จ: " + (err?.message || err), "error");
-            }
         }
 
         // ============================
@@ -1179,7 +916,6 @@
                 body.innerHTML = "";
                 body.appendChild(message);
             }
-
             const actions = document.getElementById("modal-actions");
             actions.innerHTML = "";
             const btnList = buttons || [
@@ -1196,7 +932,6 @@
                 });
                 actions.appendChild(b);
             });
-
             const overlay = document.getElementById("modal-overlay");
             overlay.classList.remove("hidden");
             overlay.classList.add("flex");
@@ -1217,13 +952,6 @@
 
         async function copyText(text, successMsg = "คัดลอกแล้ว!") {
             if (!text) return showToast("ไม่มีข้อความให้คัดลอก", "error");
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                    showToast(successMsg, "success");
-                    return;
-                }
-            } catch (_) {}
             try {
                 const ta = document.createElement("textarea");
                 ta.value = text;
@@ -1274,11 +1002,7 @@
             if (viewName === "content") renderProductSelect();
             if (viewName === "video") applyDurationUI(state.selectedDuration);
             if (viewName === "publish") renderPublishView();
-            if (viewName === "library") {
-                renderLibrary();
-                updateStorageIndicator();
-                refreshFolderStatusUI();
-            }
+            if (viewName === "library") renderLibrary();
             if (viewName === "settings") {
                 initAdminScreen();
                 renderLogs();
@@ -1298,34 +1022,14 @@
 
         document.addEventListener("click", e => {
             const navBtn = e.target.closest("[data-action='nav']");
-            if (navBtn) {
-                navigate(navBtn.dataset.target);
-                return;
-            }
-            if (e.target.closest("[data-action='export-backup']")) {
-                exportBackup();
-                return;
-            }
-            if (e.target.closest("[data-action='import-backup']")) {
-                document.getElementById("backup-file-input").click();
-                return;
-            }
+            if (navBtn) { navigate(navBtn.dataset.target); return; }
+            if (e.target.closest("[data-action='export-backup']")) { exportBackup(); return; }
+            if (e.target.closest("[data-action='import-backup']")) { document.getElementById("backup-file-input").click(); return; }
             const tabBtn = e.target.closest("[data-action='content-tab']");
-            if (tabBtn) {
-                switchContentTab(tabBtn.dataset.tab);
-                return;
-            }
+            if (tabBtn) { switchContentTab(tabBtn.dataset.tab); return; }
             const pubFmtBtn = e.target.closest("[data-action='publish-format']");
-            if (pubFmtBtn) {
-                state.publishFormat = pubFmtBtn.dataset.format;
-                renderPublishCards();
-                return;
-            }
+            if (pubFmtBtn) { state.publishFormat = pubFmtBtn.dataset.format; renderPublishCards(); return; }
         });
-
-        document.getElementById("btn-pick-folder").addEventListener("click", () => pickStorageFolder(false));
-        document.getElementById("btn-change-folder").addEventListener("click", () => pickStorageFolder(true));
-        document.getElementById("btn-test-folder-io").addEventListener("click", testFolderReadWrite);
 
         // ============================
         // 2. PRODUCT MANAGEMENT
@@ -1395,7 +1099,7 @@
             }
         });
 
-        document.getElementById("product-form").addEventListener("submit", async function (e) {
+        document.getElementById("product-form").addEventListener("submit", function (e) {
             e.preventDefault();
             const name = document.getElementById("product-name").value.trim();
             const priceVal = Number(document.getElementById("product-price").value);
@@ -1423,16 +1127,6 @@
                 return;
             }
 
-            if (product.image && storageDirHandle) {
-                try {
-                    const blob = await (await fetch(product.image)).blob();
-                    const saved = await writeAssetToFolder("images", `${product.id}.jpg`, blob);
-                    if (saved.ok) addLog("INFO", `บันทึกรูปสินค้าลงโฟลเดอร์ ${saved.path}`);
-                } catch (err) {
-                    addLog("WARN", `บันทึกรูปสินค้าลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
-                }
-            }
-
             addLog("INFO", `บันทึกสินค้า "${product.name}"`);
             showToast("บันทึกสินค้าเรียบร้อย! กำลังไปหน้า AI Content Studio", "success");
 
@@ -1442,6 +1136,16 @@
             document.getElementById("content-product-select").value = product.id;
             navigate("content");
         });
+
+        function downloadProductImage(product) {
+            if (!product?.image) return showToast("สินค้านี้ไม่มีรูปภาพให้ดาวน์โหลด", "error");
+            const a = document.createElement("a");
+            a.href = product.image;
+            a.download = `${(product.name || "product").replace(/[^\w\u0E00-\u0E7F-]+/g, "_")}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
 
         function renderProducts() {
             const list = document.getElementById("product-list");
@@ -1457,12 +1161,19 @@
                         <p class="text-xs text-brand-400 font-bold">฿${escapeHtml(p.price)} ${p.promo ? `<span class="text-[10px] text-emerald-400 font-normal">• ${escapeHtml(p.promo)}</span>` : ""}</p>
                         <p class="text-[10px] text-zinc-400 truncate">${escapeHtml(p.features)}</p>
                     </div>
+                    ${p.image ? `<button type="button" data-dl-product="${escapeHtml(p.id)}" class="p-2 text-zinc-400 hover:text-cyan-400 transition" aria-label="ดาวน์โหลดรูปสินค้า"><i data-lucide="download" class="w-4 h-4"></i></button>` : ""}
                     <button type="button" data-delete-product="${escapeHtml(p.id)}" class="p-2 text-zinc-500 hover:text-rose-400 transition" aria-label="ลบสินค้า">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
             `).join("");
 
+            list.querySelectorAll("[data-dl-product]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const p = state.products.find(x => x.id === btn.dataset.dlProduct);
+                    if (p) downloadProductImage(p);
+                });
+            });
             list.querySelectorAll("[data-delete-product]").forEach(btn => {
                 btn.addEventListener("click", () => deleteProduct(btn.dataset.deleteProduct));
             });
@@ -1492,7 +1203,7 @@
         }
 
         // ============================
-        // 3. TARGET AUDIENCE & GEMINI AI
+        // 3. TARGET AUDIENCE & GEMINI AI (UPGRADED)
         // ============================
         function applyGenderUI(gender) {
             const allowed = ["ทุกเพศ", "ผู้หญิง", "ผู้ชาย"];
@@ -1608,7 +1319,7 @@
 
             showToast("Gemini กำลังวิเคราะห์กลุ่มเป้าหมายที่แม่นยำ...");
             try {
-                const prompt = `วิเคราะห์สินค้านี้และแนะนำกลุ่มเป้าหมายภาษาไทย: ชื่อ "${product.name}" ราคา ${product.price} บาท จุดเด่น "${product.features}" โปรโมชั่น "${product.promo}" ตอบเป็น JSON เท่านั้น: {"gender":"ผู้หญิง|ผู้ชาย|ทุกเพศ","generation":"Gen Alpha|Gen Z|Gen Y / Millennials|Gen X|Baby Boomers","ageMin":20,"ageMax":35,"style":"วัยรุ่นทันกระแส|พรีเมียม|อบอุ่น|สนุก / มีม|เน้นข้อมูล / เหตุผล|เน้นปิดการขาย|ครอบครัว|สุขภาพ / ไลฟ์สไตล์","reason":"เหตุผลสั้นๆ"}`;
+                const prompt = `วิเคราะห์สินค้านี้และแนะนำกลุ่มเป้าหมายภาษาไทย (ห้ามแต่งสรรพคุณที่ไม่มีในข้อมูล): ชื่อ "${product.name}" ราคา ${product.price} บาท จุดเด่น "${product.features}" โปรโมชั่น "${product.promo}" ตอบเป็น JSON เท่านั้น: {"gender":"ผู้หญิง|ผู้ชาย|ทุกเพศ","generation":"Gen Alpha|Gen Z|Gen Y / Millennials|Gen X|Baby Boomers","ageMin":20,"ageMax":35,"style":"วัยรุ่นทันกระแส|พรีเมียม|อบอุ่น|สนุก / มีม|เน้นข้อมูล / เหตุผล|เน้นปิดการขาย|ครอบครัว|สุขภาพ / ไลฟ์สไตล์","reason":"เหตุผลสั้นๆ"}`;
                 const result = await callGeminiJSON(prompt);
 
                 selectOptionIfExists("target-gen", result.generation);
@@ -1657,20 +1368,57 @@
             document.getElementById("content-results-wrap").classList.add("hidden");
 
             try {
-                const prompt = `คุณคือผู้เชี่ยวชาญการตลาดออนไลน์ สร้างคอนเทนต์โฆษณาภาษาไทย 3 รูปแบบสำหรับสินค้า:
+                const prompt = `คุณคือ Content Strategist และ Copywriter มืออาชีพสำหรับขายสินค้า ทุกผลลัพธ์ต้องเป็นภาษาไทย
+กฎเข้มงวด:
+- ห้ามแต่งคุณสมบัติหรือสรรพคุณที่ไม่มีข้อมูลรองรับ
+- ห้ามใช้ Clickbait ที่หลอกลวงใน VIRAL
+- ห้ามแต่งประสบการณ์ใช้สินค้าปลอมว่าเป็นเรื่องจริงใน REVIEW
+- เนื้อหายาว มีรายละเอียดชัดเจน ไม่ใช่แค่ประโยคสั้นๆ และไม่ยืดด้วยการพูดซ้ำไร้สาระ
+- สอดคล้องกับความยาวคลิป ${duration} วินาที และกลุ่มเป้าหมาย: เพศ${gender}, ${gen} อายุ ${ageMin}-${ageMax} ปี, สไตล์โฆษณา ${style}
+
+ข้อมูลสินค้า:
 - ชื่อสินค้า: ${product.name}
 - ราคา: ${product.price} บาท
 - จุดเด่น: ${product.features}
 - โปรโมชั่น: ${product.promo || "ไม่มี"}
-- กลุ่มเป้าหมาย: เพศ${gender}, ${gen} อายุ ${ageMin}-${ageMax} ปี
-- ความยาววิดีโอเป้าหมาย: ${duration} วินาที (สคริปต์ต้องพูดพอดีประมาณ ${duration} วินาที)
-- สไตล์โฆษณา: ${style}
 
-ตอบเป็น JSON โครงสร้างนี้เท่านั้น:
+โครงสร้างเนื้อหาทุกสไตล์ (PREMIUM, VIRAL, REVIEW) ต้องครอบคลุม 7 ส่วน:
+1. Hook เปิดคลิป 2. ดึงความสนใจและสร้างปัญหา/ความต้องการ 3. แนะนำสินค้า 4. อธิบายจุดเด่นและประโยชน์ 5. Storytelling สร้างอารมณ์ร่วม 6. เหตุผลที่ควรซื้อ 7. CTA ปิดการขาย
+
+ตอบเป็น JSON เท่านั้น:
 {
-  "premium": { "title": "หัวข้อโฆษณาหรูหรา", "script": "สคริปต์พูดความยาวประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" },
-  "viral": { "title": "หัวข้อหยุดนิ้ว", "script": "สคริปต์พูดสนุกสะดุดตาประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" },
-  "review": { "title": "หัวข้อรีวิวกันเอง", "script": "สคริปต์พูดเหมือนเพื่อนเล่าสู่กันฟังประมาณ ${duration} วินาที", "videoPrompt": "English prompt for Meta AI vertical 9:16 ${duration}-second video", "caption": "แคปชั่นพร้อม Emoji", "hashtags": "#tag1 #tag2 #tag3" }
+  "product_analysis": {
+    "category": "",
+    "highlights_and_benefits": [],
+    "problems_solved": [],
+    "customer_needs": [],
+    "reasons_to_buy": [],
+    "differentiators": [],
+    "presentation_angle": ""
+  },
+  "premium": {
+    "title": "",
+    "concept": "",
+    "script": "",
+    "storyboard": [
+      { "time": "0:00-0:05", "stage": "Hook", "visual": "", "onScreenText": "", "voiceover": "" }
+    ],
+    "onScreenTexts": [],
+    "cta": "",
+    "caption": "",
+    "hashtags": "#tag1 #tag2",
+    "videoPrompt": ""
+  },
+  "viral": {
+    "title": "", "concept": "", "script": "",
+    "storyboard": [{ "time": "", "stage": "", "visual": "", "onScreenText": "", "voiceover": "" }],
+    "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "#tag1 #tag2", "videoPrompt": ""
+  },
+  "review": {
+    "title": "", "concept": "", "script": "",
+    "storyboard": [{ "time": "", "stage": "", "visual": "", "onScreenText": "", "voiceover": "" }],
+    "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "#tag1 #tag2", "videoPrompt": ""
+  }
 }`;
                 const data = await callGeminiJSON(prompt);
                 if (!data || (!data.premium && !data.viral && !data.review)) {
@@ -1683,12 +1431,17 @@
                     productName: product.name,
                     duration,
                     createdAt: new Date().toLocaleString("th-TH"),
-                    formats: data
+                    analysis: data.product_analysis || null,
+                    formats: {
+                        premium: data.premium || null,
+                        viral: data.viral || null,
+                        review: data.review || null
+                    }
                 };
                 state.contents.unshift(state.currentGenerated);
                 state.publishContentId = state.currentGenerated.id;
                 saveState();
-                addLog("INFO", `Gemini สร้าง 3 คอนเทนต์ (${duration} วิ) ให้ "${product.name}" สำเร็จ`);
+                addLog("INFO", `Gemini วิเคราะห์และสร้าง 3 คอนเทนต์ (${duration} วิ) ให้ "${product.name}" สำเร็จ`);
 
                 document.getElementById("content-results-wrap").classList.remove("hidden");
                 switchContentTab("premium");
@@ -1700,6 +1453,28 @@
                 document.getElementById("content-loading").classList.add("hidden");
             }
         });
+
+        function renderProductAnalysis(analysis) {
+            const card = document.getElementById("product-analysis-card");
+            if (!analysis || typeof analysis !== "object") {
+                card.classList.add("hidden");
+                card.innerHTML = "";
+                return;
+            }
+            const listOrText = v => Array.isArray(v) ? v.map(x => `• ${escapeHtml(x)}`).join("<br>") : escapeHtml(v || "-");
+            card.classList.remove("hidden");
+            card.innerHTML = `
+                <p class="text-[11px] font-bold text-fuchsia-300">📊 บทวิเคราะห์สินค้าก่อนเขียนคอนเทนต์</p>
+                <div class="text-[11px] text-zinc-300 space-y-1 leading-relaxed">
+                    <div><span class="text-zinc-400">ประเภท:</span> ${escapeHtml(analysis.category || "-")}</div>
+                    <div><span class="text-zinc-400">ปัญหาที่แก้:</span><br>${listOrText(analysis.problems_solved)}</div>
+                    <div><span class="text-zinc-400">จุดเด่น/ประโยชน์:</span><br>${listOrText(analysis.highlights_and_benefits)}</div>
+                    <div><span class="text-zinc-400">เหตุผลที่ควรซื้อ:</span><br>${listOrText(analysis.reasons_to_buy)}</div>
+                    <div><span class="text-zinc-400">จุดต่าง:</span> ${escapeHtml(analysis.differentiators || "-")}</div>
+                    <div><span class="text-zinc-400">แนวทางนำเสนอ:</span> ${escapeHtml(analysis.presentation_angle || "-")}</div>
+                </div>
+            `;
+        }
 
         function switchContentTab(tab) {
             state.activeTab = tab;
@@ -1713,6 +1488,8 @@
             });
 
             if (!state.currentGenerated) return;
+            renderProductAnalysis(state.currentGenerated.analysis);
+
             const item = state.currentGenerated.formats?.[tab];
             const card = document.getElementById("content-result-card");
             if (!item) {
@@ -1721,26 +1498,59 @@
             }
 
             const title = item.title || "";
+            const concept = item.concept || "";
             const script = item.script || "";
+            const cta = item.cta || "";
             const videoPrompt = item.videoPrompt || "";
             const caption = item.caption || "";
             const hashtags = item.hashtags || "";
+            const storyboard = Array.isArray(item.storyboard) ? item.storyboard : [];
+            const onScreenTexts = Array.isArray(item.onScreenTexts) ? item.onScreenTexts : [];
+
+            const storyboardHtml = storyboard.length
+                ? storyboard.map((s, idx) => `
+                    <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1 text-[11px]">
+                        <div class="flex justify-between text-brand-300 font-bold">
+                            <span>ฉาก ${idx + 1} ${s.stage ? `• ${escapeHtml(s.stage)}` : ""}</span>
+                            <span>${escapeHtml(s.time || "")}</span>
+                        </div>
+                        <p class="text-zinc-300"><span class="text-zinc-500">ภาพ:</span> ${escapeHtml(s.visual || "-")}</p>
+                        <p class="text-amber-300"><span class="text-zinc-500">ข้อความบนจอ:</span> ${escapeHtml(s.onScreenText || "-")}</p>
+                        <p class="text-zinc-100"><span class="text-zinc-500">บทพูด:</span> ${escapeHtml(s.voiceover || "-")}</p>
+                    </div>
+                `).join("")
+                : `<p class="text-[11px] text-zinc-500">ไม่มีข้อมูล Storyboard</p>`;
 
             card.innerHTML = `
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400">Headline / Hook</span>
                     <h4 class="text-base font-bold text-white mt-0.5">${escapeHtml(title)}</h4>
+                    ${concept ? `<p class="text-xs text-zinc-300 mt-1"><span class="text-zinc-500">แนวคิดหลัก:</span> ${escapeHtml(concept)}</p>` : ""}
                 </div>
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
                     <div class="flex justify-between items-center gap-2">
-                        <span class="text-[11px] font-semibold text-amber-400">🎙️ สคริปต์เสียงบรรยาย</span>
+                        <span class="text-[11px] font-semibold text-amber-400">🎙️ บทพูดเต็มสำหรับพากย์เสียง</span>
                         <button type="button" id="btn-send-voice" class="text-[10px] text-brand-400 hover:underline">ส่งไปพากย์ไทย →</button>
                     </div>
                     <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(script)}</p>
                 </div>
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
+                    <span class="text-[11px] font-semibold text-cyan-400">🎬 Storyboard แบ่งฉาก</span>
+                    <div class="space-y-2">${storyboardHtml}</div>
+                </div>
+                ${onScreenTexts.length ? `
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
+                    <span class="text-[11px] font-semibold text-fuchsia-400">🖥️ ข้อความบนหน้าจอ</span>
+                    <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(onScreenTexts.join(" • "))}</p>
+                </div>` : ""}
+                ${cta ? `
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
+                    <span class="text-[11px] font-semibold text-amber-300">📣 CTA ปิดการขาย</span>
+                    <p class="text-xs text-zinc-100">${escapeHtml(cta)}</p>
+                </div>` : ""}
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
                     <div class="flex justify-between items-center gap-2">
-                        <span class="text-[11px] font-semibold text-pink-400">🎬 Meta AI Video Prompt (9:16)</span>
+                        <span class="text-[11px] font-semibold text-pink-400">🎞️ Video Prompt (9:16)</span>
                         <button type="button" id="btn-send-video" class="text-[10px] text-brand-400 hover:underline">ส่งไปหน้าวิดีโอ →</button>
                     </div>
                     <p class="text-xs text-zinc-300 font-mono leading-relaxed">${escapeHtml(videoPrompt)}</p>
@@ -1770,18 +1580,25 @@
         }
 
         // ============================
-        // 4. VIDEO (META AI GUARDRAIL)
+        // 4. VIDEO STUDIO (IMPORT / PREVIEW / DOWNLOAD MP4)
         // ============================
         document.getElementById("btn-copy-video-prompt").addEventListener("click", () => {
-            copyText(document.getElementById("video-prompt-input").value, "คัดลอก Prompt สำหรับ Meta AI แล้ว");
+            copyText(document.getElementById("video-prompt-input").value, "คัดลอก Video Prompt แล้ว");
         });
 
-        document.getElementById("btn-check-meta-api").addEventListener("click", () => {
-            addLog("WARN", "ตรวจสอบ Meta AI Video API: ยังไม่พบช่องทาง Free API ที่รองรับการสร้าง MP4 โดยตรง");
-            showModal(
-                "แจ้งเตือนตามเงื่อนไข Zero Cost",
-                "Meta AI ยังไม่มีช่องทาง API แบบฟรีสำหรับสร้างไฟล์วิดีโอ MP4 โดยอัตโนมัติ ระบบจึงหยุดการเรียกอัตโนมัติและไม่สลับไปใช้บริการรายอื่น คุณสามารถคัดลอก Prompt ที่ Gemini เตรียมให้ไปสร้างวิดีโอผ่านหน้าเว็บ/แอป Meta AI ได้ฟรีครับ"
-            );
+        document.getElementById("video-import-input").addEventListener("change", function (e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (currentVideoObjectUrl) URL.revokeObjectURL(currentVideoObjectUrl);
+            currentVideoObjectUrl = URL.createObjectURL(file);
+            const vid = document.getElementById("video-preview-el");
+            const dl = document.getElementById("video-download-btn");
+            vid.src = currentVideoObjectUrl;
+            dl.href = currentVideoObjectUrl;
+            dl.download = file.name || "angel-ai-video.mp4";
+            document.getElementById("video-preview-wrap").classList.remove("hidden");
+            addLog("INFO", `นำเข้าวิดีโอ "${file.name}" สำหรับ Preview/ดาวน์โหลด`);
+            showToast("นำเข้าวิดีโอพร้อมดูตัวอย่างแล้ว", "success");
         });
 
         // ============================
@@ -1842,7 +1659,6 @@
                         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
                     }
                 };
-
                 const res = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -1854,7 +1670,6 @@
                 const part = result?.candidates?.[0]?.content?.parts?.find(p => p?.inlineData?.data);
                 const audioData = part?.inlineData?.data;
                 const mimeType = String(part?.inlineData?.mimeType || "").toLowerCase();
-
                 if (!audioData) throw new Error("ไม่พบข้อมูลเสียงจาก Gemini TTS");
 
                 const rawBytes = base64ToUint8Array(audioData);
@@ -1874,15 +1689,6 @@
                 document.getElementById("voice-audio-el").src = currentAudioObjectUrl;
                 document.getElementById("voice-download-btn").href = currentAudioObjectUrl;
                 document.getElementById("voice-player-wrap").classList.remove("hidden");
-
-                if (storageDirHandle) {
-                    try {
-                        const saved = await writeAssetToFolder("audio", `voice-${Date.now()}.wav`, wavBlob);
-                        if (saved.ok) addLog("INFO", `บันทึกไฟล์เสียงลงโฟลเดอร์ ${saved.path}`);
-                    } catch (err) {
-                        addLog("WARN", `บันทึกไฟล์เสียงลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
-                    }
-                }
 
                 state.audiosCount += 1;
                 saveState();
@@ -1942,10 +1748,10 @@
                 : "ยังไม่มีคอนเทนต์ กรุณาสร้างที่หน้า AI Content Studio";
 
             const platforms = [
-                { name: "Shopee Video", color: "text-orange-400", bg: "bg-orange-500/15", mode: "ดาวน์โหลดไปโพสต์เอง (ไม่บังคับ API เสียเงิน)" },
-                { name: "TikTok", color: "text-cyan-400", bg: "bg-cyan-500/15", mode: "ดาวน์โหลดไปโพสต์เอง / เตรียมแท็กพร้อม" },
-                { name: "Facebook Reels", color: "text-blue-400", bg: "bg-blue-500/15", mode: "ต้องมีสิทธิ์ Page API หรือโพสต์เอง" },
-                { name: "Instagram Reels", color: "text-pink-400", bg: "bg-pink-500/15", mode: "ต้องมีสิทธิ์ IG Graph API หรือโพสต์เอง" }
+                { name: "Shopee Video", color: "text-orange-400", bg: "bg-orange-500/15", mode: "ดาวน์โหลดวิดีโอไปโพสต์เอง" },
+                { name: "TikTok", color: "text-cyan-400", bg: "bg-cyan-500/15", mode: "เตรียม Caption & Hashtag • ดาวน์โหลดไปโพสต์เอง" },
+                { name: "Facebook Reels", color: "text-blue-400", bg: "bg-blue-500/15", mode: "ดาวน์โหลดวิดีโอและคัดลอก Caption ไปโพสต์เอง" },
+                { name: "Instagram Reels", color: "text-pink-400", bg: "bg-pink-500/15", mode: "ดาวน์โหลดวิดีโอและคัดลอก Caption ไปโพสต์เอง" }
             ];
 
             container.innerHTML = platforms.map((p, idx) => `
@@ -1971,22 +1777,8 @@
         }
 
         // ============================
-        // 7. LIBRARY, STORAGE & BACKUP / RESTORE
+        // 7. LIBRARY & BACKUP / RESTORE
         // ============================
-        function updateStorageIndicator() {
-            const bytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
-            const kb = (bytes / 1024).toFixed(1);
-            const pct = Math.min(100, Math.max(2, (bytes / (5 * 1024 * 1024)) * 100));
-            const textEl = document.getElementById("storage-usage-text");
-            const barEl = document.getElementById("storage-bar");
-            if (textEl) textEl.textContent = `${kb} KB / ~5 MB`;
-            if (barEl) {
-                barEl.style.width = `${pct}%`;
-                barEl.classList.toggle("bg-rose-500", pct >= 85);
-                barEl.classList.toggle("bg-cyan-500", pct < 85);
-            }
-        }
-
         function renderLibrary() {
             const list = document.getElementById("library-list");
             if (state.contents.length === 0) {
@@ -2075,7 +1867,7 @@
             showToast("ล้างข้อมูลบนอุปกรณ์ทั้งหมดแล้ว");
         });
 
-        async function exportBackup() {
+        function exportBackup() {
             const payload = {
                 app: BACKUP_APP_ID,
                 schemaVersion: BACKUP_SCHEMA_VERSION,
@@ -2091,22 +1883,8 @@
                     autoLockMinutes: adminAuth.autoLockMinutes
                 }
             };
-            const jsonText = JSON.stringify(payload, null, 2);
-            const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
-            const dateStr = new Date().toISOString().slice(0, 10);
-            const filename = `angel-ai-studio-backup-${dateStr}.json`;
-
-            let savedInFolder = false;
-            if (storageDirHandle) {
-                try {
-                    const res = await writeAssetToFolder("backups", filename, blob);
-                    savedInFolder = res.ok;
-                    if (res.ok) addLog("INFO", `บันทึก Backup ลงโฟลเดอร์ ${res.path}`);
-                } catch (err) {
-                    addLog("WARN", `บันทึก Backup ลงโฟลเดอร์ไม่สำเร็จ: ${err.message}`);
-                }
-            }
-
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+            const filename = `angel-ai-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
@@ -2115,10 +1893,9 @@
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-
             const kb = (blob.size / 1024).toFixed(1);
             addLog("INFO", `สำรองข้อมูลสำเร็จ (${state.products.length} สินค้า, ${state.contents.length} สคริปต์, ${kb} KB)`);
-            showToast(savedInFolder ? `บันทึกในโฟลเดอร์และดาวน์โหลดแล้ว (${kb} KB)` : `ดาวน์โหลดไฟล์ Backup แล้ว (${kb} KB)`, "success");
+            showToast(`ดาวน์โหลดไฟล์ Backup แล้ว (${kb} KB)`, "success");
         }
 
         function sanitizeProduct(item) {
@@ -2140,7 +1917,11 @@
             if (!item || typeof item !== "object" || !item.formats || typeof item.formats !== "object") return null;
             const cleanFmt = f => f && typeof f === "object" ? {
                 title: String(f.title || ""),
+                concept: String(f.concept || ""),
                 script: String(f.script || ""),
+                storyboard: Array.isArray(f.storyboard) ? f.storyboard : [],
+                onScreenTexts: Array.isArray(f.onScreenTexts) ? f.onScreenTexts : [],
+                cta: String(f.cta || ""),
                 videoPrompt: String(f.videoPrompt || ""),
                 caption: String(f.caption || ""),
                 hashtags: String(f.hashtags || "")
@@ -2151,6 +1932,7 @@
                 productName: String(item.productName || "สินค้าไม่ระบุชื่อ"),
                 duration: Number(item.duration) || 15,
                 createdAt: String(item.createdAt || new Date().toLocaleString("th-TH")),
+                analysis: item.analysis || null,
                 formats: {
                     premium: cleanFmt(item.formats.premium),
                     viral: cleanFmt(item.formats.viral),
@@ -2175,91 +1957,46 @@
             const file = e.target.files[0];
             e.target.value = "";
             if (!file) return;
-
             try {
-                const rawText = await file.text();
-                const parsed = JSON.parse(rawText);
+                const parsed = JSON.parse(await file.text());
                 const payload = parsed?.app === BACKUP_APP_ID ? parsed.data : parsed;
                 if (!payload || typeof payload !== "object" || (!Array.isArray(payload.products) && !Array.isArray(payload.contents))) {
                     throw new Error("ไฟล์นี้ไม่ใช่ไฟล์สำรองข้อมูลของ ANGEL AI STUDIO ที่ถูกต้อง");
                 }
-
                 const cleanProducts = (Array.isArray(payload.products) ? payload.products : []).map(sanitizeProduct).filter(Boolean);
                 const cleanContents = (Array.isArray(payload.contents) ? payload.contents : []).map(sanitizeContent).filter(Boolean);
                 const cleanLogs = (Array.isArray(payload.logs) ? payload.logs : [])
-                    .filter(l => l && typeof l === "object")
+                    .filter(l => l && typeof l === "object" && !/meta ai|tiktok api|database|folder/i.test(String(l.message || "")))
                     .slice(0, MAX_LOGS)
                     .map(l => ({ time: String(l.time || ""), level: String(l.level || "INFO"), message: String(l.message || "") }));
                 const cleanAudios = Number.isFinite(payload.audiosCount) ? Math.max(0, Math.floor(payload.audiosCount)) : 0;
-                const exportedLabel = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("th-TH") : "ไม่ระบุวันที่";
-
-                const previewEl = document.createElement("div");
-                previewEl.className = "space-y-2 text-xs text-zinc-300";
-                previewEl.innerHTML = `
-                    <p>วันที่สำรอง: <b class="text-white">${escapeHtml(exportedLabel)}</b></p>
-                    <div class="grid grid-cols-3 gap-2 text-center bg-zinc-950 border border-zinc-800 rounded-xl p-3">
-                        <div><p class="text-base font-bold text-white">${cleanProducts.length}</p><p class="text-[10px] text-zinc-400">สินค้า</p></div>
-                        <div><p class="text-base font-bold text-brand-400">${cleanContents.length}</p><p class="text-[10px] text-zinc-400">สคริปต์ AI</p></div>
-                        <div><p class="text-base font-bold text-emerald-400">${cleanAudios}</p><p class="text-[10px] text-zinc-400">เสียงพากย์</p></div>
-                    </div>
-                    <p class="text-[11px] text-zinc-400 leading-relaxed">เลือกวิธีนำเข้า: <b>ผสานข้อมูล</b> จะเก็บของเดิมไว้และเพิ่มเฉพาะรายการใหม่ ส่วน <b>เขียนทับทั้งหมด</b> จะแทนที่ข้อมูลปัจจุบันทั้งหมด</p>
-                `;
 
                 const applyRestore = mode => {
-                    const snapshot = JSON.stringify(state);
-                    const prevAutoLock = adminAuth.autoLockMinutes;
-                    const prevAutoLockStored = localStorage.getItem(AUTO_LOCK_KEY);
-                    const rollback = () => {
-                        state = JSON.parse(snapshot);
-                        adminAuth.autoLockMinutes = prevAutoLock;
-                        if (prevAutoLockStored === null) localStorage.removeItem(AUTO_LOCK_KEY);
-                        else localStorage.setItem(AUTO_LOCK_KEY, prevAutoLockStored);
-                        applyDurationUI(state.selectedDuration);
-                        applyGenderUI(state.selectedGender);
-                        updateDashboardStats();
-                        updateStorageIndicator();
-                    };
-                    try {
-                        if (mode === "replace") {
-                            state.products = cleanProducts;
-                            state.contents = cleanContents;
-                            state.audiosCount = cleanAudios;
-                            state.logs = cleanLogs;
-                        } else {
-                            state.products = mergeById(state.products, cleanProducts);
-                            state.contents = mergeById(state.contents, cleanContents);
-                            state.audiosCount = Math.max(state.audiosCount, cleanAudios);
-                            state.logs = [...cleanLogs, ...state.logs].slice(0, MAX_LOGS);
-                        }
-                        if (payload.selectedDuration) applyDurationUI(payload.selectedDuration);
-                        if (payload.selectedGender) applyGenderUI(payload.selectedGender);
-                        if (Number.isFinite(payload.autoLockMinutes) && [1, 3, 5, 15].includes(payload.autoLockMinutes)) {
-                            adminAuth.autoLockMinutes = payload.autoLockMinutes;
-                            localStorage.setItem(AUTO_LOCK_KEY, String(payload.autoLockMinutes));
-                        }
-                        state.currentGenerated = state.contents[0] || null;
-                        state.publishContentId = state.contents[0]?.id || "";
-
-                        if (!saveState()) {
-                            rollback();
-                            showToast("กู้คืนไม่สำเร็จเนื่องจากพื้นที่อุปกรณ์ไม่พอ (ยกเลิกการเปลี่ยนแปลงแล้ว)", "error");
-                            return;
-                        }
-
-                        renderProducts();
-                        renderProductSelect();
-                        renderLibrary();
-                        renderPublishView();
-                        renderLogs();
-                        addLog("INFO", `กู้คืนข้อมูลแบบ ${mode === "replace" ? "Replace" : "Merge"} สำเร็จ (${cleanProducts.length} สินค้า, ${cleanContents.length} สคริปต์)`);
-                        showToast("กู้คืนข้อมูลเรียบร้อยแล้ว!", "success");
-                    } catch (err) {
-                        rollback();
-                        showToast("เกิดข้อผิดพลาดระหว่างกู้คืน: " + err.message, "error");
+                    if (mode === "replace") {
+                        state.products = cleanProducts;
+                        state.contents = cleanContents;
+                        state.audiosCount = cleanAudios;
+                        state.logs = cleanLogs;
+                    } else {
+                        state.products = mergeById(state.products, cleanProducts);
+                        state.contents = mergeById(state.contents, cleanContents);
+                        state.audiosCount = Math.max(state.audiosCount, cleanAudios);
+                        state.logs = [...cleanLogs, ...state.logs].slice(0, MAX_LOGS);
                     }
+                    if (payload.selectedDuration) applyDurationUI(payload.selectedDuration);
+                    if (payload.selectedGender) applyGenderUI(payload.selectedGender);
+                    state.currentGenerated = state.contents[0] || null;
+                    state.publishContentId = state.contents[0]?.id || "";
+                    saveState();
+                    renderProducts();
+                    renderProductSelect();
+                    renderLibrary();
+                    renderPublishView();
+                    renderLogs();
+                    showToast("กู้คืนข้อมูลเรียบร้อยแล้ว!", "success");
                 };
 
-                showModal("พบไฟล์สำรองข้อมูล", previewEl, [
+                showModal("พบไฟล์สำรองข้อมูล", `สินค้า ${cleanProducts.length} รายการ • สคริปต์ ${cleanContents.length} รายการ • เสียง ${cleanAudios}`, [
                     { label: "ยกเลิก", className: "bg-zinc-800 hover:bg-zinc-700 text-zinc-200" },
                     { label: "เขียนทับทั้งหมด", className: "bg-rose-600 hover:bg-rose-500 text-white", onClick: () => applyRestore("replace") },
                     { label: "ผสานข้อมูล (แนะนำ)", className: "bg-cyan-600 hover:bg-cyan-500 text-white", onClick: () => applyRestore("merge") }
@@ -2310,14 +2047,10 @@
         };
 
         const apiServices = [
-            { id: "gemini", name: "Gemini API", type: "API Key", freeTier: true, status: "disconnected", lastError: "", note: "ใช้งาน Free Tier สำหรับวิเคราะห์สินค้า/สร้างสคริปต์/เสียงไทย (ยังไม่ได้ทดสอบ)" },
-            { id: "meta", name: "Meta AI API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ยังไม่พบช่องทาง Video Generation API แบบฟรีที่เปิดให้ใช้งานโดยตรง", note: "Zero-Cost Guardrail: หยุดรอตรวจสอบ" },
+            { id: "gemini", name: "Gemini API", type: "API Key", freeTier: true, status: "disconnected", lastError: "", note: "ใช้งาน Free Tier สำหรับวิเคราะห์สินค้า/สร้างสคริปต์/เสียงไทย" },
             { id: "facebook", name: "Facebook API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ต้องใช้ App Review และสิทธิ์ Page API", note: "ยังไม่รองรับการโพสต์อัตโนมัติฟรีในโหมดนี้" },
             { id: "instagram", name: "Instagram API", type: "Access Token", freeTier: false, status: "disconnected", lastError: "ต้องเชื่อมต่อ IG Graph API ผ่านบัญชี Business", note: "ยังไม่รองรับการโพสต์อัตโนมัติฟรีในโหมดนี้" },
-            { id: "shopee", name: "Shopee API", type: "Partner Key", freeTier: false, status: "disconnected", lastError: "Shopee Open Platform จำกัดสิทธิ์เฉพาะร้านค้าที่ผ่านการอนุมัติ", note: "แนะนำดาวน์โหลดไฟล์ไปโพสต์เอง" },
-            { id: "tiktok", name: "TikTok API", type: "Client Secret", freeTier: false, status: "disconnected", lastError: "TikTok Content Posting API ต้องผ่านการตรวจสอบแอป", note: "แนะนำดาวน์โหลดไฟล์ไปโพสต์เอง" },
-            { id: "database", name: "Database", type: "Connection URL", freeTier: true, status: "connected", lastError: "", note: "ใช้ Device Storage (ข้อมูลสินค้า/สคริปต์)" },
-            { id: "storage", name: "Storage", type: "Bucket Key", freeTier: true, status: "connected", lastError: "", note: "ใช้การจัดเก็บบนอุปกรณ์ของผู้ใช้" }
+            { id: "shopee", name: "Shopee API", type: "Partner Key", freeTier: false, status: "disconnected", lastError: "Shopee Open Platform จำกัดสิทธิ์เฉพาะร้านค้าที่ผ่านการอนุมัติ", note: "แนะนำดาวน์โหลดไฟล์ไปโพสต์เอง" }
         ];
 
         async function hashPin(pin) {
@@ -2401,10 +2134,7 @@
         }
 
         function pinPress(digit) {
-            if (Date.now() < adminAuth.lockUntil) {
-                startLockoutCountdown();
-                return;
-            }
+            if (Date.now() < adminAuth.lockUntil) { startLockoutCountdown(); return; }
             if (adminAuth.buffer.length >= 8) return;
             adminAuth.buffer += digit;
             document.getElementById("pin-error-msg").textContent = "";
@@ -2418,15 +2148,11 @@
 
         async function pinSubmit() {
             const errEl = document.getElementById("pin-error-msg");
-            if (Date.now() < adminAuth.lockUntil) {
-                startLockoutCountdown();
-                return;
-            }
+            if (Date.now() < adminAuth.lockUntil) { startLockoutCountdown(); return; }
             if (adminAuth.buffer.length < 4 || adminAuth.buffer.length > 8) {
                 errEl.textContent = "รหัส PIN ต้องเป็นตัวเลข 4–8 หลัก";
                 return;
             }
-
             if (adminAuth.mode === "setup") {
                 adminAuth.tempPin = adminAuth.buffer;
                 adminAuth.buffer = "";
@@ -2436,38 +2162,24 @@
                 renderPinDots();
                 return;
             }
-
             if (adminAuth.mode === "confirm") {
                 if (adminAuth.buffer !== adminAuth.tempPin) {
-                    adminAuth.buffer = "";
-                    adminAuth.tempPin = "";
-                    adminAuth.mode = "setup";
-                    document.getElementById("pin-screen-title").textContent = "ตั้งรหัส PIN ใหม่";
-                    document.getElementById("pin-screen-subtitle").textContent = "รหัสไม่ตรงกัน กรุณาตั้งใหม่อีกครั้ง";
+                    adminAuth.buffer = ""; adminAuth.tempPin = ""; adminAuth.mode = "setup";
                     errEl.textContent = "รหัส PIN ไม่ตรงกัน";
                     renderPinDots();
                     return;
                 }
-                const hashed = await hashPin(adminAuth.buffer);
-                localStorage.setItem(PIN_HASH_KEY, hashed);
-                adminAuth.tempPin = "";
-                adminAuth.buffer = "";
-                adminAuth.isUnlocked = true;
-                adminAuth.failedAttempts = 0;
-                adminAuth.lockUntil = 0;
+                localStorage.setItem(PIN_HASH_KEY, await hashPin(adminAuth.buffer));
+                adminAuth.tempPin = ""; adminAuth.buffer = ""; adminAuth.isUnlocked = true;
+                adminAuth.failedAttempts = 0; adminAuth.lockUntil = 0;
                 saveLockState();
                 addLog("INFO", "ตั้งค่า/เปลี่ยนรหัส PIN หลังบ้านเรียบร้อยแล้ว");
                 showToast("ตั้งรหัส PIN สำเร็จ!", "success");
                 initAdminScreen();
                 return;
             }
-
-            const enteredHash = await hashPin(adminAuth.buffer);
-            const savedHash = localStorage.getItem(PIN_HASH_KEY);
-            if (enteredHash === savedHash) {
-                adminAuth.failedAttempts = 0;
-                adminAuth.lockUntil = 0;
-                adminAuth.buffer = "";
+            if (await hashPin(adminAuth.buffer) === localStorage.getItem(PIN_HASH_KEY)) {
+                adminAuth.failedAttempts = 0; adminAuth.lockUntil = 0; adminAuth.buffer = "";
                 saveLockState();
                 if (adminAuth.mode === "change_old") {
                     adminAuth.mode = "setup";
@@ -2481,43 +2193,31 @@
                 initAdminScreen();
                 showToast("ปลดล็อกหลังบ้านแล้ว", "success");
             } else {
-                adminAuth.failedAttempts += 1;
-                adminAuth.buffer = "";
-                renderPinDots();
+                adminAuth.failedAttempts += 1; adminAuth.buffer = ""; renderPinDots();
                 const remaining = MAX_PIN_ATTEMPTS - adminAuth.failedAttempts;
                 if (remaining <= 0) {
                     adminAuth.lockUntil = Date.now() + LOCKOUT_SECONDS * 1000;
                     adminAuth.failedAttempts = 0;
                     saveLockState();
                     startLockoutCountdown();
-                    addLog("ERROR", `เข้าสู่ระบบหลังบ้านผิดเกินกำหนด (ล็อก ${LOCKOUT_SECONDS} วินาที)`);
                 } else {
                     saveLockState();
                     errEl.textContent = `รหัส PIN ไม่ถูกต้อง (เหลือโอกาส ${remaining} ครั้ง)`;
-                    addLog("WARN", "กรอกรหัส PIN หลังบ้านผิดพลาด");
                 }
             }
         }
 
-        document.querySelectorAll("[data-pin-digit]").forEach(btn => {
-            btn.addEventListener("click", () => pinPress(btn.dataset.pinDigit));
-        });
+        document.querySelectorAll("[data-pin-digit]").forEach(btn => btn.addEventListener("click", () => pinPress(btn.dataset.pinDigit)));
         document.getElementById("btn-pin-del").addEventListener("click", pinDelete);
         document.getElementById("btn-pin-submit").addEventListener("click", pinSubmit);
         document.getElementById("btn-pin-cancel").addEventListener("click", () => {
-            adminAuth.mode = "login";
-            adminAuth.tempPin = "";
-            adminAuth.buffer = "";
-            initAdminScreen();
+            adminAuth.mode = "login"; adminAuth.tempPin = ""; adminAuth.buffer = ""; initAdminScreen();
         });
 
         document.addEventListener("keydown", e => {
             if (e.key === "Escape") {
                 const overlay = document.getElementById("modal-overlay");
-                if (!overlay.classList.contains("hidden")) {
-                    closeModal();
-                    return;
-                }
+                if (!overlay.classList.contains("hidden")) { closeModal(); return; }
             }
             if (activeView === "settings" && !adminAuth.isUnlocked) {
                 if (/^[0-9]$/.test(e.key)) pinPress(e.key);
@@ -2527,16 +2227,12 @@
         });
 
         function lockAdmin(reason = "ล็อกระบบหลังบ้านแล้ว") {
-            adminAuth.isUnlocked = false;
-            adminAuth.mode = "login";
-            adminAuth.tempPin = "";
-            adminAuth.buffer = "";
+            adminAuth.isUnlocked = false; adminAuth.mode = "login"; adminAuth.tempPin = ""; adminAuth.buffer = "";
             if (adminAuth.autoLockTimer) clearTimeout(adminAuth.autoLockTimer);
             if (adminAuth.wipeKeysOnLock) {
                 Object.keys(runtimeSecrets).forEach(k => delete runtimeSecrets[k]);
                 const gem = apiServices.find(s => s.id === "gemini");
                 if (gem) gem.status = "disconnected";
-                addLog("INFO", "ล้าง API Key ออกจากหน่วยความจำอัตโนมัติเมื่อล็อก");
             }
             addLog("INFO", reason);
             initAdminScreen();
@@ -2559,13 +2255,8 @@
 
         document.getElementById("btn-lock-admin").addEventListener("click", () => lockAdmin());
         document.getElementById("btn-change-pin").addEventListener("click", () => {
-            if (!localStorage.getItem(PIN_HASH_KEY)) {
-                adminAuth.isUnlocked = false;
-                adminAuth.mode = "setup";
-            } else {
-                adminAuth.isUnlocked = false;
-                adminAuth.mode = "change_old";
-            }
+            adminAuth.isUnlocked = false;
+            adminAuth.mode = localStorage.getItem(PIN_HASH_KEY) ? "change_old" : "setup";
             initAdminScreen();
         });
         document.getElementById("btn-clear-logs").addEventListener("click", clearLogs);
@@ -2593,9 +2284,7 @@
             const ok = await showConfirmModal("ล้างคีย์ทั้งหมดจากหน่วยความจำ", "API Key และ Token ทั้งหมดที่เก็บไว้ใน RAM จะถูกลบทันที", "ล้างคีย์ทั้งหมด", true);
             if (!ok) return;
             Object.keys(runtimeSecrets).forEach(k => delete runtimeSecrets[k]);
-            apiServices.forEach(s => {
-                if (s.id !== "database" && s.id !== "storage") s.status = "disconnected";
-            });
+            apiServices.forEach(s => { s.status = "disconnected"; });
             addLog("INFO", "ล้าง API Key / Token ทั้งหมดออกจาก RAM");
             renderApiServices();
             showToast("ล้างคีย์ทั้งหมดแล้ว");
@@ -2626,16 +2315,13 @@
                         </div>
                         ${badge}
                     </div>
-
                     <div class="flex gap-2">
                         <input id="api-input-${escapeHtml(s.id)}" data-api-input="${escapeHtml(s.id)}" type="password" value="${hasKey ? escapeHtml(maskSecret(savedVal)) : ""}" placeholder="กรอก ${escapeHtml(s.type)}..." ${hasKey ? "disabled" : ""} class="flex-1 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500 disabled:opacity-60">
                         <button type="button" data-api-action="toggle" data-api-id="${escapeHtml(s.id)}" class="px-2.5 rounded-xl bg-zinc-800 text-zinc-300 hover:text-white" title="แสดง/ซ่อน" aria-label="แสดงหรือซ่อนคีย์">
                             <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
-
                     ${s.lastError ? `<p class="text-[10px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-2.5 py-1.5">⚠️ ${escapeHtml(s.lastError)}</p>` : ""}
-
                     <div class="grid grid-cols-4 gap-1.5">
                         <button type="button" data-api-action="save" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-semibold">บันทึก</button>
                         <button type="button" data-api-action="edit" data-api-id="${escapeHtml(s.id)}" class="py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold">แก้ไข</button>
@@ -2655,19 +2341,12 @@
                     if (apiAction === "test") testServiceConnection(apiId);
                 });
             });
-
-            container.querySelectorAll("[data-api-input]").forEach(inp => {
-                inp.addEventListener("keydown", e => {
-                    if (e.key === "Enter") { e.preventDefault(); saveApiKey(inp.dataset.apiInput); }
-                });
-            });
             refreshIcons();
         }
 
         function toggleApiKeyVis(id) {
             const inp = document.getElementById(`api-input-${id}`);
-            if (!inp) return;
-            if (inp.disabled) return showToast("Secret ถูกซ่อนเพื่อความปลอดภัย กด 'แก้ไข' เพื่อกรอกใหม่");
+            if (!inp || inp.disabled) return showToast("Secret ถูกซ่อนเพื่อความปลอดภัย กด 'แก้ไข' เพื่อกรอกใหม่");
             inp.type = inp.type === "password" ? "text" : "password";
         }
 
@@ -2679,8 +2358,7 @@
             runtimeSecrets[id] = val;
             const svc = apiServices.find(s => s.id === id);
             if (svc && id === "gemini") {
-                svc.status = "disconnected";
-                svc.lastError = "";
+                svc.status = "disconnected"; svc.lastError = "";
                 svc.note = "บันทึกคีย์ไว้ใน RAM แล้ว — กด Test เพื่อยืนยันการเชื่อมต่อ";
             }
             addLog("INFO", `บันทึก Secret ชั่วคราวในหน่วยความจำสำหรับ ${id}`);
@@ -2691,72 +2369,43 @@
         function editApiKey(id) {
             const inp = document.getElementById(`api-input-${id}`);
             if (!inp) return;
-            inp.disabled = false;
-            inp.value = "";
-            inp.focus();
-            showToast("กรอก Key/Token ใหม่แล้วกดบันทึก");
+            inp.disabled = false; inp.value = ""; inp.focus();
         }
 
         function deleteApiKey(id) {
             delete runtimeSecrets[id];
             const svc = apiServices.find(s => s.id === id);
-            if (svc && id !== "database" && id !== "storage") {
-                svc.status = "disconnected";
-                if (id === "gemini") svc.note = "ยังไม่ได้ใส่ API Key (หรือใช้คีย์จาก Runtime Environment)";
-            }
+            if (svc) svc.status = "disconnected";
             addLog("INFO", `ลบ Key/Token ของ ${id}`);
-            showToast("ลบ Key/Token แล้ว");
             renderApiServices();
-        }
-
-        async function testGeminiConnection() {
-            showToast("กำลังทดสอบการเชื่อมต่อ Gemini API...");
-            try {
-                const res = await callGeminiJSON('ตอบเป็น JSON: {"status":"ok","msg":"เชื่อมต่อ Gemini Free Tier สำเร็จ"}');
-                const msg = res?.msg || "เชื่อมต่อ Gemini Free Tier สำเร็จ";
-                addLog("INFO", msg);
-                showModal("ผลการทดสอบ Gemini API", `เชื่อมต่อสำเร็จ! (${getGeminiTextModel()}) พร้อมใช้งาน Free Tier สำหรับสร้างคอนเทนต์และกลุ่มเป้าหมาย`);
-                return { ok: true, message: msg };
-            } catch (e) {
-                addLog("ERROR", "Gemini Test Failed: " + e.message);
-                showToast("เชื่อมต่อ Gemini ไม่สำเร็จ: " + e.message, "error");
-                return { ok: false, message: e.message };
-            }
         }
 
         async function testServiceConnection(id) {
             const svc = apiServices.find(s => s.id === id);
             if (!svc) return;
             if (id === "gemini") {
-                const result = await testGeminiConnection();
-                if (result.ok) {
-                    svc.status = "connected";
-                    svc.lastError = "";
-                    svc.note = `เชื่อมต่อสำเร็จ (${getGeminiTextModel()})`;
-                } else {
-                    svc.status = "error";
-                    svc.lastError = result.message;
+                try {
+                    const res = await callGeminiJSON('ตอบเป็น JSON: {"status":"ok","msg":"เชื่อมต่อ Gemini Free Tier สำเร็จ"}');
+                    svc.status = "connected"; svc.lastError = "";
+                    addLog("INFO", res?.msg || "เชื่อมต่อ Gemini Free Tier สำเร็จ");
+                    showModal("ผลการทดสอบ Gemini API", `เชื่อมต่อสำเร็จ! (${getGeminiTextModel()})`);
+                } catch (e) {
+                    svc.status = "error"; svc.lastError = e.message;
+                    addLog("ERROR", "Gemini Test Failed: " + e.message);
+                    showToast("เชื่อมต่อ Gemini ไม่สำเร็จ: " + e.message, "error");
                 }
-            } else if (id === "database" || id === "storage") {
-                svc.status = "connected";
-                svc.lastError = "";
-                addLog("INFO", `${svc.name}: ใช้งานพื้นที่อุปกรณ์ได้ปกติ`);
-                showToast(`${svc.name} พร้อมใช้งาน`, "success");
             } else {
                 svc.status = "error";
                 svc.lastError = "ยังไม่พบช่องทาง API แบบฟรีที่เปิดใช้งานได้จริงในโหมด Zero Cost";
                 addLog("WARN", `Test ${svc.name}: ยังไม่รองรับในโหมด Zero Cost`);
-                showModal(`ผลการทดสอบ ${svc.name}`, svc.lastError + " ระบบจะไม่หลอกว่า Connected ตามข้อกำหนดความปลอดภัย");
+                showModal(`ผลการทดสอบ ${svc.name}`, svc.lastError);
             }
             renderApiServices();
         }
 
-        // Initialize App
-        window.addEventListener("load", async () => {
+        window.addEventListener("load", () => {
             loadState();
             updateAgeLabel();
-            storageDirHandle = await loadPersistedFolderHandle();
-            await refreshFolderStatusUI();
             refreshIcons();
         });
     </script>
