@@ -252,8 +252,8 @@
                         <input id="product-price" type="number" required min="0" step="any" placeholder="299" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
                     </div>
                     <div>
-                        <label for="product-promo" class="block text-xs font-medium text-zinc-300 mb-1.5">โปรโมชั่น (ไม่บังคับ)</label>
-                        <input id="product-promo" type="text" maxlength="80" placeholder="1 แถม 1 / ส่งฟรี" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
+                        <label for="product-promo" class="block text-xs font-medium text-zinc-300 mb-1.5">โปรโมชั่น</label>
+                        <input id="product-promo" type="text" maxlength="80" placeholder="เช่น ส่งฟรี / ซื้อ 1 แถม 1" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-500">
                     </div>
                 </div>
 
@@ -329,12 +329,14 @@
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">ความยาวคลิปเป้าหมาย (ส่งเข้าสคริปต์ AI)</label>
-                    <div class="grid grid-cols-4 gap-2" id="content-duration-group">
-                        <button type="button" data-sec="15" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">15 วิ</button>
-                        <button type="button" data-sec="30" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">30 วิ</button>
-                        <button type="button" data-sec="45" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">45 วิ</button>
-                        <button type="button" data-sec="60" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">60 วิ</button>
+                    <label class="block text-[11px] font-medium text-zinc-400 mb-1.5">ความยาวคลิปเป้าหมาย (ฉากละ 10 วินาทีพอดี)</label>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="content-duration-group">
+                        <button type="button" data-sec="10" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">10 วิ (1)</button>
+                        <button type="button" data-sec="20" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">20 วิ (2)</button>
+                        <button type="button" data-sec="30" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">30 วิ (3)</button>
+                        <button type="button" data-sec="40" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">40 วิ (4)</button>
+                        <button type="button" data-sec="50" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">50 วิ (5)</button>
+                        <button type="button" data-sec="60" class="dur-btn py-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">60 วิ (6)</button>
                     </div>
                 </div>
 
@@ -359,8 +361,8 @@
 
             <div id="content-loading" class="hidden glass-card rounded-2xl p-6 text-center space-y-3">
                 <div class="w-8 h-8 border-[3px] border-brand-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                <p class="text-sm font-medium text-white">Gemini กำลังวิเคราะห์สินค้าและสร้างสคริปต์ 3 รูปแบบ...</p>
-                <p class="text-xs text-zinc-400">Premium • Viral • Review</p>
+                <p class="text-sm font-medium text-white">Gemini กำลังวิเคราะห์สินค้าและจัดรูปแบบ Prompt ภาษาไทย...</p>
+                <p class="text-xs text-zinc-400">Premium • Viral • Review (พร้อมคัดลอกลง Meta AI)</p>
             </div>
 
             <div id="content-results-wrap" class="hidden space-y-4">
@@ -392,11 +394,13 @@
 
             <div class="glass-card rounded-3xl p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-zinc-300 mb-2">ความยาวเป้าหมาย (แนวตั้ง 9:16 — ซิงค์กับหน้า AI Content)</label>
-                    <div class="grid grid-cols-4 gap-2" id="video-duration-group">
-                        <button type="button" data-sec="15" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">15 วิ</button>
-                        <button type="button" data-sec="30" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">30 วิ</button>
-                        <button type="button" data-sec="45" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">45 วิ</button>
+                    <label class="block text-xs font-medium text-zinc-300 mb-2">ความยาวเป้าหมาย (แนวตั้ง 9:16 — ฉากละ 10 วินาที ซิงค์กับหน้า AI Content)</label>
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="video-duration-group">
+                        <button type="button" data-sec="10" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">10 วิ</button>
+                        <button type="button" data-sec="20" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">20 วิ</button>
+                        <button type="button" data-sec="30" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-brand-500 bg-brand-600/20 text-white">30 วิ</button>
+                        <button type="button" data-sec="40" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">40 วิ</button>
+                        <button type="button" data-sec="50" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">50 วิ</button>
                         <button type="button" data-sec="60" class="dur-btn py-2.5 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-300">60 วิ</button>
                     </div>
                 </div>
@@ -768,7 +772,7 @@
             audiosCount: 0,
             logs: [],
             selectedGender: "ทุกเพศ",
-            selectedDuration: 15,
+            selectedDuration: 30,
             currentGenerated: null,
             activeTab: "premium",
             publishContentId: "",
@@ -789,6 +793,55 @@
             const trimmed = url.trim();
             if (trimmed.startsWith("data:image/") || trimmed.startsWith("https://")) return trimmed;
             return FALLBACK_PRODUCT_IMG;
+        }
+
+        // ============================
+        // THAI PROMPT FORMATTING ENGINE (FOR META AI)
+        // ============================
+        function formatThaiMetaPrompt(rawText) {
+            if (!rawText || typeof rawText !== "string") return "";
+            let text = rawText
+                .replace(/\r\n/g, "\n")
+                .replace(/```[\s\S]*?```/g, "")
+                .replace(/<[^>]+>/g, "")
+                .replace(/,{2,}/g, " ")
+                .replace(/[ \t]{2,}/g, " ")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+
+            const headers = [
+                "1. ประเภทภาพหรือวิดีโอ",
+                "2. ตัวละคร",
+                "3. รายละเอียดสินค้า",
+                "4. สถานที่และฉากหลัง",
+                "5. การจัดองค์ประกอบภาพ",
+                "6. มุมกล้อง",
+                "7. แสงและสี",
+                "8. การเคลื่อนไหว",
+                "9. อารมณ์และบรรยากาศ",
+                "10. ข้อกำหนดเพิ่มเติม",
+                "วินาทีที่ 0–3",
+                "วินาทีที่ 0-3",
+                "วินาทีที่ 3–6",
+                "วินาทีที่ 3-6",
+                "วินาทีที่ 6–10",
+                "วินาทีที่ 6-10"
+            ];
+
+            headers.forEach(h => {
+                const escaped = h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const re = new RegExp(`(?<!\\n)\\s*(${escaped}:?)`, "g");
+                text = text.replace(re, "\n\n$1");
+            });
+
+            text = text
+                .split("\n")
+                .map(line => line.trim())
+                .join("\n")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+
+            return text;
         }
 
         function getGeminiApiKey() {
@@ -820,7 +873,7 @@
                             ? parsed.logs.filter(l => !/meta ai|tiktok api|database|folder/i.test(String(l?.message || ""))).slice(0, MAX_LOGS)
                             : [];
                         if (parsed.selectedGender) state.selectedGender = parsed.selectedGender;
-                        if (parsed.selectedDuration) state.selectedDuration = Number(parsed.selectedDuration) || 15;
+                        if (parsed.selectedDuration) state.selectedDuration = Number(parsed.selectedDuration) || 30;
                     }
                 }
             } catch (e) {
@@ -1225,7 +1278,8 @@
         });
 
         function applyDurationUI(sec) {
-            const secNum = [15, 30, 45, 60].includes(Number(sec)) ? Number(sec) : 15;
+            const allowed = [10, 20, 30, 40, 50, 60];
+            const secNum = allowed.includes(Number(sec)) ? Number(sec) : 30;
             state.selectedDuration = secNum;
             document.querySelectorAll(".dur-btn").forEach(b => {
                 const isActive = Number(b.dataset.sec) === secNum;
@@ -1368,13 +1422,46 @@
             document.getElementById("content-results-wrap").classList.add("hidden");
 
             try {
-                const prompt = `คุณคือ Content Strategist และ Copywriter มืออาชีพสำหรับขายสินค้า ทุกผลลัพธ์ต้องเป็นภาษาไทย
-กฎเข้มงวด:
-- ห้ามแต่งคุณสมบัติหรือสรรพคุณที่ไม่มีข้อมูลรองรับ
-- ห้ามใช้ Clickbait ที่หลอกลวงใน VIRAL
-- ห้ามแต่งประสบการณ์ใช้สินค้าปลอมว่าเป็นเรื่องจริงใน REVIEW
-- เนื้อหายาว มีรายละเอียดชัดเจน ไม่ใช่แค่ประโยคสั้นๆ และไม่ยืดด้วยการพูดซ้ำไร้สาระ
-- สอดคล้องกับความยาวคลิป ${duration} วินาที และกลุ่มเป้าหมาย: เพศ${gender}, ${gen} อายุ ${ageMin}-${ageMax} ปี, สไตล์โฆษณา ${style}
+                const sceneCount = Math.max(1, Math.min(6, Math.round(duration / 10)));
+                const prompt = `คุณคือนักวางแผนโฆษณา ผู้กำกับภาพยนตร์โฆษณา และนักเขียนบทมืออาชีพ
+ให้สร้าง Storyboard และ Prompt ภาษาไทย 100% ที่จัดรูปแบบให้ระบบสร้างภาพและวิดีโอ (Meta AI) อ่านและตีความได้ง่ายที่สุด
+
+กฎการจัดรูปแบบภาษาไทย (สำคัญที่สุด):
+1. ใช้ภาษาไทย 100% ห้ามแทรกภาษาอังกฤษที่ไม่จำเป็น
+2. แบ่งประโยคให้สมบูรณ์ เว้นวรรคเมื่อจบความคิด ห้ามเขียนยาวเป็นพรืดเดียว ห้ามตัดคำกลางประโยค และไม่เว้นวรรคระหว่างทุกคำ
+3. หลีกเลี่ยงเครื่องหมายจุลภาคติดกันจำนวนมาก
+4. หนึ่งประโยคมีหนึ่งคำสั่งหลัก ใช้ประโยคสั้น กระชับ ชัดเจน ใช้คำกริยาที่มองเห็นได้ เช่น หยิบ ยก หมุน เดิน หันหน้า ยิ้ม และวาง
+5. imagePrompt และ videoPrompt ทุกฉากต้องแยกเป็น 10 หัวข้อ โดยขึ้นบรรทัดใหม่ทุกหัวข้อ และเว้นบรรทัดระหว่างหัวข้อ ดังนี้:
+1. ประเภทภาพหรือวิดีโอ
+2. ตัวละคร
+3. รายละเอียดสินค้า
+4. สถานที่และฉากหลัง
+5. การจัดองค์ประกอบภาพ
+6. มุมกล้อง
+7. แสงและสี
+8. การเคลื่อนไหว
+9. อารมณ์และบรรยากาศ
+10. ข้อกำหนดเพิ่มเติม
+
+6. กฎเฉพาะสำหรับ videoPrompt ในหัวข้อ "8. การเคลื่อนไหว" ต้องแบ่งเป็นช่วงเวลาอย่างชัดเจน:
+วินาทีที่ 0–3:
+(ระบุการกระทำแรกของตัวละครและสินค้า)
+วินาทีที่ 3–6:
+(ระบุการกระทำถัดไปที่ต่อเนื่องกัน)
+วินาทีที่ 6–10:
+(ระบุการกระทำปิดฉากและภาพสุดท้ายก่อนเชื่อมไปฉากถัดไป)
+
+7. กฎความต่อเนื่องและตรวจสอบก่อนส่งผลลัพธ์:
+- อ้างอิงภาพสินค้าต้นฉบับ ห้ามเปลี่ยนสี รูปทรง โลโก้ ฉลาก หรือบรรจุภัณฑ์ ห้ามแต่งสรรพคุณเกินจริง
+- หน้าตา เสื้อผ้า ทรงผม และบุคลิกตัวละครเหมือนเดิมทุกฉาก
+- ตรวจสอบว่าไม่มีคำสั่งซ้ำซ้อน ไม่มีคำบรรยายขัดแย้ง ไม่มีโค้ด HTML หรือ JSON ปะปนในข้อความ Prompt
+- สัดส่วนภาพและวิดีโอแนวตั้ง 9:16
+
+การแบ่งฉาก:
+- ความยาวคลิปรวม ${duration} วินาที แบ่งเป็นทั้งหมด ${sceneCount} ฉากพอดี (ฉากละ 10 วินาทีพอดี เช่น ฉากที่ 1: 00:00 - 00:10)
+- ฉากแรกดึงดูดความสนใจภายใน 3 วินาทีแรก
+- ฉากกลางนำเสนอสินค้า จุดเด่น และประโยชน์ที่มีข้อมูลรองรับ
+- ฉากสุดท้ายสร้างความมั่นใจและปิดการขาย
 
 ข้อมูลสินค้า:
 - ชื่อสินค้า: ${product.name}
@@ -1382,54 +1469,84 @@
 - จุดเด่น: ${product.features}
 - โปรโมชั่น: ${product.promo || "ไม่มี"}
 
-โครงสร้างเนื้อหาทุกสไตล์ (PREMIUM, VIRAL, REVIEW) ต้องครอบคลุม 7 ส่วน:
-1. Hook เปิดคลิป 2. ดึงความสนใจและสร้างปัญหา/ความต้องการ 3. แนะนำสินค้า 4. อธิบายจุดเด่นและประโยชน์ 5. Storytelling สร้างอารมณ์ร่วม 6. เหตุผลที่ควรซื้อ 7. CTA ปิดการขาย
+กลุ่มเป้าหมาย:
+- เพศ: ${gender}
+- ช่วงวัย: ${gen} (อายุ ${ageMin}-${ageMax} ปี)
+- สไตล์โฆษณา: ${style}
 
-ตอบเป็น JSON เท่านั้น:
+สร้างให้ครบทั้ง 3 รูปแบบ:
+1. premium (หรูหรา น่าเชื่อถือ พรีเมียม)
+2. viral (สนุก ทันกระแส น่าแชร์ โดยไม่หลอกลวง)
+3. review (จริงใจ เป็นกันเอง เหมือนแนะนำให้เพื่อนฟัง)
+
+ตอบกลับเป็นโครงสร้าง JSON เท่านั้น:
 {
   "product_analysis": {
-    "category": "",
-    "highlights_and_benefits": [],
-    "problems_solved": [],
-    "customer_needs": [],
-    "reasons_to_buy": [],
-    "differentiators": [],
-    "presentation_angle": ""
+    "category": "ประเภทสินค้า",
+    "highlights_and_benefits": ["จุดเด่นและประโยชน์ที่มีข้อมูลรองรับ"],
+    "problems_solved": ["ปัญหาที่สินค้าช่วยแก้"],
+    "customer_needs": ["ความต้องการของลูกค้ากลุ่มเป้าหมาย"],
+    "reasons_to_buy": ["เหตุผลที่ควรตัดสินใจซื้อ"],
+    "differentiators": "จุดแตกต่างที่ชัดเจน",
+    "presentation_angle": "แนวทางการนำเสนอ",
+    "continuity_guide": "คำแนะนำเพิ่มเติมเรื่องการรักษาความต่อเนื่อง"
   },
   "premium": {
-    "title": "",
-    "concept": "",
-    "script": "",
+    "title": "ชื่อแคมเปญหรือประโยคเปิดคลิป",
+    "concept": "แนวคิดหลักของโฆษณา",
+    "script": "บทพูดภาษาไทยแบบเต็มตั้งแต่ต้นจนจบคลิป",
     "storyboard": [
-      { "time": "0:00-0:05", "stage": "Hook", "visual": "", "onScreenText": "", "voiceover": "" }
+      {
+        "sceneNumber": 1,
+        "sceneName": "ชื่อฉากภาษาไทย",
+        "time": "00:00 - 00:10",
+        "goal": "เป้าหมายของฉาก",
+        "visual": "รายละเอียดภาพและเหตุการณ์",
+        "movement": "การเคลื่อนไหวของตัวละครและสินค้า",
+        "camera": "มุมกล้องและการเคลื่อนกล้องภาษาไทย",
+        "lighting": "แสง สี และบรรยากาศภาษาไทย",
+        "voiceover": "บทพูดภาษาไทยแบบเต็มสำหรับฉากนี้",
+        "onScreenText": "ข้อความที่ปรากฏบนหน้าจอ",
+        "soundEffects": "เสียงประกอบและเอฟเฟกต์",
+        "transition": "วิธีเชื่อมต่อไปยังฉากถัดไป",
+        "imagePrompt": "ข้อความธรรมดาภาษาไทยแบ่ง 10 หัวข้อตามรูปแบบที่กำหนด พร้อมเว้นบรรทัด",
+        "videoPrompt": "ข้อความธรรมดาภาษาไทยแบ่ง 10 หัวข้อ โดยหัวข้อที่ 8 แบ่งเป็น วินาทีที่ 0–3 / 3–6 / 6–10",
+        "readyStatus": "พร้อมนำไปใช้กับ Meta AI"
+      }
     ],
-    "onScreenTexts": [],
-    "cta": "",
-    "caption": "",
-    "hashtags": "#tag1 #tag2",
-    "videoPrompt": ""
+    "onScreenTexts": ["ข้อความเด่นบนหน้าจอ"],
+    "cta": "คำกระตุ้นให้ดำเนินการปิดการขาย",
+    "caption": "คำบรรยายใต้โพสต์ภาษาไทย",
+    "hashtags": "#แฮชแท็กภาษาไทย",
+    "videoPrompt": "คำสั่งสร้างวิดีโอสรุปภาพรวมทั้งคลิปเป็นภาษาไทย แบ่งหัวข้อชัดเจน สัดส่วนแนวตั้ง 9:16"
   },
-  "viral": {
-    "title": "", "concept": "", "script": "",
-    "storyboard": [{ "time": "", "stage": "", "visual": "", "onScreenText": "", "voiceover": "" }],
-    "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "#tag1 #tag2", "videoPrompt": ""
-  },
-  "review": {
-    "title": "", "concept": "", "script": "",
-    "storyboard": [{ "time": "", "stage": "", "visual": "", "onScreenText": "", "voiceover": "" }],
-    "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "#tag1 #tag2", "videoPrompt": ""
-  }
+  "viral": { "title": "", "concept": "", "script": "", "storyboard": [], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
+  "review": { "title": "", "concept": "", "script": "", "storyboard": [], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" }
 }`;
                 const data = await callGeminiJSON(prompt);
                 if (!data || (!data.premium && !data.viral && !data.review)) {
                     throw new Error("รูปแบบ JSON จาก Gemini ไม่ตรงตามโครงสร้างที่กำหนด");
                 }
 
+                // Run Thai Prompt Formatting Engine on all generated prompts
+                ["premium", "viral", "review"].forEach(fmtKey => {
+                    const fmt = data[fmtKey];
+                    if (!fmt) return;
+                    if (fmt.videoPrompt) fmt.videoPrompt = formatThaiMetaPrompt(fmt.videoPrompt);
+                    if (Array.isArray(fmt.storyboard)) {
+                        fmt.storyboard.forEach(s => {
+                            if (s.imagePrompt) s.imagePrompt = formatThaiMetaPrompt(s.imagePrompt);
+                            if (s.videoPrompt) s.videoPrompt = formatThaiMetaPrompt(s.videoPrompt);
+                        });
+                    }
+                });
+
                 state.currentGenerated = {
                     id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
                     productId: product.id,
                     productName: product.name,
                     duration,
+                    sceneCount,
                     createdAt: new Date().toLocaleString("th-TH"),
                     analysis: data.product_analysis || null,
                     formats: {
@@ -1441,11 +1558,11 @@
                 state.contents.unshift(state.currentGenerated);
                 state.publishContentId = state.currentGenerated.id;
                 saveState();
-                addLog("INFO", `Gemini วิเคราะห์และสร้าง 3 คอนเทนต์ (${duration} วิ) ให้ "${product.name}" สำเร็จ`);
+                addLog("INFO", `Gemini สร้าง Storyboard ภาษาไทย 100% (${duration} วิ / ${sceneCount} ฉาก) ให้ "${product.name}" สำเร็จ`);
 
                 document.getElementById("content-results-wrap").classList.remove("hidden");
                 switchContentTab("premium");
-                showToast("สร้างคอนเทนต์ครบทั้ง 3 รูปแบบแล้ว! ✨", "success");
+                showToast(`จัดรูปแบบ Prompt ภาษาไทย ${sceneCount} ฉากพร้อมใช้งาน! ✨`, "success");
             } catch (e) {
                 addLog("ERROR", "Gemini Content Error: " + e.message);
                 showToast("เกิดข้อผิดพลาดในการเรียก Gemini API: " + e.message, "error");
@@ -1472,8 +1589,52 @@
                     <div><span class="text-zinc-400">เหตุผลที่ควรซื้อ:</span><br>${listOrText(analysis.reasons_to_buy)}</div>
                     <div><span class="text-zinc-400">จุดต่าง:</span> ${escapeHtml(analysis.differentiators || "-")}</div>
                     <div><span class="text-zinc-400">แนวทางนำเสนอ:</span> ${escapeHtml(analysis.presentation_angle || "-")}</div>
+                    ${analysis.continuity_guide ? `<div class="mt-2 p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200"><span class="font-semibold">คำแนะนำรักษาความต่อเนื่อง:</span> ${escapeHtml(analysis.continuity_guide)}</div>` : ""}
                 </div>
             `;
+        }
+
+        function formatFullStoryboardText(productName, formatTitle, item, analysis) {
+            const lines = [];
+            lines.push(`แผนงานโฆษณาและสตอรี่บอร์ดภาษาไทย — ${productName}`);
+            lines.push(`หัวข้อ: ${formatTitle || item.title || "-"}`);
+            if (item.concept) lines.push(`แนวคิดหลัก: ${item.concept}`);
+            lines.push("");
+            if (item.script) {
+                lines.push("บทพูดภาษาไทยแบบเต็ม:");
+                lines.push(item.script);
+                lines.push("");
+            }
+            const scenes = Array.isArray(item.storyboard) ? item.storyboard : [];
+            scenes.forEach((s, idx) => {
+                const num = s.sceneNumber || idx + 1;
+                lines.push(`==============================`);
+                lines.push(`ฉากที่ ${num}: ${s.sceneName || s.stage || "ฉากโฆษณา"} (${s.time || ""})`);
+                if (s.goal) lines.push(`เป้าหมายของฉาก: ${s.goal}`);
+                if (s.visual) lines.push(`รายละเอียดภาพและเหตุการณ์: ${s.visual}`);
+                if (s.movement) lines.push(`การเคลื่อนไหวของตัวละครและสินค้า: ${s.movement}`);
+                if (s.camera) lines.push(`มุมกล้องและการเคลื่อนกล้อง: ${s.camera}`);
+                if (s.lighting) lines.push(`แสง สี และบรรยากาศ: ${s.lighting}`);
+                if (s.voiceover) lines.push(`บทพูดภาษาไทย: ${s.voiceover}`);
+                if (s.onScreenText) lines.push(`ข้อความบนหน้าจอ: ${s.onScreenText}`);
+                if (s.soundEffects) lines.push(`เสียงประกอบและเอฟเฟกต์: ${s.soundEffects}`);
+                if (s.transition) lines.push(`วิธีเชื่อมต่อไปฉากถัดไป: ${s.transition}`);
+                lines.push("");
+                lines.push(`คำสั่งสร้างภาพ (สำหรับ Meta AI):`);
+                lines.push(formatThaiMetaPrompt(s.imagePrompt || "-"));
+                lines.push("");
+                lines.push(`คำสั่งสร้างวิดีโอ 10 วินาที (สำหรับ Meta AI):`);
+                lines.push(formatThaiMetaPrompt(s.videoPrompt || "-"));
+                lines.push("");
+            });
+            if (item.cta) lines.push(`คำกระตุ้นปิดการขาย: ${item.cta}`);
+            if (item.caption) lines.push(`คำบรรยายโพสต์: ${item.caption}`);
+            if (item.hashtags) lines.push(`แฮชแท็ก: ${item.hashtags}`);
+            if (analysis?.continuity_guide) {
+                lines.push("");
+                lines.push(`คำแนะนำเพิ่มเติมเรื่องความต่อเนื่อง: ${analysis.continuity_guide}`);
+            }
+            return lines.join("\n").trim();
         }
 
         function switchContentTab(tab) {
@@ -1497,36 +1658,106 @@
                 return;
             }
 
+            const prod = state.products.find(p => p.id === state.currentGenerated.productId);
+            const previewImg = safeImageUrl(prod?.image || "");
             const title = item.title || "";
             const concept = item.concept || "";
             const script = item.script || "";
             const cta = item.cta || "";
-            const videoPrompt = item.videoPrompt || "";
+            const videoPrompt = formatThaiMetaPrompt(item.videoPrompt || "");
             const caption = item.caption || "";
             const hashtags = item.hashtags || "";
             const storyboard = Array.isArray(item.storyboard) ? item.storyboard : [];
             const onScreenTexts = Array.isArray(item.onScreenTexts) ? item.onScreenTexts : [];
 
             const storyboardHtml = storyboard.length
-                ? storyboard.map((s, idx) => `
-                    <div class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1 text-[11px]">
-                        <div class="flex justify-between text-brand-300 font-bold">
-                            <span>ฉาก ${idx + 1} ${s.stage ? `• ${escapeHtml(s.stage)}` : ""}</span>
-                            <span>${escapeHtml(s.time || "")}</span>
+                ? storyboard.map((s, idx) => {
+                    const num = s.sceneNumber || idx + 1;
+                    const formattedImgPrompt = formatThaiMetaPrompt(s.imagePrompt || "-");
+                    const formattedVidPrompt = formatThaiMetaPrompt(s.videoPrompt || "-");
+                    const readyLabel = s.readyStatus || ((s.imagePrompt && s.videoPrompt) ? "พร้อมนำไปใช้กับ Meta AI" : "กรุณาตรวจสอบข้อมูลก่อนใช้");
+                    return `
+                    <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2.5 text-[11px]" data-scene-card="${idx}">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold text-brand-300">ฉากที่ ${num}: ${escapeHtml(s.sceneName || s.stage || "ฉากโฆษณา")}</div>
+                                <div class="text-[10px] text-zinc-400 mt-0.5">เวลา: ${escapeHtml(s.time || "")} • ความยาว 10 วินาที</div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold shrink-0">${escapeHtml(readyLabel)}</span>
                         </div>
-                        <p class="text-zinc-300"><span class="text-zinc-500">ภาพ:</span> ${escapeHtml(s.visual || "-")}</p>
-                        <p class="text-amber-300"><span class="text-zinc-500">ข้อความบนจอ:</span> ${escapeHtml(s.onScreenText || "-")}</p>
-                        <p class="text-zinc-100"><span class="text-zinc-500">บทพูด:</span> ${escapeHtml(s.voiceover || "-")}</p>
+
+                        <div class="flex gap-2.5 items-center bg-zinc-900/70 p-2 rounded-xl border border-zinc-800/80">
+                            <img src="${escapeHtml(previewImg)}" alt="ตัวอย่างภาพสินค้า" class="w-12 h-16 rounded-lg object-cover border border-zinc-700 shrink-0">
+                            <div class="text-[10px] text-zinc-400 leading-relaxed">
+                                <div class="text-zinc-200 font-semibold">พื้นที่ Preview ภาพของฉาก (สัดส่วน 9:16)</div>
+                                <div>อ้างอิงสินค้าต้นฉบับ ห้ามเปลี่ยนสี โลโก้ และรูปทรง</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 text-zinc-300 leading-relaxed">
+                            ${s.goal ? `<p><span class="text-zinc-500">เป้าหมาย:</span> ${escapeHtml(s.goal)}</p>` : ""}
+                            <p><span class="text-zinc-500">ภาพและเหตุการณ์:</span> ${escapeHtml(s.visual || "-")}</p>
+                            ${s.movement ? `<p><span class="text-zinc-500">การเคลื่อนไหว:</span> ${escapeHtml(s.movement)}</p>` : ""}
+                            ${s.camera ? `<p><span class="text-zinc-500">มุมกล้องและการเคลื่อนกล้อง:</span> ${escapeHtml(s.camera)}</p>` : ""}
+                            ${s.lighting ? `<p><span class="text-zinc-500">แสง สี และบรรยากาศ:</span> ${escapeHtml(s.lighting)}</p>` : ""}
+                            <p class="text-amber-300"><span class="text-zinc-500">ข้อความบนหน้าจอ:</span> ${escapeHtml(s.onScreenText || "-")}</p>
+                            ${s.soundEffects ? `<p><span class="text-zinc-500">เสียงประกอบ:</span> ${escapeHtml(s.soundEffects)}</p>` : ""}
+                            ${s.transition ? `<p><span class="text-zinc-500">เชื่อมต่อฉากถัดไป:</span> ${escapeHtml(s.transition)}</p>` : ""}
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 pt-1">
+                            <button type="button" data-scene-toggle="img-${idx}" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-[10px] font-semibold">ดู Image Prompt</button>
+                            <button type="button" data-scene-toggle="vid-${idx}" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-[10px] font-semibold">ดู Video Prompt</button>
+                            <button type="button" data-scene-toggle="vo-${idx}" class="py-1.5 px-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-[10px] font-semibold">ดูบทพูด</button>
+                        </div>
+
+                        <div id="scene-panel-img-${idx}" class="hidden p-3 rounded-xl bg-zinc-900 border border-brand-500/30 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] font-bold text-brand-300">คำสั่งสร้างภาพภาษาไทย (จัดรูปแบบสำหรับ Meta AI)</span>
+                                <button type="button" data-copy-scene-img="${idx}" class="text-[10px] text-emerald-400 font-semibold hover:underline">คัดลอก</button>
+                            </div>
+                            <p class="text-[11px] text-zinc-200 whitespace-pre-line leading-relaxed">${escapeHtml(formattedImgPrompt)}</p>
+                        </div>
+
+                        <div id="scene-panel-vid-${idx}" class="hidden p-3 rounded-xl bg-zinc-900 border border-pink-500/30 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] font-bold text-pink-300">คำสั่งสร้างวิดีโอภาษาไทย 10 วินาที (จัดรูปแบบสำหรับ Meta AI)</span>
+                                <button type="button" data-copy-scene-vid="${idx}" class="text-[10px] text-emerald-400 font-semibold hover:underline">คัดลอก</button>
+                            </div>
+                            <p class="text-[11px] text-zinc-200 whitespace-pre-line leading-relaxed">${escapeHtml(formattedVidPrompt)}</p>
+                        </div>
+
+                        <div id="scene-panel-vo-${idx}" class="hidden p-3 rounded-xl bg-zinc-900 border border-amber-500/30 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] font-bold text-amber-300">บทพูดภาษาไทยประจำฉาก</span>
+                                <button type="button" data-copy-scene-vo="${idx}" class="text-[10px] text-emerald-400 font-semibold hover:underline">คัดลอก</button>
+                            </div>
+                            <p class="text-[11px] text-zinc-100 whitespace-pre-line leading-relaxed">${escapeHtml(s.voiceover || "-")}</p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" data-copy-scene-img="${idx}" class="py-1.5 rounded-lg bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 text-[10px] font-semibold">คัดลอก Image</button>
+                            <button type="button" data-copy-scene-vid="${idx}" class="py-1.5 rounded-lg bg-pink-600/20 hover:bg-pink-600/30 text-pink-300 text-[10px] font-semibold">คัดลอก Video</button>
+                            <button type="button" data-copy-scene-vo="${idx}" class="py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[10px] font-semibold">คัดลอกบทพูด</button>
+                        </div>
                     </div>
-                `).join("")
+                `;
+                }).join("")
                 : `<p class="text-[11px] text-zinc-500">ไม่มีข้อมูล Storyboard</p>`;
 
             card.innerHTML = `
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400">Headline / Hook</span>
-                    <h4 class="text-base font-bold text-white mt-0.5">${escapeHtml(title)}</h4>
-                    ${concept ? `<p class="text-xs text-zinc-300 mt-1"><span class="text-zinc-500">แนวคิดหลัก:</span> ${escapeHtml(concept)}</p>` : ""}
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400">หัวข้อ / ประโยคเปิดคลิป</span>
+                        <h4 class="text-base font-bold text-white mt-0.5">${escapeHtml(title)}</h4>
+                        ${concept ? `<p class="text-xs text-zinc-300 mt-1"><span class="text-zinc-500">แนวคิดหลัก:</span> ${escapeHtml(concept)}</p>` : ""}
+                    </div>
                 </div>
+
+                <button type="button" id="btn-copy-all-storyboard" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition">
+                    <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Storyboard ภาษาไทยทั้งหมดในครั้งเดียว
+                </button>
+
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
                     <div class="flex justify-between items-center gap-2">
                         <span class="text-[11px] font-semibold text-amber-400">🎙️ บทพูดเต็มสำหรับพากย์เสียง</span>
@@ -1534,10 +1765,12 @@
                     </div>
                     <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(script)}</p>
                 </div>
-                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2">
-                    <span class="text-[11px] font-semibold text-cyan-400">🎬 Storyboard แบ่งฉาก</span>
-                    <div class="space-y-2">${storyboardHtml}</div>
+
+                <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2.5">
+                    <span class="text-[11px] font-semibold text-cyan-400">🎬 Storyboard แบ่งฉาก (ฉากละ 10 วินาที • รวม ${storyboard.length} ฉาก)</span>
+                    <div class="space-y-3">${storyboardHtml}</div>
                 </div>
+
                 ${onScreenTexts.length ? `
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
                     <span class="text-[11px] font-semibold text-fuchsia-400">🖥️ ข้อความบนหน้าจอ</span>
@@ -1545,26 +1778,55 @@
                 </div>` : ""}
                 ${cta ? `
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
-                    <span class="text-[11px] font-semibold text-amber-300">📣 CTA ปิดการขาย</span>
+                    <span class="text-[11px] font-semibold text-amber-300">📣 คำกระตุ้นปิดการขาย</span>
                     <p class="text-xs text-zinc-100">${escapeHtml(cta)}</p>
                 </div>` : ""}
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
                     <div class="flex justify-between items-center gap-2">
-                        <span class="text-[11px] font-semibold text-pink-400">🎞️ Video Prompt (9:16)</span>
+                        <span class="text-[11px] font-semibold text-pink-400">🎞️ คำสั่งสร้างวิดีโอภาพรวม (ภาษาไทย 9:16)</span>
                         <button type="button" id="btn-send-video" class="text-[10px] text-brand-400 hover:underline">ส่งไปหน้าวิดีโอ →</button>
                     </div>
-                    <p class="text-xs text-zinc-300 font-mono leading-relaxed">${escapeHtml(videoPrompt)}</p>
+                    <p class="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">${escapeHtml(videoPrompt)}</p>
                 </div>
                 <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1">
-                    <span class="text-[11px] font-semibold text-emerald-400">📝 Caption & Hashtags</span>
+                    <span class="text-[11px] font-semibold text-emerald-400">📝 คำบรรยายโพสต์และแฮชแท็ก</span>
                     <p class="text-xs text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(caption)}</p>
                     <p class="text-xs text-brand-400 font-medium">${escapeHtml(hashtags)}</p>
                 </div>
                 <button type="button" id="btn-copy-caption-all" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Caption + Hashtag
+                    <i data-lucide="copy" class="w-4 h-4"></i> คัดลอกคำบรรยายโพสต์และแฮชแท็ก
                 </button>
             `;
 
+            card.querySelectorAll("[data-scene-toggle]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const target = document.getElementById(`scene-panel-${btn.dataset.sceneToggle}`);
+                    if (target) target.classList.toggle("hidden");
+                });
+            });
+            card.querySelectorAll("[data-copy-scene-img]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const s = storyboard[Number(btn.dataset.copySceneImg)];
+                    copyText(formatThaiMetaPrompt(s?.imagePrompt || ""), `คัดลอกคำสั่งสร้างภาพฉากที่ ${s?.sceneNumber || Number(btn.dataset.copySceneImg) + 1} แล้ว`);
+                });
+            });
+            card.querySelectorAll("[data-copy-scene-vid]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const s = storyboard[Number(btn.dataset.copySceneVid)];
+                    copyText(formatThaiMetaPrompt(s?.videoPrompt || ""), `คัดลอกคำสั่งสร้างวิดีโอฉากที่ ${s?.sceneNumber || Number(btn.dataset.copySceneVid) + 1} แล้ว`);
+                });
+            });
+            card.querySelectorAll("[data-copy-scene-vo]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const s = storyboard[Number(btn.dataset.copySceneVo)];
+                    copyText(s?.voiceover || "", `คัดลอกบทพูดฉากที่ ${s?.sceneNumber || Number(btn.dataset.copySceneVo) + 1} แล้ว`);
+                });
+            });
+
+            document.getElementById("btn-copy-all-storyboard").addEventListener("click", () => {
+                const fullText = formatFullStoryboardText(state.currentGenerated.productName, title, item, state.currentGenerated.analysis);
+                copyText(fullText, "คัดลอก Storyboard ภาษาไทยทั้งชุดเรียบร้อยแล้ว!");
+            });
             document.getElementById("btn-send-voice").addEventListener("click", () => {
                 document.getElementById("voice-script-input").value = script;
                 navigate("voice");
@@ -1574,7 +1836,7 @@
                 navigate("video");
             });
             document.getElementById("btn-copy-caption-all").addEventListener("click", () => {
-                copyText(`${caption}\n${hashtags}`.trim(), "คัดลอก Caption & Hashtag แล้ว");
+                copyText(`${caption}\n${hashtags}`.trim(), "คัดลอกคำบรรยายโพสต์และแฮชแท็กแล้ว");
             });
             refreshIcons();
         }
@@ -1583,7 +1845,7 @@
         // 4. VIDEO STUDIO (IMPORT / PREVIEW / DOWNLOAD MP4)
         // ============================
         document.getElementById("btn-copy-video-prompt").addEventListener("click", () => {
-            copyText(document.getElementById("video-prompt-input").value, "คัดลอก Video Prompt แล้ว");
+            copyText(formatThaiMetaPrompt(document.getElementById("video-prompt-input").value), "คัดลอก Video Prompt แล้ว");
         });
 
         document.getElementById("video-import-input").addEventListener("change", function (e) {
@@ -1930,7 +2192,7 @@
                 id: String(item.id || ("c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6))),
                 productId: String(item.productId || ""),
                 productName: String(item.productName || "สินค้าไม่ระบุชื่อ"),
-                duration: Number(item.duration) || 15,
+                duration: Number(item.duration) || 30,
                 createdAt: String(item.createdAt || new Date().toLocaleString("th-TH")),
                 analysis: item.analysis || null,
                 formats: {
