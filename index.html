@@ -1451,7 +1451,19 @@
 วินาทีที่ 6–10:
 (ระบุการกระทำปิดฉากและภาพสุดท้ายก่อนเชื่อมไปฉากถัดไป)
 
-7. กฎความต่อเนื่องและตรวจสอบก่อนส่งผลลัพธ์:
+7. ข้อความที่ต้องปรากฏบนวิดีโอจริง (สำคัญมาก ห้ามละเลย):
+- ทุกฉากต้องมีข้อความบนหน้าจออย่างน้อย 1 รายการ ห้ามปล่อยว่าง
+- ส่งออกเป็นฟิลด์ onScreenTexts ของแต่ละฉาก เป็นอาร์เรย์ของวัตถุ โดยแต่ละรายการมี time, text, position และ style
+- time ต้องเป็นช่วงเวลาภายในฉาก 10 วินาที เช่น "วินาทีที่ 0–3" หรือ "วินาทีที่ 3–6" หรือ "วินาทีที่ 6–10"
+- text ต้องเป็นข้อความภาษาไทยที่ต้องเห็นบนวิดีโอจริงแบบตรงตัว ไม่ใช่คำอธิบาย และต้องสอดคล้องกับบทพูด/ข้อมูลสินค้าที่ให้มา
+- position ระบุตำแหน่ง เช่น "กึ่งกลางด้านบน" หรือ "กึ่งกลางด้านล่าง" โดยไม่บังใบหน้าและสินค้า
+- style ระบุรูปแบบ เช่น "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง"
+- เลือกข้อความสั้น กระชับ อ่านทันในช่วงเวลาที่กำหนด ห้ามแต่งราคา โปรโมชั่น หรือสรรพคุณที่ไม่มีข้อมูล
+- นำคำสั่งแสดงข้อความทุกชิ้น พร้อมตัวอักษรตรงตามที่กำหนด เข้าไปใน videoPrompt ของฉากนั้นด้วย โดยเพิ่มหัวข้อ "ข้อความที่ต้องแสดงบนวิดีโอ" แยกจากคำบรรยายภาพ
+- ใน videoPrompt ต้องสั่งให้แสดงข้อความภาษาไทยตามตัวอักษรที่ระบุ ห้ามเปลี่ยนคำ ห้ามสะกดผิด ห้ามสร้างข้อความอื่นเพิ่ม และห้ามตัดข้อความออก
+- ฉากสุดท้ายต้องมีข้อความกระตุ้นการดำเนินการที่สอดคล้องกับ CTA
+- หาก Meta AI แสดงตัวอักษรไทยผิด ให้เก็บข้อความเหล่านี้แยกต่างหากเพื่อให้ผู้ใช้ใส่ข้อความทับภายหลังได้
+8. กฎความต่อเนื่องและตรวจสอบก่อนส่งผลลัพธ์:
 - อ้างอิงภาพสินค้าต้นฉบับ ห้ามเปลี่ยนสี รูปทรง โลโก้ ฉลาก หรือบรรจุภัณฑ์ ห้ามแต่งสรรพคุณเกินจริง
 - หน้าตา เสื้อผ้า ทรงผม และบุคลิกตัวละครเหมือนเดิมทุกฉาก
 - ตรวจสอบว่าไม่มีคำสั่งซ้ำซ้อน ไม่มีคำบรรยายขัดแย้ง ไม่มีโค้ด HTML หรือ JSON ปะปนในข้อความ Prompt
@@ -1506,7 +1518,11 @@
         "camera": "มุมกล้องและการเคลื่อนกล้องภาษาไทย",
         "lighting": "แสง สี และบรรยากาศภาษาไทย",
         "voiceover": "บทพูดภาษาไทยแบบเต็มสำหรับฉากนี้",
-        "onScreenText": "ข้อความที่ปรากฏบนหน้าจอ",
+        "onScreenText": "ข้อความสรุปบนหน้าจอ (ใช้ร่วมกับ onScreenTexts)",
+        "onScreenTexts": [
+          { "time": "วินาทีที่ 0–3", "text": "ข้อความภาษาไทยที่ต้องแสดงตรงตัว", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" },
+          { "time": "วินาทีที่ 3–6", "text": "ข้อความภาษาไทยรายการถัดไป", "position": "กึ่งกลางด้านล่าง", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }
+        ],
         "soundEffects": "เสียงประกอบและเอฟเฟกต์",
         "transition": "วิธีเชื่อมต่อไปยังฉากถัดไป",
         "imagePrompt": "ข้อความธรรมดาภาษาไทยแบ่ง 10 หัวข้อตามรูปแบบที่กำหนด พร้อมเว้นบรรทัด",
@@ -1520,8 +1536,8 @@
     "hashtags": "#แฮชแท็กภาษาไทย",
     "videoPrompt": "คำสั่งสร้างวิดีโอสรุปภาพรวมทั้งคลิปเป็นภาษาไทย แบ่งหัวข้อชัดเจน สัดส่วนแนวตั้ง 9:16"
   },
-  "viral": { "title": "", "concept": "", "script": "", "storyboard": [], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
-  "review": { "title": "", "concept": "", "script": "", "storyboard": [], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" }
+  "viral": { "title": "", "concept": "", "script": "",  "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "camera": "", "lighting": "", "voiceover": "", "onScreenText": "", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
+  "review": { "title": "", "concept": "", "script": "",  "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "camera": "", "lighting": "", "voiceover": "", "onScreenText": "", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" }
 }`;
                 const data = await callGeminiJSON(prompt);
                 if (!data || (!data.premium && !data.viral && !data.review)) {
@@ -1594,6 +1610,75 @@
             `;
         }
 
+        function normalizeSceneOverlayEntries(scene, sceneIndex, item) {
+            const raw = Array.isArray(scene?.onScreenTexts) ? scene.onScreenTexts : [];
+            let entries = raw.map((entry, i) => {
+                if (typeof entry === "string") {
+                    const times = ["วินาทีที่ 0–3", "วินาทีที่ 3–6", "วินาทีที่ 6–10"];
+                    return { time: times[Math.min(i, 2)], text: entry.trim(), position: "กึ่งกลางด้านบน", style: "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" };
+                }
+                if (!entry || typeof entry !== "object") return null;
+                return {
+                    time: String(entry.time || entry.timing || ["วินาทีที่ 0–3", "วินาทีที่ 3–6", "วินาทีที่ 6–10"][Math.min(i, 2)]),
+                    text: String(entry.text || entry.content || "").trim(),
+                    position: String(entry.position || "กึ่งกลางด้านบน"),
+                    style: String(entry.style || "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง")
+                };
+            }).filter(entry => entry && entry.text);
+
+            if (!entries.length && scene?.onScreenText) {
+                const legacy = String(scene.onScreenText).split(/\n+/).map(x => x.trim()).filter(Boolean);
+                const times = ["วินาทีที่ 0–3", "วินาทีที่ 3–6", "วินาทีที่ 6–10"];
+                entries = legacy.slice(0, 3).map((text, i) => ({
+                    time: times[i], text, position: "กึ่งกลางด้านบน",
+                    style: "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง"
+                }));
+            }
+
+            // Fallback uses only wording already present in the generated script/title/CTA; it never invents product claims.
+            if (!entries.length) {
+                let fallbackText = "";
+                if (sceneIndex === (Array.isArray(item?.storyboard) ? item.storyboard.length - 1 : -1) && item?.cta) {
+                    fallbackText = String(item.cta).trim();
+                } else if (scene?.voiceover) {
+                    fallbackText = String(scene.voiceover).trim().replace(/\s+/g, " ").slice(0, 52);
+                } else if (item?.title) {
+                    fallbackText = String(item.title).trim();
+                } else {
+                    fallbackText = "ดูรายละเอียดสินค้า";
+                }
+                entries = [{
+                    time: sceneIndex === (Array.isArray(item?.storyboard) ? item.storyboard.length - 1 : -1) ? "วินาทีที่ 6–10" : "วินาทีที่ 0–3",
+                    text: fallbackText,
+                    position: "กึ่งกลางด้านบน",
+                    style: "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง"
+                }];
+            }
+            if (sceneIndex === (Array.isArray(item?.storyboard) ? item.storyboard.length - 1 : -1) && item?.cta &&
+                !entries.some(entry => entry.text === String(item.cta).trim())) {
+                entries.push({
+                    time: "วินาทีที่ 6–10", text: String(item.cta).trim(),
+                    position: "กึ่งกลางด้านล่าง",
+                    style: "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง"
+                });
+            }
+            return entries.slice(0, 6);
+        }
+
+        function formatSceneOverlayText(entries) {
+            return entries.map(entry =>
+                `${entry.time}\nข้อความ: ${entry.text}\nตำแหน่ง: ${entry.position}\nรูปแบบ: ${entry.style}`
+            ).join("\n\n");
+        }
+
+        function buildSceneVideoPrompt(scene, entries) {
+            const base = formatThaiMetaPrompt(scene?.videoPrompt || "");
+            const overlayBlock = `\n\nข้อความที่ต้องแสดงบนวิดีโอ (ต้องแสดงเป็นตัวอักษรจริงตามข้อความต่อไปนี้):\n${formatSceneOverlayText(entries)}\n\nข้อกำหนดข้อความบนจอ:\nแสดงข้อความภาษาไทยตามตัวอักษรที่ระบุทุกประการ ห้ามเปลี่ยนคำ ห้ามสะกดผิด ห้ามสร้างข้อความอื่นเพิ่ม และห้ามตัดข้อความออก แสดงตามช่วงเวลาที่กำหนด จัดวางให้อ่านง่ายภายในพื้นที่ปลอดภัย ไม่บังใบหน้าและสินค้า`;
+            const containsEveryOverlay = entries.every(entry => base.includes(entry.text));
+            if (base.includes("ข้อความที่ต้องแสดงบนวิดีโอ") && containsEveryOverlay) return base;
+            return `${base}${overlayBlock}`.trim();
+        }
+
         function formatFullStoryboardText(productName, formatTitle, item, analysis) {
             const lines = [];
             lines.push(`แผนงานโฆษณาและสตอรี่บอร์ดภาษาไทย — ${productName}`);
@@ -1616,7 +1701,9 @@
                 if (s.camera) lines.push(`มุมกล้องและการเคลื่อนกล้อง: ${s.camera}`);
                 if (s.lighting) lines.push(`แสง สี และบรรยากาศ: ${s.lighting}`);
                 if (s.voiceover) lines.push(`บทพูดภาษาไทย: ${s.voiceover}`);
-                if (s.onScreenText) lines.push(`ข้อความบนหน้าจอ: ${s.onScreenText}`);
+                const overlayEntries = normalizeSceneOverlayEntries(s, idx, item);
+                lines.push("ข้อความที่ปรากฏบนวิดีโอ (แยกเก็บเพื่อนำไปวางทับภายหลังได้):");
+                lines.push(formatSceneOverlayText(overlayEntries));
                 if (s.soundEffects) lines.push(`เสียงประกอบและเอฟเฟกต์: ${s.soundEffects}`);
                 if (s.transition) lines.push(`วิธีเชื่อมต่อไปฉากถัดไป: ${s.transition}`);
                 lines.push("");
@@ -1624,7 +1711,7 @@
                 lines.push(formatThaiMetaPrompt(s.imagePrompt || "-"));
                 lines.push("");
                 lines.push(`คำสั่งสร้างวิดีโอ 10 วินาที (สำหรับ Meta AI):`);
-                lines.push(formatThaiMetaPrompt(s.videoPrompt || "-"));
+                lines.push(buildSceneVideoPrompt(s, overlayEntries) || "-");
                 lines.push("");
             });
             if (item.cta) lines.push(`คำกระตุ้นปิดการขาย: ${item.cta}`);
@@ -1664,17 +1751,23 @@
             const concept = item.concept || "";
             const script = item.script || "";
             const cta = item.cta || "";
-            const videoPrompt = formatThaiMetaPrompt(item.videoPrompt || "");
+            const storyboard = Array.isArray(item.storyboard) ? item.storyboard : [];
+            const videoPromptBase = formatThaiMetaPrompt(item.videoPrompt || "");
+            const videoPrompt = `${videoPromptBase}\n\nข้อความบนหน้าจอแยกตามฉาก:\n${storyboard.map((scene, index) => {
+                const entries = normalizeSceneOverlayEntries(scene, index, item);
+                return `ฉากที่ ${scene.sceneNumber || index + 1} (${scene.time || "10 วินาที"})\n${formatSceneOverlayText(entries)}`;
+            }).join("\n\n")}`.trim();
             const caption = item.caption || "";
             const hashtags = item.hashtags || "";
-            const storyboard = Array.isArray(item.storyboard) ? item.storyboard : [];
             const onScreenTexts = Array.isArray(item.onScreenTexts) ? item.onScreenTexts : [];
 
             const storyboardHtml = storyboard.length
                 ? storyboard.map((s, idx) => {
                     const num = s.sceneNumber || idx + 1;
                     const formattedImgPrompt = formatThaiMetaPrompt(s.imagePrompt || "-");
-                    const formattedVidPrompt = formatThaiMetaPrompt(s.videoPrompt || "-");
+                    const overlayEntries = normalizeSceneOverlayEntries(s, idx, item);
+                    const overlayText = formatSceneOverlayText(overlayEntries);
+                    const formattedVidPrompt = buildSceneVideoPrompt(s, overlayEntries) || "-";
                     const readyLabel = s.readyStatus || ((s.imagePrompt && s.videoPrompt) ? "พร้อมนำไปใช้กับ Meta AI" : "กรุณาตรวจสอบข้อมูลก่อนใช้");
                     return `
                     <div class="p-3.5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2.5 text-[11px]" data-scene-card="${idx}">
@@ -1700,7 +1793,13 @@
                             ${s.movement ? `<p><span class="text-zinc-500">การเคลื่อนไหว:</span> ${escapeHtml(s.movement)}</p>` : ""}
                             ${s.camera ? `<p><span class="text-zinc-500">มุมกล้องและการเคลื่อนกล้อง:</span> ${escapeHtml(s.camera)}</p>` : ""}
                             ${s.lighting ? `<p><span class="text-zinc-500">แสง สี และบรรยากาศ:</span> ${escapeHtml(s.lighting)}</p>` : ""}
-                            <p class="text-amber-300"><span class="text-zinc-500">ข้อความบนหน้าจอ:</span> ${escapeHtml(s.onScreenText || "-")}</p>
+                            <div class="p-2.5 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-fuchsia-300 font-semibold">ข้อความที่ปรากฏบนวิดีโอ</span>
+                                    <button type="button" data-copy-scene-overlay="${idx}" class="text-[10px] text-emerald-400 font-semibold hover:underline">คัดลอกข้อความบนจอ</button>
+                                </div>
+                                <p class="text-zinc-200 whitespace-pre-line">${escapeHtml(overlayText)}</p>
+                            </div>
                             ${s.soundEffects ? `<p><span class="text-zinc-500">เสียงประกอบ:</span> ${escapeHtml(s.soundEffects)}</p>` : ""}
                             ${s.transition ? `<p><span class="text-zinc-500">เชื่อมต่อฉากถัดไป:</span> ${escapeHtml(s.transition)}</p>` : ""}
                         </div>
@@ -1725,6 +1824,10 @@
                                 <button type="button" data-copy-scene-vid="${idx}" class="text-[10px] text-emerald-400 font-semibold hover:underline">คัดลอก</button>
                             </div>
                             <p class="text-[11px] text-zinc-200 whitespace-pre-line leading-relaxed">${escapeHtml(formattedVidPrompt)}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-1.5">
+                            <button type="button" data-copy-scene-overlay="${idx}" class="py-1.5 rounded-lg bg-fuchsia-600/20 hover:bg-fuchsia-600/30 text-fuchsia-300 text-[10px] font-semibold">คัดลอกข้อความบนจอแยกต่างหาก</button>
                         </div>
 
                         <div id="scene-panel-vo-${idx}" class="hidden p-3 rounded-xl bg-zinc-900 border border-amber-500/30 space-y-2">
@@ -1813,7 +1916,16 @@
             card.querySelectorAll("[data-copy-scene-vid]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const s = storyboard[Number(btn.dataset.copySceneVid)];
-                    copyText(formatThaiMetaPrompt(s?.videoPrompt || ""), `คัดลอกคำสั่งสร้างวิดีโอฉากที่ ${s?.sceneNumber || Number(btn.dataset.copySceneVid) + 1} แล้ว`);
+                    const index = Number(btn.dataset.copySceneVid);
+                    copyText(buildSceneVideoPrompt(s, normalizeSceneOverlayEntries(s, index, item)), `คัดลอกคำสั่งสร้างวิดีโอฉากที่ ${s?.sceneNumber || index + 1} พร้อมข้อความบนจอแล้ว`);
+                });
+            });
+            card.querySelectorAll("[data-copy-scene-overlay]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const index = Number(btn.dataset.copySceneOverlay);
+                    const scene = storyboard[index];
+                    const entries = normalizeSceneOverlayEntries(scene, index, item);
+                    copyText(formatSceneOverlayText(entries), `คัดลอกข้อความบนจอฉากที่ ${scene?.sceneNumber || index + 1} แล้ว`);
                 });
             });
             card.querySelectorAll("[data-copy-scene-vo]").forEach(btn => {
