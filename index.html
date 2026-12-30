@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" class="dark">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -69,7 +69,7 @@
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+<body class="bg-zinc-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
 
     <!-- Toast Container -->
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
@@ -90,7 +90,7 @@
 
     <!-- Top Header -->
     <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
-        <div class="max-w-lg mx-auto flex items-center justify-between">
+        <div class="angel-shell max-w-lg mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2.5 cursor-pointer" data-action="nav" data-target="dashboard">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
                     <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
@@ -103,7 +103,7 @@
             <div class="flex items-center gap-2">
                 <span class="px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold flex items-center gap-1">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    ZERO COST
+                    คุมค่าใช้จ่าย
                 </span>
                 <button type="button" data-action="nav" data-target="settings" class="p-2 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition" aria-label="ตั้งค่า">
                     <i data-lucide="settings" class="w-4 h-4"></i>
@@ -113,7 +113,7 @@
     </header>
 
     <!-- Main Content Area -->
-    <main id="app-content" class="flex-1 w-full max-w-lg mx-auto px-4 py-5 pb-28">
+    <main id="app-content" class="angel-shell flex-1 w-full max-w-lg mx-auto px-4 py-5 pb-28">
 
         <!-- 1. DASHBOARD VIEW -->
         <section id="view-dashboard" class="space-y-5">
@@ -121,13 +121,13 @@
                 <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
                 <div class="relative z-10">
                     <span class="inline-block px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-purple-100 mb-2">
-                        ✨ Blueprint Ready • Free Tier Only
+                        ✨ Prompt Studio • ภาษาไทย
                     </span>
                     <h2 class="text-xl font-bold text-white leading-snug">สร้างคอนเทนต์ขายสินค้า<br>ด้วย AI ในคลิกเดียว</h2>
-                    <p class="text-xs text-purple-100/80 mt-1.5 mb-4">คิดสคริปต์ วิเคราะห์กลุ่มเป้าหมาย เสียงพากย์ไทย และเตรียมโพสต์ 4 แพลตฟอร์ม</p>
+                    <p class="text-xs text-purple-100/80 mt-1.5 mb-4">คิดสคริปต์ วิเคราะห์กลุ่มเป้าหมาย สร้าง Prompt แยกฉาก และเตรียมข้อความโพสต์</p>
                     <button type="button" data-action="nav" data-target="products" class="btn-hero-glow w-full py-3.5 px-4 rounded-2xl bg-white text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 hover:bg-zinc-100 active:scale-[0.98] transition">
                         <i data-lucide="plus-circle" class="w-5 h-5 text-brand-600"></i>
-                        เริ่มสร้างคลิป / เพิ่มสินค้าใหม่
+                        เริ่มสร้าง Prompt / เพิ่มสินค้าใหม่
                     </button>
                 </div>
             </div>
@@ -172,8 +172,8 @@
                         <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-2.5">
                             <i data-lucide="clapperboard" class="w-5 h-5"></i>
                         </div>
-                        <p class="text-sm font-semibold text-white">4. Video Studio</p>
-                        <p class="text-[11px] text-zinc-400 mt-0.5">Prompt & นำเข้า MP4</p>
+                        <p class="text-sm font-semibold text-white">4. Scene & Prompt Studio</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">จัดการ Prompt แยกฉาก 10 วินาที</p>
                     </button>
 
                     <button type="button" data-action="nav" data-target="voice" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
@@ -188,8 +188,8 @@
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-2.5">
                             <i data-lucide="share-2" class="w-5 h-5"></i>
                         </div>
-                        <p class="text-sm font-semibold text-white">6. เผยแพร่คลิป</p>
-                        <p class="text-[11px] text-zinc-400 mt-0.5">Shopee / Reels / TikTok</p>
+                        <p class="text-sm font-semibold text-white">6. เตรียมโพสต์</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Caption & Hashtag หลายแพลตฟอร์ม</p>
                     </button>
 
                     <button type="button" data-action="nav" data-target="library" class="glass-card rounded-2xl p-4 text-left hover:border-brand-500/50 active:scale-[0.98] transition">
@@ -205,9 +205,9 @@
             <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 flex items-start gap-3">
                 <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
                 <div>
-                    <h4 class="text-xs font-semibold text-white">ระบบตรวจสอบ Zero Cost ทำงานอยู่</h4>
+                    <h4 class="text-xs font-semibold text-white">แนวทางควบคุมค่าใช้จ่าย</h4>
                     <p class="text-[11px] text-zinc-400 mt-1 leading-relaxed">
-                        ใช้เฉพาะ <b>Gemini Free Tier</b> (Flash & Flash-Lite TTS) ในการสร้างคอนเทนต์และเสียงไทย ไม่มีการเปิดใช้ API แบบเสียเงินโดยไม่ได้รับอนุมัติ
+                        ออกแบบให้ผู้ใช้ควบคุมการเชื่อมต่อ API เอง โปรดตรวจสอบโควตาและเงื่อนไข Free Tier ของโมเดลก่อนใช้งาน
                     </p>
                 </div>
             </div>
@@ -269,6 +269,7 @@
 
             <div class="space-y-3">
                 <h3 class="text-sm font-semibold text-zinc-300">รายการสินค้าที่บันทึกไว้</h3>
+                <input id="product-search" type="search" placeholder="ค้นหาสินค้าจากชื่อ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 shadow-sm">
                 <div id="product-list" class="space-y-2.5"></div>
             </div>
         </section>
@@ -354,23 +355,36 @@
                     </select>
                 </div>
 
+                <div id="smart-typography-panel" class="rounded-2xl border border-violet-100 bg-violet-50/70 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-bold text-violet-950">Smart Typography</h3><p class="text-[11px] text-violet-700">กำหนดแนวทางข้อความบนหน้าจอให้สม่ำเสมอทุกฉาก</p></div><span class="text-[10px] rounded-full bg-white px-2 py-1 text-violet-700">TEXT DESIGN</span></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="text-[11px] font-semibold text-slate-700">โหมดออกแบบ<select id="typography-mode" class="mt-1 w-full rounded-xl border px-2.5 py-2 text-xs"><option value="auto">Auto Design — AI เลือกให้</option><option value="custom">Custom Design — กำหนดเอง</option></select></label>
+                        <label class="text-[11px] font-semibold text-slate-700">ฟอนต์ไทย<select id="typography-font" class="mt-1 w-full rounded-xl border px-2.5 py-2 text-xs"><option>Kanit</option><option>Prompt</option><option>IBM Plex Sans Thai</option><option>Sarabun</option><option>Noto Sans Thai</option></select></label>
+                        <label class="text-[11px] font-semibold text-slate-700">สีข้อความ<select id="typography-color" class="mt-1 w-full rounded-xl border px-2.5 py-2 text-xs"><option value="ให้ AI เลือกตามสีฉากและคอนทราสต์">AI เลือกตามฉาก</option><option value="ขาว">ขาว</option><option value="ดำ">ดำ</option><option value="ทอง">ทอง</option><option value="เหลืองสด">เหลืองสด</option><option value="ม่วงอ่อน">ม่วงอ่อน</option></select></label>
+                        <label class="text-[11px] font-semibold text-slate-700">ขนาดข้อความ<select id="typography-size" class="mt-1 w-full rounded-xl border px-2.5 py-2 text-xs"><option value="AI ปรับตามลำดับความสำคัญ">AI ปรับตามความสำคัญ</option><option value="ใหญ่">ใหญ่</option><option value="กลาง">กลาง</option><option value="เล็ก">เล็ก</option></select></label>
+                        <label class="text-[11px] font-semibold text-slate-700 col-span-2">ตำแหน่งข้อความ<select id="typography-position" class="mt-1 w-full rounded-xl border px-2.5 py-2 text-xs"><option value="AI เลือกโดยไม่บังหน้าและสินค้า">AI เลือกพื้นที่ปลอดภัย</option><option value="กึ่งกลางด้านบน">กึ่งกลางด้านบน</option><option value="กึ่งกลางด้านล่าง">กึ่งกลางด้านล่าง</option><option value="มุมซ้ายบน">มุมซ้ายบน</option><option value="มุมขวาบน">มุมขวาบน</option></select></label>
+                    </div>
+                    <p class="text-[10px] text-violet-700">ระบบจะสั่งให้ AI คุมความอ่านง่าย คอนทราสต์ พื้นที่ปลอดภัย และใช้ธีมตัวอักษรเดียวกันทุกฉาก ทั้งนี้การแสดงผลจริงขึ้นอยู่กับเครื่องมือสร้างวิดีโอ</p>
+                </div>
+
                 <button type="button" id="btn-generate-content" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-600/25 active:scale-[0.98] transition">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> ให้ Gemini สร้าง 3 รูปแบบโฆษณา
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> ให้ Gemini สร้างคอนเทนต์ + ไลฟ์สด 3 เวอร์ชัน
                 </button>
             </div>
 
             <div id="content-loading" class="hidden glass-card rounded-2xl p-6 text-center space-y-3">
                 <div class="w-8 h-8 border-[3px] border-brand-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
                 <p class="text-sm font-medium text-white">Gemini กำลังวิเคราะห์สินค้าและจัดรูปแบบ Prompt ภาษาไทย...</p>
-                <p class="text-xs text-zinc-400">Premium • Viral • Review (พร้อมคัดลอกลง Meta AI)</p>
+                <p class="text-xs text-zinc-400">Premium • Viral • Review • Live Selling (ไลฟ์สด 3 เวอร์ชัน)</p>
             </div>
 
             <div id="content-results-wrap" class="hidden space-y-4">
                 <div id="product-analysis-card" class="glass-card rounded-2xl p-4 space-y-2 border border-brand-500/25 hidden"></div>
-                <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
+                <div class="grid grid-cols-4 gap-2 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
                     <button type="button" data-action="content-tab" data-tab="premium" id="tab-premium" class="content-tab py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">💎 Premium</button>
                     <button type="button" data-action="content-tab" data-tab="viral" id="tab-viral" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">🔥 Viral</button>
                     <button type="button" data-action="content-tab" data-tab="review" id="tab-review" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">⭐ Review</button>
+                    <button type="button" data-action="content-tab" data-tab="live" id="tab-live" class="content-tab py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition">🔴 ไลฟ์สด</button>
                 </div>
                 <div id="content-result-card" class="glass-card rounded-3xl p-5 space-y-4"></div>
             </div>
@@ -379,15 +393,15 @@
         <!-- 4. VIDEO STUDIO VIEW -->
         <section id="view-video" class="hidden space-y-5">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i data-lucide="clapperboard" class="w-5 h-5 text-pink-400"></i> สร้างวิดีโอ (Video Studio)
+                <i data-lucide="clapperboard" class="w-5 h-5 text-pink-400"></i> จัดการฉากและ Prompt สำหรับ Meta AI
             </h2>
 
             <div class="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 flex items-start gap-3">
                 <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
                 <div>
-                    <h4 class="text-xs font-bold text-amber-300">เงื่อนไข Zero Cost Guardrail</h4>
+                    <h4 class="text-xs font-bold text-amber-300">ข้อจำกัดการใช้งานวิดีโอ</h4>
                     <p class="text-[11px] text-amber-100/80 mt-1 leading-relaxed">
-                        ระบบไม่เรียก Video API แบบเสียเงินโดยอัตโนมัติ คุณสามารถนำเข้า/ดูตัวอย่างวิดีโอ ดาวน์โหลดไฟล์ผ่านเบราว์เซอร์ หรือคัดลอก Prompt ไปใช้งานได้ตามต้องการ
+                        แอปนี้สร้างเฉพาะสคริปต์และ Prompt เท่านั้น ไม่สร้าง นำเข้า รวม หรือตัดต่อวิดีโอ ผู้ใช้คัดลอก Prompt ไปสร้างคลิปใน Meta AI เอง โดยสร้างฉากละ 10 วินาที
                     </p>
                 </div>
             </div>
@@ -412,7 +426,7 @@
 
                 <div class="flex flex-col gap-2">
                     <button type="button" id="btn-copy-video-prompt" class="w-full py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
-                        <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Video Prompt
+                        <i data-lucide="copy" class="w-4 h-4"></i> คัดลอก Prompt ไปใช้ใน Meta AI
                     </button>
                     <label for="video-import-input" class="w-full py-3 rounded-2xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
                         <i data-lucide="upload" class="w-4 h-4"></i> นำเข้าไฟล์วิดีโอ (MP4) เพื่อ Preview / ดาวน์โหลด
@@ -458,7 +472,7 @@
                 </div>
 
                 <div>
-                    <label for="voice-model-select" class="block text-xs font-medium text-zinc-300 mb-1.5">โมเดลเสียง (Free Tier)</label>
+                    <label for="voice-model-select" class="block text-xs font-medium text-zinc-300 mb-1.5">โมเดลเสียงที่ตั้งค่าไว้</label>
                     <select id="voice-model-select" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
                         <option value="gemini-2.5-flash-preview-tts" selected>Gemini Flash-Lite TTS (เร็ว • แนะนำ)</option>
                         <option value="gemini-2.5-flash-tts">Gemini Flash TTS (อารมณ์ละเอียด)</option>
@@ -491,12 +505,12 @@
         <!-- 6. PUBLISH VIEW -->
         <section id="view-publish" class="hidden space-y-5">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i data-lucide="share-2" class="w-5 h-5 text-emerald-400"></i> เผยแพร่คลิป (4 แพลตฟอร์ม)
+                <i data-lucide="share-2" class="w-5 h-5 text-emerald-400"></i> เตรียมโพสต์ (ไม่เผยแพร่อัตโนมัติ)
             </h2>
 
             <div class="glass-card rounded-2xl p-4 space-y-3">
                 <div>
-                    <label for="publish-content-select" class="block text-xs font-medium text-zinc-300 mb-1.5">เลือกคอนเทนต์ที่จะเผยแพร่</label>
+                    <label for="publish-content-select" class="block text-xs font-medium text-zinc-300 mb-1.5">เลือกคอนเทนต์เพื่อเตรียม Caption และ Hashtag</label>
                     <select id="publish-content-select" class="w-full px-3 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-brand-500">
                         <option value="">-- ยังไม่มีคอนเทนต์ --</option>
                     </select>
@@ -775,6 +789,7 @@
             selectedDuration: 30,
             currentGenerated: null,
             activeTab: "premium",
+            liveVariant: "entertainment",
             publishContentId: "",
             publishFormat: "viral"
         };
@@ -1080,6 +1095,8 @@
             if (e.target.closest("[data-action='import-backup']")) { document.getElementById("backup-file-input").click(); return; }
             const tabBtn = e.target.closest("[data-action='content-tab']");
             if (tabBtn) { switchContentTab(tabBtn.dataset.tab); return; }
+            const liveVariantBtn = e.target.closest("[data-action='live-variant']");
+            if (liveVariantBtn) { state.liveVariant = liveVariantBtn.dataset.variant; switchContentTab("live"); return; }
             const pubFmtBtn = e.target.closest("[data-action='publish-format']");
             if (pubFmtBtn) { state.publishFormat = pubFmtBtn.dataset.format; renderPublishCards(); return; }
         });
@@ -1417,6 +1434,16 @@
             const gen = document.getElementById("target-gen").value;
             const style = document.getElementById("target-style").value;
             const duration = state.selectedDuration;
+            const typographySettings = {
+                mode: document.getElementById("typography-mode")?.value || "auto",
+                font: document.getElementById("typography-font")?.value || "Kanit",
+                color: document.getElementById("typography-color")?.value || "ให้ AI เลือกตามสีฉากและคอนทราสต์",
+                size: document.getElementById("typography-size")?.value || "AI ปรับตามลำดับความสำคัญ",
+                position: document.getElementById("typography-position")?.value || "AI เลือกโดยไม่บังหน้าและสินค้า"
+            };
+            const typographyBrief = typographySettings.mode === "auto"
+                ? `ใช้ Auto Design เลือกสี ขนาด และตำแหน่งให้เหมาะกับสินค้า ฉากหลัง และอารมณ์โฆษณา โดยใช้ฟอนต์ ${typographySettings.font} เป็นแนวทางหลัก สี ${typographySettings.color} ขนาด ${typographySettings.size} ตำแหน่ง ${typographySettings.position}`
+                : `ใช้ Custom Design ตามค่าที่กำหนด: ฟอนต์ ${typographySettings.font}, สี ${typographySettings.color}, ขนาด ${typographySettings.size}, ตำแหน่ง ${typographySettings.position}`;
 
             document.getElementById("content-loading").classList.remove("hidden");
             document.getElementById("content-results-wrap").classList.add("hidden");
@@ -1425,6 +1452,12 @@
                 const sceneCount = Math.max(1, Math.min(6, Math.round(duration / 10)));
                 const prompt = `คุณคือนักวางแผนโฆษณา ผู้กำกับภาพยนตร์โฆษณา และนักเขียนบทมืออาชีพ
 ให้สร้าง Storyboard และ Prompt ภาษาไทย 100% ที่จัดรูปแบบให้ระบบสร้างภาพและวิดีโอ (Meta AI) อ่านและตีความได้ง่ายที่สุด
+
+แนวทาง Smart Typography สำหรับทุกฉาก: ${typographyBrief}
+- ใช้ธีมตัวอักษรให้สม่ำเสมอตลอดคลิป ไม่เกิน 2 รูปแบบฟอนต์หลัก
+- ข้อความสำคัญต้องเด่นกว่าข้อความรอง มีระยะห่างและพื้นที่ปลอดภัย ไม่บังใบหน้าหรือสินค้า
+- ตรวจความต่างสีข้อความกับพื้นหลังให้อ่านง่าย และระวังวรรณยุกต์ไทยไม่ชนกัน
+- ระบุ style และ position ใน onScreenTexts ให้สอดคล้องกับแนวทางนี้ทุกฉาก
 
 กฎการจัดรูปแบบภาษาไทย (สำคัญที่สุด):
 1. ใช้ภาษาไทย 100% ห้ามแทรกภาษาอังกฤษที่ไม่จำเป็น
@@ -1491,6 +1524,18 @@
 2. viral (สนุก ทันกระแส น่าแชร์ โดยไม่หลอกลวง)
 3. review (จริงใจ เป็นกันเอง เหมือนแนะนำให้เพื่อนฟัง)
 
+โหมด LIVE SELLING เพิ่มเติม (ต้องสร้างให้ครบ 3 เวอร์ชันแยกกันในฟิลด์ live.versions):
+- entertainment: ไลฟ์สดสายเอนเตอร์เทน เรียกคนดู สนุก เป็นกันเอง
+- review: ไลฟ์สดสายรีวิวและป้ายยา โชว์สินค้า อธิบายเฉพาะข้อมูลที่มีหลักฐาน
+- closing: ไลฟ์สดสายปิดการขาย ใช้เหตุผลและ CTA ชัดเจน โดยห้ามแต่งโปรโมชันหรือความเร่งด่วนที่ไม่มีข้อมูล
+- เลือกบุคลิกผู้พูดของแต่ละเวอร์ชันโดยวิเคราะห์เพศ ช่วงวัย และสินค้าให้เหมาะสม ระบุใน persona
+- ทุกฉากต้องมีท่าทางและสีหน้าใน movement และ facialExpression ให้เห็นภาพชัดเจน
+- ทุกฉากต้องมี liveComments อย่างน้อย 1 รายการ เป็นคอมเมนต์ตัวอย่าง/กราฟิกจำลองเท่านั้น ห้ามแอบอ้างว่าเป็นลูกค้าจริง ห้ามสร้างยอดคนดู ยอดขาย หรือรีวิวปลอม
+- ทุกฉากต้องมี emphasisTexts อย่างน้อย 1 รายการ เพื่อเน้นคำพูดตามช่วงเวลา
+- ทุกฉากต้องมี salesBeat อธิบายจังหวะการขาย
+- แต่ละเวอร์ชันต้องมีบทพูดและ Storyboard ครบทุกฉากตามจำนวนฉากที่กำหนด ใช้ schema เดียวกับรูปแบบปกติ และทุกฉากยาว 10 วินาที
+- ใช้ภาษาไทย 100% ในเนื้อหาที่ผู้ใช้เห็น และรักษาความต่อเนื่องของผู้พูด สินค้า และฉาก
+
 ตอบกลับเป็นโครงสร้าง JSON เท่านั้น:
 {
   "product_analysis": {
@@ -1537,25 +1582,35 @@
     "videoPrompt": "คำสั่งสร้างวิดีโอสรุปภาพรวมทั้งคลิปเป็นภาษาไทย แบ่งหัวข้อชัดเจน สัดส่วนแนวตั้ง 9:16"
   },
   "viral": { "title": "", "concept": "", "script": "",  "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "camera": "", "lighting": "", "voiceover": "", "onScreenText": "", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
-  "review": { "title": "", "concept": "", "script": "",  "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "camera": "", "lighting": "", "voiceover": "", "onScreenText": "", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" }
+  "review": { "title": "", "concept": "", "script": "",  "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "camera": "", "lighting": "", "voiceover": "", "onScreenText": "", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
+  "live": {
+    "versions": {
+      "entertainment": { "title": "ไลฟ์สดสายเอนเตอร์เทน", "concept": "ไลฟ์สนุก เรียกคนดู", "persona": "บุคลิกผู้พูดที่เหมาะกับกลุ่มเป้าหมาย", "script": "บทพูดเต็ม", "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "facialExpression": "", "camera": "", "lighting": "", "voiceover": "", "liveComments": [{ "time": "วินาทีที่ 3–6", "text": "คอมเมนต์จำลองที่ระบุชัดว่าเป็นกราฟิกจำลอง" }], "emphasisTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความเน้นคำพูด", "style": "ตัวหนา อ่านง่าย" }], "salesBeat": "จังหวะการขายในฉาก", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความบนวิดีโอ", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
+      "review": { "title": "ไลฟ์สดสายรีวิวและป้ายยา", "concept": "โชว์สินค้าและอธิบายจุดเด่น", "persona": "บุคลิกผู้พูดที่เหมาะกับกลุ่มเป้าหมาย", "script": "บทพูดเต็ม", "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "facialExpression": "", "camera": "", "lighting": "", "voiceover": "", "liveComments": [{ "time": "วินาทีที่ 3–6", "text": "คอมเมนต์จำลองที่ระบุชัดว่าเป็นกราฟิกจำลอง" }], "emphasisTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความเน้นคำพูด", "style": "ตัวหนา อ่านง่าย" }], "salesBeat": "จังหวะการขายในฉาก", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความบนวิดีโอ", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" },
+      "closing": { "title": "ไลฟ์สดสายปิดการขาย", "concept": "อธิบายเหตุผลและชวนกดดูสินค้า", "persona": "บุคลิกผู้พูดที่เหมาะกับกลุ่มเป้าหมาย", "script": "บทพูดเต็ม", "storyboard": [{ "sceneNumber": 1, "sceneName": "", "time": "00:00 - 00:10", "goal": "", "visual": "", "movement": "", "facialExpression": "", "camera": "", "lighting": "", "voiceover": "", "liveComments": [{ "time": "วินาทีที่ 3–6", "text": "คอมเมนต์จำลองที่ระบุชัดว่าเป็นกราฟิกจำลอง" }], "emphasisTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความเน้นคำพูด", "style": "ตัวหนา อ่านง่าย" }], "salesBeat": "จังหวะการขายในฉาก", "onScreenTexts": [{ "time": "วินาทีที่ 0–3", "text": "ข้อความบนวิดีโอ", "position": "กึ่งกลางด้านบน", "style": "ตัวหนา อ่านง่าย มีพื้นหลังโปร่งแสง" }], "soundEffects": "", "transition": "", "imagePrompt": "", "videoPrompt": "", "readyStatus": "" }], "onScreenTexts": [], "cta": "", "caption": "", "hashtags": "", "videoPrompt": "" }
+    }
+  }
 }`;
                 const data = await callGeminiJSON(prompt);
-                if (!data || (!data.premium && !data.viral && !data.review)) {
+                if (!data || (!data.premium && !data.viral && !data.review && !data.live)) {
                     throw new Error("รูปแบบ JSON จาก Gemini ไม่ตรงตามโครงสร้างที่กำหนด");
+                }
+                const liveVersions = data.live?.versions || {};
+                if (!liveVersions.entertainment || !liveVersions.review || !liveVersions.closing) {
+                    throw new Error("Gemini ยังสร้างไลฟ์สดไม่ครบ 3 เวอร์ชัน กรุณากดสร้างอีกครั้ง");
                 }
 
                 // Run Thai Prompt Formatting Engine on all generated prompts
-                ["premium", "viral", "review"].forEach(fmtKey => {
-                    const fmt = data[fmtKey];
+                const formatPromptFields = fmt => {
                     if (!fmt) return;
                     if (fmt.videoPrompt) fmt.videoPrompt = formatThaiMetaPrompt(fmt.videoPrompt);
-                    if (Array.isArray(fmt.storyboard)) {
-                        fmt.storyboard.forEach(s => {
-                            if (s.imagePrompt) s.imagePrompt = formatThaiMetaPrompt(s.imagePrompt);
-                            if (s.videoPrompt) s.videoPrompt = formatThaiMetaPrompt(s.videoPrompt);
-                        });
-                    }
-                });
+                    if (Array.isArray(fmt.storyboard)) fmt.storyboard.forEach(scene => {
+                        if (scene.imagePrompt) scene.imagePrompt = formatThaiMetaPrompt(scene.imagePrompt);
+                        if (scene.videoPrompt) scene.videoPrompt = formatThaiMetaPrompt(scene.videoPrompt);
+                    });
+                };
+                ["premium", "viral", "review"].forEach(key => formatPromptFields(data[key]));
+                Object.values(data.live?.versions || {}).forEach(formatPromptFields);
 
                 state.currentGenerated = {
                     id: "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
@@ -1563,12 +1618,16 @@
                     productName: product.name,
                     duration,
                     sceneCount,
+                    typography: typographySettings,
+                    projectName: `${product.name} • ${duration} วินาที`,
+                    versionHistory: [],
                     createdAt: new Date().toLocaleString("th-TH"),
                     analysis: data.product_analysis || null,
                     formats: {
                         premium: data.premium || null,
                         viral: data.viral || null,
-                        review: data.review || null
+                        review: data.review || null,
+                        live: data.live || null
                     }
                 };
                 state.contents.unshift(state.currentGenerated);
@@ -1578,7 +1637,7 @@
 
                 document.getElementById("content-results-wrap").classList.remove("hidden");
                 switchContentTab("premium");
-                showToast(`จัดรูปแบบ Prompt ภาษาไทย ${sceneCount} ฉากพร้อมใช้งาน! ✨`, "success");
+                showToast(`สร้างคอนเทนต์และไลฟ์สด 3 เวอร์ชัน (${sceneCount} ฉาก) เรียบร้อย! ✨`, "success");
             } catch (e) {
                 addLog("ERROR", "Gemini Content Error: " + e.message);
                 showToast("เกิดข้อผิดพลาดในการเรียก Gemini API: " + e.message, "error");
@@ -1674,9 +1733,19 @@
         function buildSceneVideoPrompt(scene, entries) {
             const base = formatThaiMetaPrompt(scene?.videoPrompt || "");
             const overlayBlock = `\n\nข้อความที่ต้องแสดงบนวิดีโอ (ต้องแสดงเป็นตัวอักษรจริงตามข้อความต่อไปนี้):\n${formatSceneOverlayText(entries)}\n\nข้อกำหนดข้อความบนจอ:\nแสดงข้อความภาษาไทยตามตัวอักษรที่ระบุทุกประการ ห้ามเปลี่ยนคำ ห้ามสะกดผิด ห้ามสร้างข้อความอื่นเพิ่ม และห้ามตัดข้อความออก แสดงตามช่วงเวลาที่กำหนด จัดวางให้อ่านง่ายภายในพื้นที่ปลอดภัย ไม่บังใบหน้าและสินค้า`;
+            const liveExtras = [];
+            if (scene?.facialExpression) liveExtras.push(`สีหน้าและอารมณ์ผู้พูด: ${scene.facialExpression}`);
+            if (scene?.salesBeat) liveExtras.push(`จังหวะการขาย: ${scene.salesBeat}`);
+            if (Array.isArray(scene?.liveComments) && scene.liveComments.length) {
+                liveExtras.push(`คอมเมนต์กราฟิกจำลองเท่านั้น (ห้ามสื่อว่าเป็นผู้ชมจริง):\n${scene.liveComments.map(c => `${c.time || ""} ${c.text || ""}`.trim()).join("\n")}`);
+            }
+            if (Array.isArray(scene?.emphasisTexts) && scene.emphasisTexts.length) {
+                liveExtras.push(`ข้อความเน้นคำพูดและช่วงเวลา:\n${scene.emphasisTexts.map(t => `${t.time || ""} ${t.text || ""} ${t.style || ""}`.trim()).join("\n")}`);
+            }
+            const liveBlock = liveExtras.length ? `\n\nองค์ประกอบไลฟ์สด:\n${liveExtras.join("\n\n")}\nแสดงคอมเมนต์เป็นกราฟิกประกอบที่ระบุว่าเป็นตัวอย่างจำลองเท่านั้น ไม่สร้างยอดผู้ชม ยอดขาย หรือรีวิวปลอม` : "";
             const containsEveryOverlay = entries.every(entry => base.includes(entry.text));
-            if (base.includes("ข้อความที่ต้องแสดงบนวิดีโอ") && containsEveryOverlay) return base;
-            return `${base}${overlayBlock}`.trim();
+            const finalBase = base.includes("ข้อความที่ต้องแสดงบนวิดีโอ") && containsEveryOverlay ? base : `${base}${overlayBlock}`;
+            return `${finalBase}${liveBlock}`.trim();
         }
 
         function formatFullStoryboardText(productName, formatTitle, item, analysis) {
@@ -1701,6 +1770,16 @@
                 if (s.camera) lines.push(`มุมกล้องและการเคลื่อนกล้อง: ${s.camera}`);
                 if (s.lighting) lines.push(`แสง สี และบรรยากาศ: ${s.lighting}`);
                 if (s.voiceover) lines.push(`บทพูดภาษาไทย: ${s.voiceover}`);
+                if (s.facialExpression) lines.push(`สีหน้าและอารมณ์ผู้พูด: ${s.facialExpression}`);
+                if (s.salesBeat) lines.push(`จังหวะการขาย: ${s.salesBeat}`);
+                if (Array.isArray(s.liveComments) && s.liveComments.length) {
+                    lines.push("คอมเมนต์กราฟิกจำลอง (ไม่ใช่ผู้ชมจริง):");
+                    s.liveComments.forEach(c => lines.push(`${c.time || ""} ${c.text || ""}`.trim()));
+                }
+                if (Array.isArray(s.emphasisTexts) && s.emphasisTexts.length) {
+                    lines.push("ข้อความเน้นคำพูด:");
+                    s.emphasisTexts.forEach(t => lines.push(`${t.time || ""} ${t.text || ""} ${t.style || ""}`.trim()));
+                }
                 const overlayEntries = normalizeSceneOverlayEntries(s, idx, item);
                 lines.push("ข้อความที่ปรากฏบนวิดีโอ (แยกเก็บเพื่อนำไปวางทับภายหลังได้):");
                 lines.push(formatSceneOverlayText(overlayEntries));
@@ -1726,7 +1805,7 @@
 
         function switchContentTab(tab) {
             state.activeTab = tab;
-            ["premium", "viral", "review"].forEach(t => {
+            ["premium", "viral", "review", "live"].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 if (t === tab) {
                     btn.className = "content-tab py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition";
@@ -1738,7 +1817,9 @@
             if (!state.currentGenerated) return;
             renderProductAnalysis(state.currentGenerated.analysis);
 
-            const item = state.currentGenerated.formats?.[tab];
+            const liveRoot = state.currentGenerated.formats?.live;
+            const liveVersions = liveRoot?.versions || {};
+            const item = tab === "live" ? (liveVersions[state.liveVariant] || liveVersions.entertainment) : state.currentGenerated.formats?.[tab];
             const card = document.getElementById("content-result-card");
             if (!item) {
                 card.innerHTML = `<p class="text-xs text-zinc-400 text-center py-4">ไม่พบข้อมูลรูปแบบนี้</p>`;
@@ -1793,6 +1874,10 @@
                             ${s.movement ? `<p><span class="text-zinc-500">การเคลื่อนไหว:</span> ${escapeHtml(s.movement)}</p>` : ""}
                             ${s.camera ? `<p><span class="text-zinc-500">มุมกล้องและการเคลื่อนกล้อง:</span> ${escapeHtml(s.camera)}</p>` : ""}
                             ${s.lighting ? `<p><span class="text-zinc-500">แสง สี และบรรยากาศ:</span> ${escapeHtml(s.lighting)}</p>` : ""}
+                            ${s.facialExpression ? `<p><span class="text-zinc-500">สีหน้าและอารมณ์:</span> ${escapeHtml(s.facialExpression)}</p>` : ""}
+                            ${s.salesBeat ? `<p><span class="text-zinc-500">จังหวะการขาย:</span> ${escapeHtml(s.salesBeat)}</p>` : ""}
+                            ${Array.isArray(s.liveComments) && s.liveComments.length ? `<div class="p-2 rounded-xl bg-sky-500/10 border border-sky-500/20"><span class="text-sky-300 font-semibold">💬 คอมเมนต์จำลอง (ไม่ใช่ผู้ชมจริง)</span>${s.liveComments.map(c => `<p class="text-zinc-200 mt-1">${escapeHtml(c.time || "")}: ${escapeHtml(c.text || "")}</p>`).join("")}</div>` : ""}
+                            ${Array.isArray(s.emphasisTexts) && s.emphasisTexts.length ? `<div class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20"><span class="text-amber-300 font-semibold">✨ ข้อความเน้นคำพูด</span>${s.emphasisTexts.map(t => `<p class="text-zinc-200 mt-1">${escapeHtml(t.time || "")}: ${escapeHtml(t.text || "")}${t.style ? ` • ${escapeHtml(t.style)}` : ""}</p>`).join("")}</div>` : ""}
                             <div class="p-2.5 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-fuchsia-300 font-semibold">ข้อความที่ปรากฏบนวิดีโอ</span>
@@ -1848,7 +1933,18 @@
                 }).join("")
                 : `<p class="text-[11px] text-zinc-500">ไม่มีข้อมูล Storyboard</p>`;
 
+            const liveVariantPicker = tab === "live" ? `
+                <div class="space-y-2 p-3 rounded-2xl bg-red-500/10 border border-red-500/25">
+                    <div class="text-[11px] font-bold text-red-300">🔴 เลือกแนวไลฟ์สด (สร้างครบ 3 เวอร์ชัน)</div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-action="live-variant" data-variant="entertainment" class="py-2 rounded-lg text-[10px] font-semibold ${state.liveVariant === "entertainment" ? "bg-red-600 text-white" : "bg-zinc-900 text-zinc-300"}">🎉 เอนเตอร์เทน</button>
+                        <button type="button" data-action="live-variant" data-variant="review" class="py-2 rounded-lg text-[10px] font-semibold ${state.liveVariant === "review" ? "bg-red-600 text-white" : "bg-zinc-900 text-zinc-300"}">⭐ รีวิวป้ายยา</button>
+                        <button type="button" data-action="live-variant" data-variant="closing" class="py-2 rounded-lg text-[10px] font-semibold ${state.liveVariant === "closing" ? "bg-red-600 text-white" : "bg-zinc-900 text-zinc-300"}">🛒 ปิดการขาย</button>
+                    </div>
+                    ${item.persona ? `<p class="text-[10px] text-zinc-300">บุคลิกผู้พูดที่ AI เลือก: ${escapeHtml(item.persona)}</p>` : ""}
+                </div>` : "";
             card.innerHTML = `
+                ${liveVariantPicker}
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400">หัวข้อ / ประโยคเปิดคลิป</span>
@@ -1957,7 +2053,7 @@
         // 4. VIDEO STUDIO (IMPORT / PREVIEW / DOWNLOAD MP4)
         // ============================
         document.getElementById("btn-copy-video-prompt").addEventListener("click", () => {
-            copyText(formatThaiMetaPrompt(document.getElementById("video-prompt-input").value), "คัดลอก Video Prompt แล้ว");
+            copyText(formatThaiMetaPrompt(document.getElementById("video-prompt-input").value), "คัดลอก Prompt ไปใช้ใน Meta AI แล้ว");
         });
 
         document.getElementById("video-import-input").addEventListener("change", function (e) {
@@ -2122,10 +2218,10 @@
                 : "ยังไม่มีคอนเทนต์ กรุณาสร้างที่หน้า AI Content Studio";
 
             const platforms = [
-                { name: "Shopee Video", color: "text-orange-400", bg: "bg-orange-500/15", mode: "ดาวน์โหลดวิดีโอไปโพสต์เอง" },
-                { name: "TikTok", color: "text-cyan-400", bg: "bg-cyan-500/15", mode: "เตรียม Caption & Hashtag • ดาวน์โหลดไปโพสต์เอง" },
-                { name: "Facebook Reels", color: "text-blue-400", bg: "bg-blue-500/15", mode: "ดาวน์โหลดวิดีโอและคัดลอก Caption ไปโพสต์เอง" },
-                { name: "Instagram Reels", color: "text-pink-400", bg: "bg-pink-500/15", mode: "ดาวน์โหลดวิดีโอและคัดลอก Caption ไปโพสต์เอง" }
+                { name: "Shopee Video", color: "text-orange-400", bg: "bg-orange-500/15", mode: "สร้างคลิปภายนอก แล้วคัดลอกข้อความไปโพสต์" },
+                { name: "TikTok", color: "text-cyan-400", bg: "bg-cyan-500/15", mode: "เตรียม Caption & Hashtag สำหรับโพสต์เอง" },
+                { name: "Facebook Reels", color: "text-blue-400", bg: "bg-blue-500/15", mode: "คัดลอก Caption ไปใช้กับคลิปที่สร้างภายนอก" },
+                { name: "Instagram Reels", color: "text-pink-400", bg: "bg-pink-500/15", mode: "คัดลอก Caption ไปใช้กับคลิปที่สร้างภายนอก" }
             ];
 
             container.innerHTML = platforms.map((p, idx) => `
@@ -2162,8 +2258,8 @@
             list.innerHTML = state.contents.map(c => `
                 <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <p class="text-sm font-bold text-white truncate">${escapeHtml(c.productName)}</p>
-                        <p class="text-[10px] text-zinc-400">${escapeHtml(c.createdAt)}${c.duration ? ` • ${escapeHtml(c.duration)} วิ` : ""}</p>
+                        <p class="text-sm font-bold text-white truncate">${escapeHtml(c.projectName || c.productName)}</p>
+                        <p class="text-[10px] text-zinc-400">${escapeHtml(c.updatedAt ? new Date(c.updatedAt).toLocaleString("th-TH") : c.createdAt)}${c.duration ? ` • ${escapeHtml(c.duration)} วิ` : ""}${c.versionHistory?.length ? ` • ${c.versionHistory.length} เวอร์ชัน` : ""}</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" data-reopen-content="${escapeHtml(c.id)}" class="px-3 py-1.5 rounded-lg bg-brand-600/20 hover:bg-brand-600/30 text-brand-400 text-[11px] font-semibold transition">เปิดดู</button>
@@ -2292,13 +2388,19 @@
             const cleanFmt = f => f && typeof f === "object" ? {
                 title: String(f.title || ""),
                 concept: String(f.concept || ""),
+                persona: String(f.persona || ""),
                 script: String(f.script || ""),
                 storyboard: Array.isArray(f.storyboard) ? f.storyboard : [],
                 onScreenTexts: Array.isArray(f.onScreenTexts) ? f.onScreenTexts : [],
                 cta: String(f.cta || ""),
                 videoPrompt: String(f.videoPrompt || ""),
                 caption: String(f.caption || ""),
-                hashtags: String(f.hashtags || "")
+                hashtags: String(f.hashtags || ""),
+                versions: f.versions && typeof f.versions === "object" ? {
+                    entertainment: cleanFmt(f.versions.entertainment),
+                    review: cleanFmt(f.versions.review),
+                    closing: cleanFmt(f.versions.closing)
+                } : undefined
             } : null;
             return {
                 id: String(item.id || ("c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6))),
@@ -2310,7 +2412,8 @@
                 formats: {
                     premium: cleanFmt(item.formats.premium),
                     viral: cleanFmt(item.formats.viral),
-                    review: cleanFmt(item.formats.review)
+                    review: cleanFmt(item.formats.review),
+                    live: cleanFmt(item.formats.live)
                 }
             };
         }
@@ -2759,9 +2862,9 @@
             if (!svc) return;
             if (id === "gemini") {
                 try {
-                    const res = await callGeminiJSON('ตอบเป็น JSON: {"status":"ok","msg":"เชื่อมต่อ Gemini Free Tier สำเร็จ"}');
+                    const res = await callGeminiJSON('ตอบเป็น JSON: {"status":"ok","msg":"เชื่อมต่อ Gemini API สำเร็จ"}');
                     svc.status = "connected"; svc.lastError = "";
-                    addLog("INFO", res?.msg || "เชื่อมต่อ Gemini Free Tier สำเร็จ");
+                    addLog("INFO", res?.msg || "เชื่อมต่อ Gemini API สำเร็จ");
                     showModal("ผลการทดสอบ Gemini API", `เชื่อมต่อสำเร็จ! (${getGeminiTextModel()})`);
                 } catch (e) {
                     svc.status = "error"; svc.lastError = e.message;
@@ -2770,7 +2873,7 @@
                 }
             } else {
                 svc.status = "error";
-                svc.lastError = "ยังไม่พบช่องทาง API แบบฟรีที่เปิดใช้งานได้จริงในโหมด Zero Cost";
+                svc.lastError = "ยังไม่สามารถยืนยันโควตาหรือเงื่อนไข Free Tier จากการทดสอบนี้ได้";
                 addLog("WARN", `Test ${svc.name}: ยังไม่รองรับในโหมด Zero Cost`);
                 showModal(`ผลการทดสอบ ${svc.name}`, svc.lastError);
             }
@@ -2783,5 +2886,61 @@
             refreshIcons();
         });
     </script>
+
+<style id="angel-light-premium-theme">
+:root{color-scheme:light;--angel-ink:#211a35;--angel-muted:#756f86;--angel-line:#e9e5f1;--angel-surface:#fff;--angel-bg:#f7f6fb;--angel-purple:#7650d8}
+html,body{background:var(--angel-bg)!important;color:var(--angel-ink)!important;font-family:'Noto Sans Thai',Inter,sans-serif!important}
+.angel-shell{max-width:1180px!important;width:100%}
+header.sticky{background:rgba(255,255,255,.92)!important;border-color:var(--angel-line)!important;box-shadow:0 5px 24px rgba(42,30,76,.05)}
+header h1{color:var(--angel-ink)!important} header p{color:#8a8498!important}
+#app-content{padding-top:28px!important}
+.glass-card{background:rgba(255,255,255,.94)!important;border:1px solid var(--angel-line)!important;backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(45,34,78,.055)!important}
+.bg-zinc-950{background:#f7f6fb!important}.bg-zinc-900{background:#fff!important}.bg-zinc-900\/90{background:#fff!important}.bg-zinc-900\/60{background:#faf9fd!important}.bg-zinc-800{background:#f1eef7!important}.bg-zinc-700{background:#e9e5f1!important}
+.text-white{color:var(--angel-ink)!important}.text-zinc-100,.text-zinc-200,.text-zinc-300{color:#39334a!important}.text-zinc-400{color:#777185!important}.text-zinc-500{color:#918b9e!important}
+.border-zinc-800,.border-zinc-800\/80,.border-zinc-700{border-color:var(--angel-line)!important}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{background:#fff!important;color:var(--angel-ink)!important;border-color:#e5e0ed!important}input::placeholder,textarea::placeholder{color:#a39daf!important}
+button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(139,92,246,.22);outline-offset:2px}
+#modal-overlay>div{background:#fff!important;border-color:var(--angel-line)!important}#modal-title{color:var(--angel-ink)!important}#modal-body{color:#625c70!important}
+nav.fixed{background:rgba(255,255,255,.96)!important;border-color:var(--angel-line)!important;box-shadow:0 -8px 28px rgba(45,34,78,.07)}
+nav .nav-btn.text-zinc-500{color:#898398!important}nav .nav-btn .border-zinc-950{border-color:#fff!important}
+#view-dashboard .bg-gradient-to-br{box-shadow:0 18px 42px rgba(91,54,167,.19)}
+#view-dashboard .bg-gradient-to-br .text-white{color:#fff!important}#view-dashboard .bg-gradient-to-br p,#view-dashboard .bg-gradient-to-br span{color:rgba(255,255,255,.88)!important}
+button.bg-brand-600,button.bg-gradient-to-r,button.bg-pink-600{color:#fff!important}button.bg-brand-600 .text-white,button.bg-gradient-to-r .text-white{color:#fff!important}
+#view-video #video-import-input,#view-video #video-preview-wrap{display:none!important}#view-video label[for="video-import-input"]{display:none!important}
+#view-products .product-card{align-items:flex-start}#view-products .product-card img{background:#f5f2fa;border-color:#e9e5f1!important}
+#view-library .project-actions button{white-space:nowrap}
+@media(min-width:900px){#app-content{padding-left:30px!important;padding-right:30px!important;padding-bottom:110px!important}nav.fixed>div{max-width:1180px!important;grid-template-columns:repeat(5,minmax(0,1fr));margin:auto}#view-dashboard .grid.grid-cols-2{grid-template-columns:repeat(3,minmax(0,1fr))}#view-products>form{max-width:860px}#view-products .space-y-3:has(#product-list){max-width:860px}}
+@media(max-width:640px){#app-content{padding-left:14px!important;padding-right:14px!important;padding-top:18px!important}.glass-card{border-radius:20px!important}#view-dashboard .grid-cols-3{gap:8px}nav.fixed{padding-top:3px}}
+</style>
+<script id="angel-master-enhancements">
+(function(){
+  'use strict';
+  let editingProductId = null;
+  const $ = id => document.getElementById(id);
+  const makeId = prefix => prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+  function resetProductEditor(){ editingProductId=null; const form=$('product-form'); if(!form)return; form.reset(); if(typeof resetProductImagePreview==='function')resetProductImagePreview(); const submit=form.querySelector('button[type="submit"]'); if(submit)submit.innerHTML='<i data-lucide="save" class="w-4 h-4"></i> บันทึกสินค้า & ไปคิดคอนเทนต์'; const heading=form.querySelector('h3'); if(heading)heading.textContent='เพิ่มสินค้าใหม่'; if(window.lucide)refreshIcons(); }
+  function startProductEdit(id){ const p=state.products.find(x=>x.id===id); if(!p)return; editingProductId=id; $('product-name').value=p.name||''; $('product-price').value=p.price??''; $('product-promo').value=p.promo||''; $('product-features').value=p.features||''; tempImageData=p.image||''; if(p.image){$('product-image-preview').src=p.image;$('product-image-preview-wrap').classList.remove('hidden');$('product-image-placeholder').classList.add('hidden');$('btn-remove-product-image').classList.remove('hidden')}else if(typeof resetProductImagePreview==='function')resetProductImagePreview(); const submit=$('product-form').querySelector('button[type="submit"]'); submit.innerHTML='<i data-lucide="check" class="w-4 h-4"></i> บันทึกการแก้ไขสินค้า'; $('product-form').scrollIntoView({behavior:'smooth',block:'start'}); refreshIcons(); }
+  function duplicateProduct(id){const p=state.products.find(x=>x.id===id);if(!p)return;const copy={...p,id:makeId('p'),name:(p.name||'สินค้า')+' (สำเนา)',createdAt:new Date().toLocaleDateString('th-TH')};state.products.unshift(copy);saveState();renderProducts();renderProductSelect();showToast('คัดลอกสินค้าเป็นรายการใหม่แล้ว','success');}
+  function renderProductManager(){const list=$('product-list');if(!list)return;const q=($('product-search')?.value||'').trim().toLocaleLowerCase('th');const items=state.products.filter(p=>(p.name||'').toLocaleLowerCase('th').includes(q));if(!items.length){list.innerHTML=`<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-500">${q?'ไม่พบสินค้าที่ตรงกับคำค้น':'ยังไม่มีสินค้าที่บันทึก เพิ่มสินค้าใหม่ได้เลย'}</div>`;return}list.innerHTML=items.map(p=>`<article class="product-card glass-card rounded-2xl p-3 flex gap-3"><img src="${escapeHtml(safeImageUrl(p.image))}" class="w-16 h-16 rounded-xl object-cover shrink-0 border" alt="${escapeHtml(p.name)}"><div class="flex-1 min-w-0"><p class="text-sm font-bold truncate">${escapeHtml(p.name)}</p><p class="text-xs text-brand-600 font-bold">฿${escapeHtml(p.price)} ${p.promo?`<span class="text-[10px] text-emerald-600 font-normal">• ${escapeHtml(p.promo)}</span>`:''}</p><p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${escapeHtml(p.features||'')}</p><div class="flex flex-wrap gap-1.5 mt-2"><button type="button" data-use-product="${escapeHtml(p.id)}" class="px-2.5 py-1.5 rounded-lg bg-violet-600 text-white text-[11px] font-semibold">ใช้สร้าง Prompt</button><button type="button" data-edit-product="${escapeHtml(p.id)}" class="px-2.5 py-1.5 rounded-lg bg-violet-50 text-violet-700 text-[11px] font-semibold">แก้ไข</button><button type="button" data-copy-product="${escapeHtml(p.id)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">คัดลอก</button></div></div><div class="flex flex-col gap-1">${p.image?`<button type="button" data-dl-product="${escapeHtml(p.id)}" class="p-2 text-slate-500" aria-label="ดาวน์โหลดรูปสินค้า"><i data-lucide="download" class="w-4 h-4"></i></button>`:''}<button type="button" data-delete-product="${escapeHtml(p.id)}" class="p-2 text-rose-500" aria-label="ลบสินค้า"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></article>`).join('');list.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>startProductEdit(b.dataset.editProduct));list.querySelectorAll('[data-copy-product]').forEach(b=>b.onclick=()=>duplicateProduct(b.dataset.copyProduct));list.querySelectorAll('[data-use-product]').forEach(b=>b.onclick=()=>{renderProductSelect();$('content-product-select').value=b.dataset.useProduct;navigate('content');showToast('เลือกสินค้าแล้ว พร้อมสร้าง Prompt ใหม่','success')});list.querySelectorAll('[data-dl-product]').forEach(b=>b.onclick=()=>{const p=state.products.find(x=>x.id===b.dataset.dlProduct);if(p)downloadProductImage(p)});list.querySelectorAll('[data-delete-product]').forEach(b=>b.onclick=()=>deleteProduct(b.dataset.deleteProduct));refreshIcons();}
+  // Capture before the legacy submit handler so edit saves update the existing record instead of adding duplicates.
+  $('product-form')?.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();const name=$('product-name').value.trim(),price=Number($('product-price').value),promo=$('product-promo').value.trim(),features=$('product-features').value.trim();if(!name||!features||!Number.isFinite(price)||price<0){showToast('กรุณากรอกชื่อสินค้า ราคา และจุดเด่นให้ถูกต้อง','error');return}if(editingProductId){const idx=state.products.findIndex(p=>p.id===editingProductId);if(idx<0){showToast('ไม่พบสินค้าเดิม กรุณาโหลดรายการใหม่','error');return}const old=state.products[idx];state.products[idx]={...old,name,price:String(price),promo,features,image:tempImageData||'',updatedAt:new Date().toISOString()};if(!saveState())return;showToast('บันทึกการแก้ไขสินค้าแล้ว','success');resetProductEditor();renderProductManager();renderProductSelect();return}const product={id:makeId('p'),name,price:String(price),promo,features,image:tempImageData||'',createdAt:new Date().toLocaleDateString('th-TH')};state.products.unshift(product);if(!saveState()){state.products.shift();return}addLog('INFO',`บันทึกสินค้า "${product.name}"`);resetProductEditor();renderProductManager();renderProductSelect();$('content-product-select').value=product.id;navigate('content');showToast('บันทึกสินค้าแล้ว พร้อมสร้าง Prompt','success');},true);
+  $('product-search')?.addEventListener('input',renderProductManager);
+  // Keep project history safe: create a snapshot before opening an edit/duplicate operation.
+  function snapshotProject(c){return JSON.parse(JSON.stringify(c));}
+  function duplicateProject(id){const c=state.contents.find(x=>x.id===id);if(!c)return;const copy=snapshotProject(c);copy.id=makeId('c');copy.projectName=(c.projectName||c.productName||'โปรเจกต์')+' (สำเนา)';copy.createdAt=new Date().toLocaleString('th-TH');copy.versionHistory=[];state.contents.unshift(copy);saveState();renderLibrary();showToast('ทำสำเนาโปรเจกต์แล้ว ต้นฉบับไม่เปลี่ยนแปลง','success');}
+  function editProject(id){const c=state.contents.find(x=>x.id===id);if(!c)return;const old=snapshotProject(c);const overlay=$('modal-overlay'),body=$('modal-body'),actions=$('modal-actions');$('modal-title').textContent='แก้ไขโปรเจกต์';body.innerHTML=`<div class="space-y-3"><label class="block text-xs font-semibold">ชื่อโปรเจกต์<input id="angel-project-name" class="mt-1 w-full rounded-xl border px-3 py-2 text-sm" value="${escapeHtml(c.projectName||c.productName||'โปรเจกต์ใหม่')}"></label><label class="block text-xs font-semibold">ข้อมูลโปรเจกต์ (JSON)<textarea id="angel-project-json" rows="12" class="mt-1 w-full rounded-xl border px-3 py-2 text-xs font-mono">${escapeHtml(JSON.stringify(c,null,2))}</textarea></label><p class="text-[11px] text-slate-500">แก้ไขข้อมูลได้ทุกส่วนโดยรักษาโครงสร้าง JSON เดิม ระบบจะเก็บเวอร์ชันก่อนแก้ไว้ให้ย้อนกลับได้</p></div>`;actions.innerHTML='<button type="button" id="angel-project-cancel" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">ยกเลิก</button><button type="button" id="angel-project-save" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-semibold">บันทึกเวอร์ชันใหม่</button>';overlay.classList.remove('hidden');overlay.classList.add('flex');$('angel-project-cancel').onclick=()=>{overlay.classList.add('hidden');overlay.classList.remove('flex')};$('angel-project-save').onclick=()=>{let edited;try{edited=JSON.parse($('angel-project-json').value)}catch(err){showToast('รูปแบบ JSON ไม่ถูกต้อง กรุณาตรวจสอบก่อนบันทึก','error');return}if(!edited||typeof edited!=='object'||Array.isArray(edited)){showToast('ข้อมูลโปรเจกต์ต้องเป็น JSON object','error');return}edited.id=c.id;edited.projectName=$('angel-project-name').value.trim()||c.productName||'โปรเจกต์';edited.versionHistory=Array.isArray(c.versionHistory)?c.versionHistory:[];edited.versionHistory.unshift({savedAt:new Date().toISOString(),snapshot:old});edited.versionHistory=edited.versionHistory.slice(0,20);edited.updatedAt=new Date().toISOString();const i=state.contents.findIndex(x=>x.id===id);state.contents[i]=edited;if(state.currentGenerated?.id===id)state.currentGenerated=edited;if(!saveState())return;overlay.classList.add('hidden');overlay.classList.remove('flex');renderLibrary();showToast('บันทึกโปรเจกต์เป็นเวอร์ชันใหม่แล้ว','success')};}
+  function restoreProjectVersion(id,index){const c=state.contents.find(x=>x.id===id),v=c?.versionHistory?.[index];if(!v?.snapshot)return showToast('ไม่พบเวอร์ชันที่ต้องการ','error');const current=snapshotProject(c),restored=snapshotProject(v.snapshot);restored.id=c.id;restored.versionHistory=[...(c.versionHistory||[])];restored.versionHistory.unshift({savedAt:new Date().toISOString(),snapshot:current});restored.updatedAt=new Date().toISOString();const i=state.contents.findIndex(x=>x.id===id);state.contents[i]=restored;if(state.currentGenerated?.id===id)state.currentGenerated=restored;saveState();renderLibrary();showToast('ย้อนกลับไปยังเวอร์ชันที่เลือกแล้ว','success')}
+  const oldRenderLibrary=renderLibrary;
+  renderLibrary=function(){oldRenderLibrary();const list=$('library-list');if(!list)return;list.querySelectorAll('[data-reopen-content]').forEach(btn=>{const id=btn.dataset.reopenContent,c=state.contents.find(x=>x.id===id),wrap=btn.parentElement;if(!c||!wrap||wrap.querySelector('[data-edit-project]'))return;const group=document.createElement('div');group.className='project-actions flex flex-wrap gap-1';group.innerHTML=`<button type="button" data-edit-project="${escapeHtml(id)}" class="px-2.5 py-1.5 rounded-lg bg-violet-50 text-violet-700 text-[11px] font-semibold">แก้ไข</button><button type="button" data-duplicate-project="${escapeHtml(id)}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">ทำสำเนา</button>${(c.versionHistory||[]).length?`<button type="button" data-restore-project="${escapeHtml(id)}" data-version-index="0" class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-semibold">ย้อนเวอร์ชันล่าสุด</button>`:''}`;wrap.appendChild(group)});list.querySelectorAll('[data-edit-project]').forEach(b=>b.onclick=()=>editProject(b.dataset.editProject));list.querySelectorAll('[data-duplicate-project]').forEach(b=>b.onclick=()=>duplicateProject(b.dataset.duplicateProject));list.querySelectorAll('[data-restore-project]').forEach(b=>b.onclick=()=>restoreProjectVersion(b.dataset.restoreProject,Number(b.dataset.versionIndex)));};
+  // Replace stale video-import workflow with a prompt-only explanation.
+  const videoView=$('view-video');if(videoView){const importLabel=videoView.querySelector('label[for="video-import-input"]');if(importLabel)importLabel.remove();$('video-preview-wrap')?.remove();const note=document.createElement('div');note.className='rounded-2xl border border-violet-200 bg-violet-50 p-4 text-xs leading-relaxed text-violet-900';note.innerHTML='<b>วิธีใช้งาน:</b> เลือกความยาวคลิปใน AI Content Studio → คัดลอก Prompt ของแต่ละฉาก → สร้างใน Meta AI ทีละฉาก (ฉากละ 10 วินาที) → นำคลิปไปเรียงต่อกันในเครื่องมือภายนอกด้วยตนเอง';videoView.querySelector('.glass-card')?.appendChild(note)}
+  // Remove misleading publish/download wording; this module only prepares copyable post text.
+  const publishTitle=$('view-publish')?.querySelector('h2');if(publishTitle)publishTitle.innerHTML='<i data-lucide="share-2" class="w-5 h-5 text-emerald-500"></i> เตรียมข้อความโพสต์';
+  const oldRenderProducts=renderProducts;renderProducts=renderProductManager;
+  document.addEventListener('DOMContentLoaded',()=>{renderProductManager();renderProductSelect();renderLibrary();refreshIcons()});
+  if(document.readyState!=='loading'){renderProductManager();renderProductSelect();renderLibrary();refreshIcons()}
+})();
+</script>
+
 </body>
 </html>
