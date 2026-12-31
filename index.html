@@ -55,11 +55,12 @@
             background-color: var(--bg-app);
             color: var(--ink);
             font-family: 'Noto Sans Thai', 'Inter', sans-serif;
-            overflow-x: hidden;
             width: 100%;
             max-width: 100vw;
             -webkit-tap-highlight-color: transparent;
-            overscroll-behavior-y: none;
+        }
+        body {
+            overflow-x: clip;
         }
 
         * {
@@ -523,6 +524,14 @@
                         </div>
 
                         <div>
+                            <label class="block text-xs font-bold text-slate-800 mb-2">🧍 ตัวละครในวิดีโอ</label>
+                            <div class="grid grid-cols-2 gap-2" id="character-mode-group">
+                                <button type="button" data-char="with" class="char-btn touch-target rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-700 tap-feedback">มีตัวละคร (คนพรีเซนต์)</button>
+                                <button type="button" data-char="without" class="char-btn touch-target rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 tap-feedback">ไม่มีตัวละคร (เน้นสินค้า)</button>
+                            </div>
+                        </div>
+
+                        <div>
                             <label for="target-style" class="block text-xs font-bold text-slate-800 mb-1.5">✨ สไตล์โฆษณา</label>
                             <select id="target-style" class="w-full touch-btn-lg px-3.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-500">
                                 <option value="วัยรุ่นทันกระแส">วัยรุ่นทันกระแส</option>
@@ -907,6 +916,7 @@
             logs: [],
             selectedGender: "ทุกเพศ",
             selectedDuration: 30,
+            characterMode: "with",
             studioStep: 1,
             currentGenerated: null,
             activeTab: "premium",
@@ -1002,6 +1012,7 @@
                         state.logs = Array.isArray(parsed.logs) ? parsed.logs.slice(0, 40) : [];
                         state.selectedGender = parsed.selectedGender || "ทุกเพศ";
                         state.selectedDuration = Number(parsed.selectedDuration) || 30;
+                        state.characterMode = parsed.characterMode === "without" ? "without" : "with";
                     }
                 }
             } catch (_) {}
@@ -1010,6 +1021,7 @@
             renderProductSelect();
             applyGenderUI(state.selectedGender);
             applyDurationUI(state.selectedDuration);
+            applyCharacterUI(state.characterMode);
             renderLogs();
         }
 
@@ -1021,7 +1033,8 @@
                     audiosCount: state.audiosCount,
                     logs: state.logs,
                     selectedGender: state.selectedGender,
-                    selectedDuration: state.selectedDuration
+                    selectedDuration: state.selectedDuration,
+                    characterMode: state.characterMode
                 }));
                 updateStats();
                 return true;
@@ -1297,6 +1310,17 @@
         }
         document.querySelectorAll("#content-duration-group .dur-btn").forEach(b => b.onclick = () => { applyDurationUI(b.dataset.sec); saveState(); });
 
+        function applyCharacterUI(mode) {
+            state.characterMode = mode === "without" ? "without" : "with";
+            document.querySelectorAll("#character-mode-group .char-btn").forEach(b => {
+                const active = b.dataset.char === state.characterMode;
+                b.className = active
+                    ? "char-btn touch-target rounded-xl text-xs font-bold border-2 border-brand-600 bg-brand-50 text-brand-700 tap-feedback"
+                    : "char-btn touch-target rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 tap-feedback";
+            });
+        }
+        document.querySelectorAll("#character-mode-group .char-btn").forEach(b => b.onclick = () => { applyCharacterUI(b.dataset.char); saveState(); });
+
         $("target-gen").addEventListener("change", function () {
             const r = GEN_AGE_DEFAULTS[this.value];
             if (r) { $("age-min").value = r[0]; $("age-max").value = r[1]; $("age-range-label").textContent = `${r[0]} - ${r[1]} ปี`; }
@@ -1312,6 +1336,7 @@
                 { icon: "📦", title: "สินค้าที่เลือก", value: prod ? `${prod.name} (฿${prod.price})` : "ยังไม่ได้เลือกสินค้า", editStep: 1 },
                 { icon: "🎯", title: "กลุ่มเป้าหมาย", value: `${state.selectedGender} • ${$("target-gen").value} (${$("age-min").value}-${$("age-max").value} ปี)`, editStep: 1 },
                 { icon: "⏱️", title: "ความยาว & สไตล์", value: `${state.selectedDuration} วินาที (${scenes} ฉาก) • สไตล์${$("target-style").value}`, editStep: 2 },
+                { icon: "🧍", title: "ตัวละครในวิดีโอ", value: state.characterMode === "without" ? "ไม่มีตัวละคร (เน้นภาพสินค้า)" : "มีตัวละคร (คนพรีเซนต์สินค้า)", editStep: 2 },
                 { icon: "⚙️", title: "Typography", value: `โหมด ${$("typography-mode").value} • ฟอนต์ ${$("typography-font").value}`, editStep: 2 }
             ];
             $("review-summary-cards").innerHTML = cards.map(c => `
@@ -1373,27 +1398,63 @@
 
             const duration = state.selectedDuration;
             const sceneCount = Math.max(1, Math.round(duration / 10));
+            const charInstruction = state.characterMode === "without"
+                ? "ไม่มีตัวละคร (ห้ามมีคนหรือใบหน้าคนในฉาก เน้นถ่ายสินค้า การจัดวาง มุมกล้อง และรายละเอียดสินค้า)"
+                : "มีตัวละคร (คนพรีเซนต์สินค้าที่เหมาะกับกลุ่มเป้าหมาย รักษาหน้าตา เสื้อผ้า และทรงผมให้เหมือนเดิมทุกฉาก)";
 
             try {
-                const prompt = `สร้างคอนเทนต์โฆษณาภาษาไทย 100% สำหรับสินค้า "${prod.name}" ราคา ${prod.price} บาท โปรโมชั่น "${prod.promo || "ไม่มี"}" จุดเด่น "${prod.features}" กลุ่มเป้าหมาย ${state.selectedGender} ${$("target-gen").value} สไตล์ ${$("target-style").value} ความยาว ${duration} วินาที (${sceneCount} ฉาก ฉากละ 10 วินาที) ฟอนต์แนวทาง ${$("typography-font").value}
+                const prompt = `คุณคือผู้กำกับโฆษณาภาษาไทยมืออาชีพ สร้างคอนเทนต์โฆษณาภาษาไทย 100% สำหรับสินค้า "${prod.name}" ราคา ${prod.price} บาท โปรโมชั่น "${prod.promo || "ไม่มี"}" จุดเด่น "${prod.features}"
+กลุ่มเป้าหมาย: ${state.selectedGender} ${$("target-gen").value} (${$("age-min").value}-${$("age-max").value} ปี) สไตล์ ${$("target-style").value}
+โหมดตัวละคร: ${charInstruction}
+ความยาวรวม: ${duration} วินาที (${sceneCount} ฉาก ฉากละ 10 วินาทีพอดี) ฟอนต์แนวทาง: ${$("typography-font").value}
+
+ข้อบังคับสำคัญ (ต้องทำตามทุกข้อ):
+1. Prompt ทั้งหมดต้องเป็นภาษาไทย 100%
+2. ตรวจสอบวรรณยุกต์และการสะกดภาษาไทยให้ถูกต้องครบถ้วน
+3. บทพูด (voiceover และ script) ต้องเว้นวรรคจังหวะหายใจให้เหมาะสม เพื่อให้ Meta AI อ่านออกเสียงภาษาไทยได้ชัดเจน
+4. videoPrompt ของทุกฉากต้องมี Timeline แบ่งช่วงเวลาชัดเจนแบบนี้เสมอ:
+- 0–3 วินาที: (ภาพเปิดฉากและการเคลื่อนไหวช่วงแรก)
+- 3–6 วินาที: (การนำเสนอสินค้าหรือจุดเด่น)
+- 6–10 วินาที: (ภาพปิดฉากและการเชื่อมต่อไปฉากถัดไป)
+5. ทุกฉากต้องมี "onScreenText" (ข้อความบนวิดีโอ) แยกเป็นส่วนชัดเจน ห้ามปล่อยว่างเด็ดขาด
+
 ตอบเป็น JSON เท่านั้น:
 {
   "product_analysis": { "summary": "สรุปจุดขายสั้นๆ" },
-  "premium": { "hook": "ประโยคเปิดคลิป", "script": "บทพูดเต็ม", "cta": "ปิดการขาย", "caption": "แคปชั่น", "hashtags": "#แฮชแท็ก", "storyboard": [{ "sceneNumber": 1, "sceneName": "ชื่อฉาก", "time": "00:00-00:10", "voiceover": "บทพูดฉาก", "onScreenText": "ข้อความบนจอ", "imagePrompt": "Prompt ภาพภาษาไทย", "videoPrompt": "Prompt วิดีโอภาษาไทย" }] },
+  "premium": { "hook": "ประโยคเปิดคลิป", "script": "บทพูดเต็มที่เว้นวรรคอ่านชัด", "cta": "ปิดการขาย", "caption": "แคปชั่น", "hashtags": "#แฮชแท็ก", "storyboard": [{ "sceneNumber": 1, "sceneName": "ชื่อฉาก", "time": "00:00-00:10", "voiceover": "บทพูดฉากที่เว้นวรรคอ่านชัด", "onScreenText": "ข้อความบนวิดีโอสำหรับฉากนี้", "imagePrompt": "Prompt ภาพภาษาไทย 100%", "videoPrompt": "Prompt วิดีโอภาษาไทย พร้อม Timeline:\\n- 0–3 วินาที: ...\\n- 3–6 วินาที: ...\\n- 6–10 วินาที: ..." }] },
   "viral": { "hook": "", "script": "", "cta": "", "caption": "", "hashtags": "", "storyboard": [] },
   "review": { "hook": "", "script": "", "cta": "", "caption": "", "hashtags": "", "storyboard": [] },
   "live": { "hook": "", "script": "", "cta": "", "caption": "", "hashtags": "", "storyboard": [] }
 }`;
                 const data = await callGeminiJSON(prompt);
+                // Ensure every scene has Timeline (0-3, 3-6, 6-10) and non-empty onScreenText
+                const normalizeFormat = (fmt) => {
+                    if (!fmt || !Array.isArray(fmt.storyboard)) return fmt;
+                    fmt.storyboard = fmt.storyboard.map((s, idx) => {
+                        let vp = String(s.videoPrompt || "").trim();
+                        if (!vp.includes("0–3") && !vp.includes("0-3")) {
+                            vp = `${vp}\n\nTimeline:\n- 0–3 วินาที: เปิดฉากดึงดูดความสนใจ\n- 3–6 วินาที: โชว์จุดเด่นสินค้า "${prod.name}"\n- 6–10 วินาที: ปิดฉากและแสดงข้อความบนวิดีโอ`.trim();
+                        }
+                        const onText = String(s.onScreenText || "").trim() || (idx === fmt.storyboard.length - 1 ? (fmt.cta || prod.name) : prod.name);
+                        return { ...s, videoPrompt: vp, onScreenText: onText };
+                    });
+                    return fmt;
+                };
                 state.currentGenerated = {
                     id: "c_" + Date.now().toString(36),
                     productId: prod.id,
                     productName: prod.name,
                     duration,
                     sceneCount,
+                    characterMode: state.characterMode,
                     createdAt: new Date().toLocaleString("th-TH"),
                     analysis: data.product_analysis || null,
-                    formats: { premium: data.premium, viral: data.viral, review: data.review, live: data.live }
+                    formats: {
+                        premium: normalizeFormat(data.premium),
+                        viral: normalizeFormat(data.viral),
+                        review: normalizeFormat(data.review),
+                        live: normalizeFormat(data.live)
+                    }
                 };
                 state.contents.unshift(state.currentGenerated);
                 state.publishContentId = state.currentGenerated.id;
@@ -1453,6 +1514,14 @@
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-extrabold text-slate-900">🎬 Scene ${s.sceneNumber || idx + 1}: ${escapeHtml(s.sceneName || "ฉาก")}</span>
                         <span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[10px] font-bold shrink-0">${escapeHtml(s.time || "10 วิ")}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-fuchsia-50 border border-fuchsia-200 space-y-1">
+                        <p class="text-[11px] font-extrabold text-fuchsia-800">📝 ข้อความบนวิดีโอ (แยกส่วนชัดเจน)</p>
+                        <p class="text-xs font-semibold text-slate-900 whitespace-pre-line">${escapeHtml(s.onScreenText || "-")}</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-pink-50/70 border border-pink-200 space-y-1">
+                        <p class="text-[11px] font-extrabold text-pink-800">🎥 Video Prompt & Timeline (0–3 / 3–6 / 6–10 วินาที)</p>
+                        <p class="text-xs text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(s.videoPrompt || "-")}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" data-copy-val="${escapeHtml(s.imagePrompt || "")}" class="touch-target rounded-xl bg-brand-50 text-brand-700 text-xs font-bold tap-feedback">🖼️ Image Prompt</button>
